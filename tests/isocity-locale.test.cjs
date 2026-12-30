@@ -22,6 +22,7 @@ function visit(value, keyPath) {
     for (const [key, child] of Object.entries(value)) visit(child, keyPath + '.' + key);
     return;
   }
+  if (typeof value === 'number' || typeof value === 'boolean' || value === null) return;
   assert.fail('Unsupported translation node at ' + keyPath);
 }
 
