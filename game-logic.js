@@ -40,6 +40,7 @@
     if(!a||!b||Math.abs(a.x-b.x)+Math.abs(a.y-b.y)!==1||
        a.x<0||a.x>=w||b.x<0||b.x>=w||a.y<0||a.y>=h||b.y<0||b.y>=h)
       return {accepted:false,board:board.map(r=>r.slice()),matches:new Set()};
+    if(board[a.y][a.x]===board[b.y][b.x])return {accepted:false,board:board.map(r=>r.slice()),matches:new Set()};
     const next=board.map(r=>r.slice()),tmp=next[a.y][a.x];
     next[a.y][a.x]=next[b.y][b.x];next[b.y][b.x]=tmp;
     const matches=findMatch3Runs(next);
@@ -60,7 +61,8 @@
         for(let y=h-1;y>=0;y--)next[y][x]=keep[h-1-y];
       }
     }
-    return {accepted:true,board:next,score,cascades};
+    const reshuffled=findMatch3Runs(next).size>0||!hasMatch3Move(next);
+    return {accepted:true,board:reshuffled?createMatch3Board(w,h,random):next,score,cascades,reshuffled};
   }
   function hasMatch3Move(board){
     for(let y=0;y<board.length;y++)for(let x=0;x<board[0].length;x++){
@@ -69,19 +71,41 @@
     }
     return false;
   }
+  // Generate a stable board with at least one legal swap. The seeded
+  // fallback bounds the work even when the random source is degenerate.
+  function createMatch3Board(width=8,height=8,random=Math.random){
+    if(!Number.isInteger(width)||!Number.isInteger(height)||width<3||height<3)
+      throw new RangeError('Match-3 board must be at least 3x3');
+    function fill(seed){
+      const board=Array.from({length:height},()=>Array(width).fill(null));
+      for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+        if(seed&&y<3&&x<3){board[y][x]=seed[y][x];continue}
+        const choices=[0,1,2,3,4].filter(v=>
+          !(x>=2&&board[y][x-1]===v&&board[y][x-2]===v)&&
+          !(y>=2&&board[y-1][x]===v&&board[y-2][x]===v));
+        board[y][x]=choices[Math.min(choices.length-1,Math.floor(random()*choices.length))];
+      }
+      return board;
+    }
+    for(let attempt=0;attempt<8;attempt++){
+      const board=fill(null);
+      if(hasMatch3Move(board))return board;
+    }
+    return fill([[0,1,2],[1,0,1],[2,0,2]]);
+  }
   function landedOnPlatform(previousBottom,nextBottom,platformTop,playerLeft,playerRight,platformLeft,platformRight,velocityY){
     return velocityY>0&&previousBottom<=platformTop&&nextBottom>=platformTop&&
       playerRight>platformLeft&&playerLeft<platformRight;
   }
   function circleOverlap(a,b){
     const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy),min=a.r+b.r;
-    return {overlap:dist<min,distance:dist,minDistance:min,dx,dy};
+    return {overlap:dist<min,distance:dist,minDistance:min,dx,dy,nx:dist?dx/dist:1,ny:dist?dy/dist:0};
   }
   function mergeFruit(a,b,radii){
     if(a.level!==b.level)return null;
     const level=a.level+1;
     if(level>=radii.length)return {level:a.level,x:(a.x+b.x)/2,y:(a.y+b.y)/2,r:radii[a.level],merged:false};
-    return {level,x:(a.x+b.x)/2,y:(a.y+b.y)/2,r:radii[level],merged:true};
+    return {level,x:(a.x+b.x)/2,y:(a.y+b.y)/2,r:radii[level],merged:true,age:0};
   }
   // Clear completed rows, preserving the order of all surviving rows.
   function clearFullRows(board){
@@ -113,7 +137,7 @@
     if(!free.length)return null;
     return free[Math.min(free.length-1,Math.floor(random()*free.length))];
   }
-  const api={clearFullRows,queueSnakeDirection,stepSnake,placeSnakeFood,mergeLine2048,has2048Move,findMatch3Runs,swapMatch3,resolveMatch3,hasMatch3Move,landedOnPlatform,circleOverlap,mergeFruit};
+  const api={createMatch3Board,clearFullRows,queueSnakeDirection,stepSnake,placeSnakeFood,mergeLine2048,has2048Move,findMatch3Runs,swapMatch3,resolveMatch3,hasMatch3Move,landedOnPlatform,circleOverlap,mergeFruit};
   root.OpenGameLogic=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
