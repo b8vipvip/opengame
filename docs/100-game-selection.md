@@ -75,7 +75,7 @@
 | 58 | VVVVVV | [上游链接](https://github.com/TerryCavanagh/VVVVVV) | 待许可证/技术审查 |
 | 59 | BlockOut II | [上游链接](https://sourceforge.net/projects/blockout/files/blockout/BlockOut%202.5) | 待许可证/技术审查 |
 | 60 | Portal64 | [上游链接](https://github.com/mwpenny/portal64-still-alive) | 待许可证/技术审查 |
-| 61 | Whatajong | [上游链接](https://github.com/masylum/whatajong) | 待许可证/技术审查 |
+| 61 | Whatajong | [上游链接](https://github.com/masylum/whatajong) | MIT 初审通过；简体中文词典开发中 |
 | 62 | Dust Racing 2D | [上游链接](https://github.com/cflavio/yorg) | 待许可证/技术审查 |
 | 63 | ManiaDrive | [上游链接](http://maniadrive.raydium.org/index.php?downloads=yes) | 待许可证/技术审查 |
 | 64 | Rigs of Rods | [上游链接](https://github.com/RigsOfRods/rigs-of-rods) | 待许可证/技术审查 |
