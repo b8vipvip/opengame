@@ -24,5 +24,7 @@ jobs:
           node --check game-logic.js
       - name: Gameplay regression tests
         run: node tests/game-logic.test.cjs
+      - name: IsoCity Chinese locale audit
+        run: node tests/isocity-locale.test.cjs
       - name: Project smoke tests
         run: python3 tests/smoke.py
