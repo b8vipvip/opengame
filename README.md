@@ -17,6 +17,6 @@
 
 本批玩法为仓库内独立编写的通用经典机制实现，不包含第三方游戏源码、商标图片或音效。代码采用 MIT License；如后续引入第三方源码/素材，必须先核验许可证并保留版权声明。
 
-直接浏览器打开 index.html 即可运行。运行 python3 tests/smoke.py 和 node --check app.js 做静态检查。
+直接浏览器打开 index.html 即可运行。运行 python3 tests/smoke.py、node --check app.js、node --check game-logic.js 和 node tests/game-logic.test.cjs 做静态与规则回归检查。\n\n兴趣卡逐款适配流程见 docs/INTEREST-CARD-ROLLOUT.md。
 
 抖音兴趣卡正式接入需在平台沙箱工程中迁移单款游戏、推送、执行 verify、浏览器截图验收及真机预览；本仓库静态测试不等同于平台审核或真机验收。
