@@ -103,7 +103,7 @@ function watermelon(){
   const left=82,right=638,floor=820,gravity=1150,danger=175;
   function spawn(x){
     if(dropCooldown>0||active===false)return;
-    const r=radii[nextLevel];fruits.push({id:++serial,level:nextLevel,x:Math.max(left+r,Math.min(right-r,x)),y:105,vx:0,vy:30,r,mergeLock:0});
+    const r=radii[nextLevel];fruits.push({id:++serial,level:nextLevel,x:Math.max(left+r,Math.min(right-r,x)),y:105,vx:0,vy:30,r,mergeLock:0,age:0});
     dropCooldown=.45;nextLevel=C([1,1,2,2,3]);
   }
   return {
@@ -115,7 +115,7 @@ function watermelon(){
     },
     tick(dt){
       dropCooldown=Math.max(0,dropCooldown-dt);elapsed+=dt;
-      fruits.forEach(f=>{f.vy=Math.min(950,f.vy+gravity*dt);f.x+=f.vx*dt;f.y+=f.vy*dt;f.mergeLock=Math.max(0,f.mergeLock-dt);
+      fruits.forEach(f=>{f.age+=dt;f.vy=Math.min(950,f.vy+gravity*dt);f.x+=f.vx*dt;f.y+=f.vy*dt;f.mergeLock=Math.max(0,f.mergeLock-dt);
         if(f.x-f.r<left){f.x=left+f.r;f.vx=Math.abs(f.vx)*.35}
         if(f.x+f.r>right){f.x=right-f.r;f.vx=-Math.abs(f.vx)*.35}
         if(f.y+f.r>floor){f.y=floor-f.r;f.vy=-Math.abs(f.vy)*.12;f.vx*=.94}
@@ -134,7 +134,7 @@ function watermelon(){
         const relative=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
         if(relative<0){const impulse=-relative*.42;a.vx-=impulse*nx;a.vy-=impulse*ny;b.vx+=impulse*nx;b.vy+=impulse*ny}
       }
-      if(fruits.some(f=>f.y-f.r<danger&&f.y>danger-80)){if(!merging){merging=true;elapsed=0}else if(elapsed>1.8)end('水果堆到危险线了！')}else{merging=false;elapsed=0}
+      if(fruits.some(f=>f.age>1.2&&f.y-f.r<danger&&Math.abs(f.vy)<60)){if(!merging){merging=true;elapsed=0}else if(elapsed>1.8)end('水果堆到危险线了！')}else{merging=false;elapsed=0}
     },
     down(p){spawn(p.x)},
     key(k){if(k===' '||k==='arrowdown')spawn(360)}
