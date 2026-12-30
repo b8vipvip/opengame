@@ -36,12 +36,12 @@ assert.equal(leaves.length, 372, 'Upstream locale string leaf count changed; rev
 const empty = leaves.filter(({ value }) => value.trim().length === 0);
 assert.deepEqual(empty, [], 'Translation contains empty strings');
 
-const cjkLeaves = leaves.filter(({ value }) => /[\\u3400-\\u9fff]/u.test(value));
+const cjkLeaves = leaves.filter(({ value }) => /[\u3400-\u9fff]/u.test(value));
 assert.ok(cjkLeaves.length >= 300, 'Simplified Chinese coverage unexpectedly low');
 
 const malformedPlaceholders = [];
 for (const { value, keyPath } of leaves) {
-  const stripped = value.replace(/\\{[A-Za-z_][A-Za-z0-9_.-]*\\}/g, '');
+  const stripped = value.replace(/\{[A-Za-z_][A-Za-z0-9_.-]*\}/g, '');
   if (/[{}]/.test(stripped)) malformedPlaceholders.push(keyPath + ': ' + value);
 }
 assert.deepEqual(malformedPlaceholders, [], 'Malformed interpolation placeholder(s)');
