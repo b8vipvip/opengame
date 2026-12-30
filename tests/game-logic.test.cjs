@@ -19,6 +19,7 @@ const L=require('../game-logic.js');
   assert.equal(valid.accepted,true);assert.equal(valid.matches.size,3);
   const resolved=L.resolveMatch3(board,{x:1,y:0},{x:1,y:1},()=>.4);
   assert.equal(resolved.accepted,true);assert.ok(resolved.score>=30);assert.equal(resolved.board.length,3);
+  assert.equal(L.findMatch3Runs(resolved.board).size,0);assert.equal(L.hasMatch3Move(resolved.board),true);
   assert.equal(L.hasMatch3Move([[0,1,2],[1,2,0],[2,0,1]]),false);
 }
 {
@@ -30,7 +31,7 @@ const L=require('../game-logic.js');
   assert.equal(L.circleOverlap({x:0,y:0,r:10},{x:15,y:0,r:10}).overlap,true);
   assert.equal(L.circleOverlap({x:0,y:0,r:10},{x:25,y:0,r:10}).overlap,false);
   const radii=[0,10,15,20];
-  assert.deepEqual(L.mergeFruit({level:1,x:0,y:0},{level:1,x:10,y:0},radii),{level:2,x:5,y:0,r:15,merged:true});
+  assert.deepEqual(L.mergeFruit({level:1,x:0,y:0},{level:1,x:10,y:0},radii),{level:2,x:5,y:0,r:15,merged:true,age:0});
   assert.equal(L.mergeFruit({level:2,x:0,y:0},{level:1,x:10,y:0},radii),null);
 }
 {
@@ -63,4 +64,30 @@ const L=require('../game-logic.js');
   assert.equal(L.placeSnakeFood(body,2,2),null);
   assert.ok(!body.some(p=>{const f=L.placeSnakeFood(body,3,3,()=>.999);return p.x===f.x&&p.y===f.y}));
 }
-console.log('GAME_LOGIC_OK: 2048 merges/game-over, match-3 validation/cascades, jump landing, fruit collision/merge, completed rows, snake turns/tail/food');
+{
+  // Constant RNG must still produce a stable, solvable initial board.
+  for(const random of [()=>0,()=>.4,()=>.999,Math.random]){
+    for(let i=0;i<25;i++){
+      const b=L.createMatch3Board(8,8,random);
+      assert.equal(b.length,8);assert.ok(b.every(r=>r.length===8));
+      assert.equal(L.findMatch3Runs(b).size,0);
+      assert.equal(L.hasMatch3Move(b),true);
+    }
+  }
+  const b=[[0,1,2],[1,0,1],[2,0,2]];
+  const r=L.resolveMatch3(b,{x:1,y:0},{x:1,y:1},()=>.4);
+  assert.ok(r.cascades<=30);
+  assert.equal(r.reshuffled,true);
+  assert.equal(L.findMatch3Runs(r.board).size,0);
+  assert.equal(L.hasMatch3Move(r.board),true);
+  assert.deepEqual(b,[[0,1,2],[1,0,1],[2,0,2]]);
+}
+{
+  const hit=L.circleOverlap({x:10,y:10,r:5},{x:10,y:10,r:6});
+  assert.equal(hit.overlap,true);
+  assert.equal(Math.hypot(hit.nx,hit.ny),1);
+  assert.equal(hit.minDistance-hit.distance,11);
+  const normal=L.circleOverlap({x:0,y:0,r:5},{x:3,y:4,r:5});
+  assert.equal(normal.nx,.6);assert.equal(normal.ny,.8);
+}
+console.log('GAME_LOGIC_OK: 2048 merges/game-over, match-3 validation/cascades, jump landing, fruit collision/merge, completed rows, snake turns/tail/food, stable playable match-3 boards, coincident fruit contacts');
