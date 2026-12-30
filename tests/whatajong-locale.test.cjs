@@ -12,7 +12,7 @@ function parseDictionary(file, exportName) {
   assert.notEqual(i, -1, 'Missing dictionary object: ' + exportName);
 
   function skip() {
-    while (i < source.length && /[\s,]/.test(source[i])) i++;
+    while (i < source.length && /\s/.test(source[i])) i++;
   }
 
   function parseObject(prefix) {
