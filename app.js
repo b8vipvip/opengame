@@ -1,5 +1,5 @@
 'use strict';
-const G=[['jump','跳一跳','🐸','按住蓄力，松开跳跃','连续跳上更多平台'],['flappy','像素鸟','🐤','点击屏幕或按空格起飞','躲开水管，飞得更远'],['2048','2048','🔢','上下左右滑动合并数字','努力合成 2048'],['snake','贪吃蛇','🐍','滑动或方向键控制小蛇','吃果实，让小蛇变长'],['tetris','俄罗斯方块','🧩','方向键移动，点击旋转','消除完整行得分'],['breakout','打砖块','🧱','左右移动挡板接住弹球','击碎全部砖块'],['fruit','水果切切乐','🍉','在水果上快速划动','切开水果，避开炸弹'],['mole','打地鼠','🐹','地鼠出现时快速点击','限时挑战手速'],['watermelon','合成大西瓜','🍊','点击空格投放水果','合并相同水果升级'],['match3','消消乐','💎','点击相邻宝石进行交换','连成三个或更多即可消除']];
+const G=[['jump','跳一跳','🐸','按住蓄力，松开跳跃','连续跳上更多平台'],['flappy','像素鸟','🐤','点击屏幕或按空格起飞','躲开水管，飞得更远'],['2048','2048','🔢','上下左右滑动合并数字','努力合成 2048'],['snake','贪吃蛇','🐍','滑动或方向键控制小蛇','吃果实，让小蛇变长'],['tetris','俄罗斯方块','🧩','方向键或左右滑动移动，点击旋转，下滑下降','消除完整行得分'],['breakout','打砖块','🧱','左右移动挡板接住弹球','击碎全部砖块'],['fruit','水果切切乐','🍉','在水果上快速划动','切开水果，避开炸弹'],['mole','打地鼠','🐹','地鼠出现时快速点击','限时挑战手速'],['watermelon','合成大西瓜','🍊','点击空格投放水果','合并相同水果升级'],['match3','消消乐','💎','点击相邻宝石进行交换','连成三个或更多即可消除']];
 const Logic=window.OpenGameLogic;
 const $=s=>document.querySelector(s),cv=$('#game'),c=cv.getContext('2d');let cur,game,score=0,active=false,raf=0,last=0,down=null;
 const R=(a,b)=>Math.random()*(b-a)+a,C=a=>a[Math.floor(Math.random()*a.length)];
@@ -92,8 +92,89 @@ function g2048(){
     up(p,s){if(!s)return;const dx=p.x-s.x,dy=p.y-s.y;if(Math.max(Math.abs(dx),Math.abs(dy))>24)slide(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))}
   };
 }
-function snake(){let a=[{x:8,y:8},{x:7,y:8},{x:6,y:8}],d={x:1,y:0},f={x:12,y:8},t=0;function turn(x,y){if(x!==-d.x||y!==-d.y)d={x,y}}return{draw(){for(let y=0;y<20;y++)for(let x=0;x<20;x++)B(40+x*32,110+y*32,29,29,'#1d2948',5);a.forEach((p,i)=>B(42+p.x*32,112+p.y*32,26,26,i?'#5cdbbc':'#b4ffe8',7));T('🍎',56+f.x*32,139+f.y*32,26)},tick(dt){t+=dt;if(t<.14)return;t=0;let h={x:a[0].x+d.x,y:a[0].y+d.y};if(h.x<0||h.y<0||h.x>19||h.y>19||a.some(p=>p.x===h.x&&p.y===h.y)){end('小蛇撞到了！');return}a.unshift(h);if(h.x===f.x&&h.y===f.y){add(10);f={x:R(0,20)|0,y:R(0,20)|0}}else a.pop()},key(k){if(k.includes('up')||k==='w')turn(0,-1);if(k.includes('down')||k==='s')turn(0,1);if(k.includes('left')||k==='a')turn(-1,0);if(k.includes('right')||k==='d')turn(1,0)},down(p){this.s=p},up(p,s){let x=p.x-s.x,y=p.y-s.y;if(Math.abs(x)>Math.abs(y))turn(x>0?1:-1,0);else turn(0,y>0?1:-1)}}}
-function tetris(){let a=Array.from({length:20},()=>Array(10).fill('')),sh=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]],p;function next(){p={s:C(sh).map(r=>r.slice()),x:3,y:0,col:C(['#65d9d0','#e8c75b','#9c83ff','#65a9ff'])}}function fit(x,y,s){return s.every((r,j)=>r.every((v,i)=>!v||(x+i>=0&&x+i<10&&y+j<20&&!a[y+j][x+i])))}function lock(){p.s.forEach((r,j)=>r.forEach((v,i)=>{if(v&&a[p.y+j])a[p.y+j][p.x+i]=p.col}));let n=a.length;a=a.filter(r=>r.some(Boolean));n-=a.length;while(a.length<20)a.unshift(Array(10).fill(''));if(n)add(n*n*100);next();if(!fit(p.x,p.y,p.s))end('方块堆满了！')}next();let t=0;return{draw(){a.forEach((r,y)=>r.forEach((v,x)=>B(121+x*48,95+y*34,44,30,v||'#202b49',5)));p.s.forEach((r,y)=>r.forEach((v,x)=>{if(v)B(121+(p.x+x)*48,95+(p.y+y)*34,44,30,p.col,5)}))},tick(dt){t+=dt;if(t>.65){t=0;if(fit(p.x,p.y+1,p.s))p.y++;else lock()}},key(k){if(k.includes('left')&&fit(p.x-1,p.y,p.s))p.x--;if(k.includes('right')&&fit(p.x+1,p.y,p.s))p.x++;if(k.includes('down')){if(fit(p.x,p.y+1,p.s))p.y++;else lock()}if(k.includes('up')||k===' '){let s=p.s[0].map((_,i)=>p.s.map(r=>r[i]).reverse());if(fit(p.x,p.y,s))p.s=s}},down(){this.key('arrowup')}}}
+function snake(){
+  let a=[{x:8,y:8},{x:7,y:8},{x:6,y:8}],d={x:1,y:0},pending=null,f={x:12,y:8},t=0;
+  function turn(x,y){pending=Logic.queueSnakeDirection(d,pending,{x,y})}
+  return {
+    draw(){
+      for(let y=0;y<20;y++)for(let x=0;x<20;x++)B(40+x*32,110+y*32,29,29,'#1d2948',5);
+      a.forEach((p,i)=>B(42+p.x*32,112+p.y*32,26,26,i?'#5cdbbc':'#b4ffe8',7));
+      if(f)T('🍎',56+f.x*32,139+f.y*32,26);
+    },
+    tick(dt){
+      t+=dt;if(t<.14)return;t-=.14;
+      if(pending){d=pending;pending=null}
+      const step=Logic.stepSnake(a,d,f,20,20);
+      if(step.collision){end('小蛇撞到了！');return}
+      a=step.body;
+      if(step.ate){add(10);f=Logic.placeSnakeFood(a,20,20);if(!f)end('挑战成功！')}
+    },
+    key(k){
+      if(k==='arrowup'||k==='w')turn(0,-1);
+      if(k==='arrowdown'||k==='s')turn(0,1);
+      if(k==='arrowleft'||k==='a')turn(-1,0);
+      if(k==='arrowright'||k==='d')turn(1,0);
+    },
+    up(p,s){
+      const x=p.x-s.x,y=p.y-s.y;
+      if(Math.max(Math.abs(x),Math.abs(y))<24)return;
+      if(Math.abs(x)>Math.abs(y))turn(x>0?1:-1,0);else turn(0,y>0?1:-1);
+    }
+  };
+}
+function tetris(){
+  let a=Array.from({length:20},()=>Array(10).fill(''));
+  const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
+  let p,t=0;
+  function next(){
+    const s=C(shapes).map(r=>r.slice());
+    p={s,x:Math.floor((10-s[0].length)/2),y:0,col:C(['#65d9d0','#e8c75b','#9c83ff','#65a9ff'])};
+  }
+  function fit(x,y,s){
+    return s.every((r,j)=>r.every((v,i)=>!v||(x+i>=0&&x+i<10&&y+j>=0&&y+j<20&&!a[y+j][x+i])));
+  }
+  function lock(){
+    p.s.forEach((r,j)=>r.forEach((v,i)=>{if(v)a[p.y+j][p.x+i]=p.col}));
+    const result=Logic.clearFullRows(a);
+    a=result.board;if(result.cleared)add(result.cleared*result.cleared*100);
+    next();if(!fit(p.x,p.y,p.s))end('方块堆满了！');
+  }
+  function descend(){if(fit(p.x,p.y+1,p.s))p.y++;else lock()}
+  function horizontal(offset){
+    const step=Math.sign(offset);
+    for(let i=0;i<Math.abs(offset);i++){
+      if(!fit(p.x+step,p.y,p.s))break;
+      p.x+=step;
+    }
+  }
+  function rotate(){
+    const s=p.s[0].map((_,i)=>p.s.map(r=>r[i]).reverse());
+    for(const offset of [0,-1,1,-2,2]){
+      if(fit(p.x+offset,p.y,s)){p.s=s;p.x+=offset;break}
+    }
+  }
+  next();
+  return{
+    draw(){
+      a.forEach((r,y)=>r.forEach((v,x)=>B(121+x*48,95+y*34,44,30,v||'#202b49',5)));
+      p.s.forEach((r,y)=>r.forEach((v,x)=>{if(v)B(121+(p.x+x)*48,95+(p.y+y)*34,44,30,p.col,5)}));
+    },
+    tick(dt){t+=dt;if(t>=.65){t-=.65;descend()}},
+    key(k){
+      if(k==='arrowleft')horizontal(-1);
+      else if(k==='arrowright')horizontal(1);
+      else if(k==='arrowdown'){t=0;descend()}
+      else if(k==='arrowup'||k===' ')rotate();
+    },
+    up(p,s){
+      const dx=p.x-s.x,dy=p.y-s.y;
+      if(Math.max(Math.abs(dx),Math.abs(dy))<24){rotate();return}
+      if(Math.abs(dx)>Math.abs(dy))horizontal(Math.sign(dx)*Math.max(1,Math.round(Math.abs(dx)/48)));
+      else if(dy>0){t=0;descend()}
+      else rotate();
+    }
+  };
+}
 function breakout(){let x=290,bx=360,by=650,vx=250,vy=-330,a=Array.from({length:40},(_,i)=>({x:55+i%8*78,y:130+(i/8|0)*48,on:1}));return{draw(){a.filter(o=>o.on).forEach(o=>B(o.x,o.y,68,34,['#f47c91','#e6b65f','#8b83ff','#54d8c1'][o.y/48|0%4],7));B(x,790,140,20,'#76e8d8');c.fillStyle='white';c.beginPath();c.arc(bx,by,13,0,7);c.fill()},tick(dt){bx+=vx*dt;by+=vy*dt;if(bx<15||bx>705)vx=-vx;if(by<20)vy=-vy;if(by>770&&by<820&&bx>x&&bx<x+140){vy=-Math.abs(vy);vx+=(bx-x-70)*2}if(by>890)end('弹球掉落了');a.forEach(o=>{if(o.on&&bx>o.x&&bx<o.x+68&&by>o.y&&by<o.y+34){o.on=0;vy=-vy;add(10)}});if(!a.some(o=>o.on))end('全部击碎！')},down(p){x=Math.max(0,Math.min(580,p.x-70))},move(p){x=Math.max(0,Math.min(580,p.x-70))},key(k){if(k.includes('left'))x=Math.max(0,x-40);if(k.includes('right'))x=Math.min(580,x+40)}}}
 function fruit(){let a=[],t=0;return{draw(){a.forEach(o=>T(o.b?'💣':o.i,o.x,o.y,58))},tick(dt){t+=dt;if(t>.65){t=0;for(let i=0;i<2;i++)a.push({x:R(80,640),y:930,vx:R(-130,130),vy:R(-900,-650),i:C(['🍉','🍊','🍎','🍍','🥝','🍓']),b:Math.random()<.12,cut:0})}a.forEach(o=>{o.x+=o.vx*dt;o.y+=o.vy*dt;o.vy+=950*dt});a=a.filter(o=>o.y<1000&&!o.cut)},move(p){a.forEach(o=>{if(!o.cut&&Math.hypot(o.x-p.x,o.y-p.y)<48){o.cut=1;if(o.b)end('碰到炸弹了！');else add(10)}})},down(p){this.move(p)}}}
 function mole(){let n=-1,t=0,tm=25;return{draw(){for(let i=0;i<9;i++){let x=145+i%3*215,y=300+(i/3|0)*190;c.fillStyle='#3a2943';c.beginPath();c.ellipse(x,y+35,66,35,0,0,7);c.fill();T(i===n?'🐹':'🕳️',x,y+15,58)}T('剩余 '+Math.ceil(tm)+' 秒',360,95,27)},tick(dt){tm-=dt;t+=dt;if(t>.7){t=0;n=R(0,9)|0}if(tm<=0)end('时间到！')},down(p){let i=Math.round((p.y-300)/190)*3+Math.round((p.x-145)/215);if(i===n){add(10);n=-1}}}}
