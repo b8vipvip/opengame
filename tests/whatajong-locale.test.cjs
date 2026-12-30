@@ -12,7 +12,7 @@ function parseDictionary(file, exportName) {
   assert.notEqual(i, -1, 'Missing dictionary object: ' + exportName);
 
   function skip() {
-    while (i < source.length && /[\\s,]/.test(source[i])) i++;
+    while (i < source.length && /[\s,]/.test(source[i])) i++;
   }
 
   function parseObject(prefix) {
@@ -40,7 +40,7 @@ function parseDictionary(file, exportName) {
         while (i < source.length) {
           const ch = source[i++];
           if (escaped) { escaped = false; continue; }
-          if (ch === '\\\\') { escaped = true; continue; }
+          if (ch === '\\') { escaped = true; continue; }
           if (ch === '"') break;
         }
         value = JSON.parse(source.slice(start, i));
@@ -72,14 +72,14 @@ assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort(), 'Chinese locale
 for (const key of Object.keys(en)) {
   const source = en[key];
   const translated = zh[key];
-  const placeholders = value => [...value.matchAll(/\\{\\{\\s*([A-Za-z0-9_.-]+)\\s*\\}\\}/g)].map(x => x[1]).sort();
+  const placeholders = value => [...value.matchAll(/\{\{\s*([A-Za-z0-9_.-]+)\s*\}\}/g)].map(x => x[1]).sort();
   assert.deepEqual(placeholders(translated), placeholders(source), 'Interpolation mismatch: ' + key);
-  const tags = value => [...value.matchAll(/<\\/?([a-z][a-z0-9]*)\\b[^>]*>/gi)].map(x => x[0].startsWith('</') ? '/' + x[1].toLowerCase() : x[1].toLowerCase());
+  const tags = value => [...value.matchAll(/<\/?([a-z][a-z0-9]*)\b[^>]*>/gi)].map(x => x[0].startsWith('</') ? '/' + x[1].toLowerCase() : x[1].toLowerCase());
   assert.deepEqual(tags(translated), tags(source), 'HTML tag mismatch: ' + key);
   const tokens = value => [...value.matchAll(/::[a-z]+::/g)].map(x => x[0]).sort();
   assert.deepEqual(tokens(translated), tokens(source), 'Game token mismatch: ' + key);
   assert.ok(translated.trim().length > 0, 'Empty translation: ' + key);
-  assert.match(translated, /[\\u3400-\\u9fff]/u, 'Expected Chinese text: ' + key);
+  assert.match(translated, /[\u3400-\u9fff]/u, 'Expected Chinese text: ' + key);
 }
 
 console.log('WHATAJONG_ZH_AUDIT_OK: ' + Object.keys(en).length + ' matching keys; placeholders, markup and game tokens preserved');
