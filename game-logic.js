@@ -83,7 +83,37 @@
     if(level>=radii.length)return {level:a.level,x:(a.x+b.x)/2,y:(a.y+b.y)/2,r:radii[a.level],merged:false};
     return {level,x:(a.x+b.x)/2,y:(a.y+b.y)/2,r:radii[level],merged:true};
   }
-  const api={mergeLine2048,has2048Move,findMatch3Runs,swapMatch3,resolveMatch3,hasMatch3Move,landedOnPlatform,circleOverlap,mergeFruit};
+  // Clear completed rows, preserving the order of all surviving rows.
+  function clearFullRows(board){
+    const height=board.length,width=board[0].length;
+    const remaining=board.filter(row=>!row.every(Boolean)).map(row=>row.slice());
+    const cleared=height-remaining.length;
+    return {board:[...Array.from({length:cleared},()=>Array(width).fill('')),...remaining],cleared};
+  }
+  // One queued turn per grid step prevents rapid input from reversing direction.
+  function queueSnakeDirection(current,pending,next){
+    if(pending||Math.abs(next.x)+Math.abs(next.y)!==1||
+       (next.x===-current.x&&next.y===-current.y)||
+       (next.x===current.x&&next.y===current.y))return pending;
+    return {x:next.x,y:next.y};
+  }
+  function stepSnake(body,direction,food,width,height){
+    const head={x:body[0].x+direction.x,y:body[0].y+direction.y};
+    const ate=!!food&&head.x===food.x&&head.y===food.y;
+    const occupied=ate?body:body.slice(0,-1);
+    if(head.x<0||head.x>=width||head.y<0||head.y>=height||
+       occupied.some(p=>p.x===head.x&&p.y===head.y))return {body,ate:false,collision:true};
+    return {body:[head,...(ate?body:body.slice(0,-1))],ate,collision:false};
+  }
+  function placeSnakeFood(body,width,height,random=Math.random){
+    const occupied=new Set(body.map(p=>p.y*width+p.x)),free=[];
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      if(!occupied.has(y*width+x))free.push({x,y});
+    }
+    if(!free.length)return null;
+    return free[Math.min(free.length-1,Math.floor(random()*free.length))];
+  }
+  const api={clearFullRows,queueSnakeDirection,stepSnake,placeSnakeFood,mergeLine2048,has2048Move,findMatch3Runs,swapMatch3,resolveMatch3,hasMatch3Move,landedOnPlatform,circleOverlap,mergeFruit};
   root.OpenGameLogic=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

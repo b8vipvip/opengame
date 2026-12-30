@@ -33,4 +33,34 @@ const L=require('../game-logic.js');
   assert.deepEqual(L.mergeFruit({level:1,x:0,y:0},{level:1,x:10,y:0},radii),{level:2,x:5,y:0,r:15,merged:true});
   assert.equal(L.mergeFruit({level:2,x:0,y:0},{level:1,x:10,y:0},radii),null);
 }
-console.log('GAME_LOGIC_OK: 2048 merges/game-over, match-3 validation/cascades, jump landing, fruit collision/merge');
+{
+  const empty=['','',''],partial=['x','','x'],full=['a','b','c'];
+  const input=[empty,partial,full,full];
+  const result=L.clearFullRows(input);
+  assert.equal(result.cleared,2);
+  assert.deepEqual(result.board,[empty,empty,empty,partial]);
+  assert.deepEqual(input,[empty,partial,full,full]);
+  assert.notEqual(result.board[0],result.board[1]);
+  assert.deepEqual(L.clearFullRows([empty,partial]),{board:[empty,partial],cleared:0});
+}
+{
+  const right={x:1,y:0},up={x:0,y:-1},left={x:-1,y:0};
+  assert.equal(L.queueSnakeDirection(right,null,left),null);
+  assert.deepEqual(L.queueSnakeDirection(right,null,up),up);
+  assert.deepEqual(L.queueSnakeDirection(right,up,left),up);
+  assert.equal(L.queueSnakeDirection(right,null,right),null);
+  const body=[{x:1,y:1},{x:1,y:0},{x:0,y:0},{x:0,y:1}];
+  const tail=L.stepSnake(body,left,null,2,2);
+  assert.equal(tail.collision,false);
+  assert.deepEqual(tail.body,[{x:0,y:1},...body.slice(0,-1)]);
+  assert.equal(L.stepSnake(body,up,null,2,2).collision,true);
+  assert.equal(L.stepSnake(body,right,null,2,2).collision,true);
+  const grow=L.stepSnake(body,right,{x:2,y:1},3,2);
+  assert.equal(grow.ate,true);
+  assert.equal(grow.body.length,5);
+  assert.deepEqual(body,[{x:1,y:1},{x:1,y:0},{x:0,y:0},{x:0,y:1}]);
+  assert.deepEqual(L.placeSnakeFood(grow.body,3,2,()=>0),{x:2,y:0});
+  assert.equal(L.placeSnakeFood(body,2,2),null);
+  assert.ok(!body.some(p=>{const f=L.placeSnakeFood(body,3,3,()=>.999);return p.x===f.x&&p.y===f.y}));
+}
+console.log('GAME_LOGIC_OK: 2048 merges/game-over, match-3 validation/cascades, jump landing, fruit collision/merge, completed rows, snake turns/tail/food');
