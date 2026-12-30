@@ -1,0 +1,85 @@
+# Whatajong 简体中文运行时接入说明
+
+本文件针对上游固定版本 `45fe3da7a7d1e87a66ae41b72ee74cc4e0a920d5`。这是可复核的最小接入改动说明；当前 OpenGame 仓库只保存词典和集成补丁说明，没有复制上游完整应用源码。
+
+## 已确认的上游行为
+
+1. `src/renderer/i18n/useTranslation.ts` 当前只导入 `en`、`es`，`DICTIONARIES` 也只有这两个键。
+2. `src/renderer/routes/settings.tsx` 的 `LOCALES` 只提供英语和西班牙语。
+3. `src/renderer/state/globalState.tsx` 初始值直接保存 `navigator.language`，常见值为 `zh-CN` 或 `zh-Hans-CN`，并不等于词典键 `zh`。
+4. `src/renderer/index.html` 的 HTML 根节点固定写着 `lang="en"`。
+
+因此仅添加 `zh.ts` 不会让中文自动生效。
+
+## 最小接入补丁
+
+### 1. 修改 `src/renderer/i18n/useTranslation.ts`
+
+保留现有 import，并添加：
+
+```ts
+import { createEffect, createMemo } from "solid-js"
+import { zh } from "./zh"
+
+const DICTIONARIES = { en, es, zh } as const
+type Locale = keyof typeof DICTIONARIES
+
+export function normalizeLocale(input: string): Locale {
+  const normalized = input.trim().toLowerCase().replaceAll("_", "-")
+  if (normalized === "zh" || normalized.startsWith("zh-")) return "zh"
+  if (normalized === "es" || normalized.startsWith("es-")) return "es"
+  return "en"
+}
+```
+
+把原有的 `import { createMemo } from "solid-js"` 删除，避免重复导入。然后在 `useTranslation()` 中用以下逻辑替换当前词典选择：
+
+```ts
+  const locale = createMemo(() => normalizeLocale(global.locale))
+  const flatDict = createMemo(() => i18n.flatten(DICTIONARIES[locale()]))
+  createEffect(() => {
+    document.documentElement.lang =
+      locale() === "zh" ? "zh-CN" : locale()
+  })
+```
+
+保留原有的 `t` 和 `proxyTranslator` 返回逻辑。
+
+### 2. 修改 `src/renderer/routes/settings.tsx`
+
+从 `useTranslation.ts` 导入 `normalizeLocale`，并将语言表替换为：
+
+```ts
+const LOCALES = {
+  en: "English",
+  es: "Español",
+  zh: "简体中文",
+} as const
+```
+
+在设置组件中，将 Select 的受控值改为：
+
+```tsx
+value={normalizeLocale(globalState.locale)}
+```
+
+原来的 `onChange` 可保留；选择简体中文时写入 `zh`。旧用户已保存的 `zh-CN`、`zh-Hans`、`zh-Hans-CN` 等值会被规范化为 `zh`，不会回退英文。
+
+### 3. 修改 `src/renderer/index.html`
+
+将根元素的 `<html lang="en">` 改为 `<html lang="zh-CN">` 仅作为无 JS 时的初始回退；运行后由上面的 Solid effect 根据当前语言同步更新。
+
+## 接入验收清单
+
+- [ ] `zh.ts` 放入 `src/renderer/i18n/zh.ts`。
+- [ ] `zh-CN`、`zh-Hans`、`zh-Hans-CN`、`zh` 均规范化为 `zh`。
+- [ ] `es`、`es-ES` 仍选择西班牙语；未知语言安全回退英语。
+- [ ] 设置页面可选“简体中文”，刷新后保留选择。
+- [ ] document.documentElement.lang 与当前界面语言一致。
+- [ ] 执行 `pnpm tsc`、`pnpm test -- --run`、`pnpm build`。
+- [ ] 在桌面和窄屏移动视口检查首页、教程、设置、商店、牌面说明、胜负结算和动态插值。
+- [ ] 确认原有英语/西班牙语切换、存档和游戏流程无回归。
+
+## 重要限制
+
+该接入说明还不是上游源码合并，也不代表网页运行验收已完成。OpenGame 当前没有上游 Whatajong 的完整源码、依赖锁文件和运行资源，因此不能在本仓库声称已完成其构建或真机验收。需要在隔离的上游工作副本中应用以上改动并执行验收，再决定以独立子应用方式接入 OpenGame。
