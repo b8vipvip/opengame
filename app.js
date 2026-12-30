@@ -210,7 +210,7 @@ function watermelon(){
             add(merged.level*20);i=-1;break;
           }
         }
-        const dist=Math.max(1,hit.distance),overlap=hit.minDistance-dist,nx=hit.dx/dist,ny=hit.dy/dist;
+        const overlap=hit.minDistance-hit.distance,nx=hit.nx,ny=hit.ny;
         a.x-=nx*overlap*.5;b.x+=nx*overlap*.5;a.y-=ny*overlap*.5;b.y+=ny*overlap*.5;
         const relative=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
         if(relative<0){const impulse=-relative*.42;a.vx-=impulse*nx;a.vy-=impulse*ny;b.vx+=impulse*nx;b.vy+=impulse*ny}
@@ -222,21 +222,22 @@ function watermelon(){
   };
 }
 function match3(){
-  function fresh(){let board=Array.from({length:8},()=>Array(8).fill(0));for(let y=0;y<8;y++)for(let x=0;x<8;x++){let choices=[0,1,2,3,4].filter(v=>!(x>=2&&board[y][x-1]===v&&board[y][x-2]===v)&&!(y>=2&&board[y-1][x]===v&&board[y-2][x]===v));board[y][x]=C(choices)}return board}
-  let a=fresh(),selected=null;
-  function shuffle(){a=fresh();selected=null}
+  let a=Logic.createMatch3Board(),selected=null,notice=0;
+  function shuffle(){a=Logic.createMatch3Board();selected=null;notice=2}
   return {
     draw(){
       a.forEach((row,y)=>row.forEach((v,x)=>{const xx=62+x*75,yy=170+y*75;B(xx,yy,66,66,['#ff7797','#6fd8c5','#8e83ff','#f4c86a','#78aaff'][v],12);T(['●','◆','✦','♥','★'][v],xx+33,yy+47,34);if(selected&&selected.x===x&&selected.y===y){c.strokeStyle='#fff';c.lineWidth=5;c.strokeRect(xx+2,yy+2,62,62)}}));
-      T('交换相邻宝石，匹配三个或更多',360,95,22,'#dce5ff');
+      T(notice>0?'棋盘已重排，继续挑战！':'交换相邻宝石，匹配三个或更多',360,95,22,'#dce5ff');
     },
-    tick(){},
+    tick(dt){notice=Math.max(0,notice-dt)},
     down(p){
       const x=Math.floor((p.x-62)/75),y=Math.floor((p.y-170)/75);
       if(x<0||x>7||y<0||y>7)return;
       if(!selected){selected={x,y};return}
+      if(selected.x===x&&selected.y===y){selected=null;return}
+      if(Math.abs(x-selected.x)+Math.abs(y-selected.y)!==1){selected={x,y};return}
       const result=Logic.resolveMatch3(a,selected,{x,y});
-      if(result.accepted){a=result.board;add(result.score);if(!Logic.hasMatch3Move(a))shuffle()}
+      if(result.accepted){a=result.board;add(result.score);if(result.reshuffled)notice=2}
       selected=null;
     },
     key(k){if(k==='r')shuffle()}
