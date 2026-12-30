@@ -31,7 +31,7 @@
 | 14 | Citybound | [上游链接](https://github.com/citybound/citybound) | 待许可证/技术审查 |
 | 15 | Cytopia | [上游链接](https://github.com/CytopiaTeam/Cytopia) | 待许可证/技术审查 |
 | 16 | Egregoria | [上游链接](https://github.com/Uriopass/Egregoria) | 待许可证/技术审查 |
-| 17 | IsoCity | [上游链接](https://github.com/amilich/isometric-city) | 待许可证/技术审查 |
+| 17 | IsoCity | [上游链接](https://github.com/amilich/isometric-city) | 中文资源已归档，结构审计 CI 通过；待语义校对/集成验收 |
 | 18 | Julius | [上游链接](https://github.com/bvschaik/julius) | 待许可证/技术审查 |
 | 19 | micropolisJS | [上游链接](https://github.com/graememcc/micropolisJS) | 待许可证/技术审查 |
 | 20 | Unknown Horizons | [上游链接](https://unknown-horizons.org) | 待许可证/技术审查 |
