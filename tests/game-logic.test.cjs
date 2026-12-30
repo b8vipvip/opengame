@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict');
+const L=require('../game-logic.js');
+{
+  const r=L.mergeLine2048([2,2,2,2]);
+  assert.deepEqual(r.line,[4,4,0,0]);assert.equal(r.score,8);
+  const once=L.mergeLine2048([4,4,4,0]);
+  assert.deepEqual(once.line,[8,4,0,0]);assert.equal(once.score,8);
+}
+{
+  assert.equal(L.has2048Move([2,4,8,16,32,64,128,256,512,1024,2,4,8,16,32,64]),false);
+  assert.equal(L.has2048Move([2,4,8,16,32,64,128,256,512,1024,2,4,8,16,32,32]),true);
+}
+{
+  const board=[[0,1,2],[1,0,1],[2,0,2]];
+  const invalid=L.swapMatch3(board,{x:0,y:0},{x:0,y:1});
+  assert.equal(invalid.accepted,false);assert.deepEqual(invalid.board,board);
+  const valid=L.swapMatch3(board,{x:1,y:0},{x:1,y:1});
+  assert.equal(valid.accepted,true);assert.equal(valid.matches.size,3);
+  const resolved=L.resolveMatch3(board,{x:1,y:0},{x:1,y:1},()=>.4);
+  assert.equal(resolved.accepted,true);assert.ok(resolved.score>=30);assert.equal(resolved.board.length,3);
+  assert.equal(L.hasMatch3Move([[0,1,2],[1,2,0],[2,0,1]]),false);
+}
+{
+  assert.equal(L.landedOnPlatform(90,110,100,10,50,30,70,20),true);
+  assert.equal(L.landedOnPlatform(110,120,100,10,50,30,70,20),false);
+  assert.equal(L.landedOnPlatform(90,110,100,10,20,30,70,20),false);
+}
+{
+  assert.equal(L.circleOverlap({x:0,y:0,r:10},{x:15,y:0,r:10}).overlap,true);
+  assert.equal(L.circleOverlap({x:0,y:0,r:10},{x:25,y:0,r:10}).overlap,false);
+  const radii=[0,10,15,20];
+  assert.deepEqual(L.mergeFruit({level:1,x:0,y:0},{level:1,x:10,y:0},radii),{level:2,x:5,y:0,r:15,merged:true});
+  assert.equal(L.mergeFruit({level:2,x:0,y:0},{level:1,x:10,y:0},radii),null);
+}
+console.log('GAME_LOGIC_OK: 2048 merges/game-over, match-3 validation/cascades, jump landing, fruit collision/merge');
