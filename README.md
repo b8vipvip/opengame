@@ -16,7 +16,7 @@
 
 ## 首款试点
 
-首款选择 **Pac-Man 原版移植**，上游代码：[platzhersh/pacman-canvas](https://github.com/platzhersh/pacman-canvas)。项目具有多年版本历史、移动端适配记录，并已导入原版地图/精灵/字体/音频。试点采用沉浸式卡面 + 上游试玩页 WebView，静态构建已通过；游戏内 UI 仍有英文，尚未完成真机验收和正式发布。具体进度与限制见 [games/pacman/PORTING.md](games/pacman/PORTING.md)。
+首款选择 **Pac-Man 原版移植**，上游代码：[platzhersh/pacman-canvas](https://github.com/platzhersh/pacman-canvas)。项目具有多年版本历史、移动端适配记录，并已导入原版地图/精灵/字体/音频。试点采用沉浸式卡面 + 原版 TypeScript 引擎的 Taro Canvas 2D 运行方式，静态构建已通过；迷宫与 Pac-Man 已在预览中运行，幽灵精灵图与真机验收仍在收尾，尚未正式发布。具体进度与限制见 [games/pacman/PORTING.md](games/pacman/PORTING.md)。
 
 ## 工程验收
 
