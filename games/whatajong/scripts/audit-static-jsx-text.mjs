@@ -40,7 +40,8 @@ function add(sourceFile, node, kind, raw) {
 walk(root);
 for (const file of scanned) {
   const source = fs.readFileSync(file, "utf8");
-  const sourceFile = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const scriptKind = file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+  const sourceFile = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, scriptKind);
   const visit = (node) => {
     if (ts.isJsxText(node)) add(sourceFile, node, "jsx-text", node.text);
     if (ts.isJsxAttribute(node) && ts.isIdentifier(node.name) && attributeNames.has(node.name.text)) {
