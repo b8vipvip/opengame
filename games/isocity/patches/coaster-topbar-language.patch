@@ -1,0 +1,336 @@
+diff --git a/src/components/coaster/TopBar.tsx b/src/components/coaster/TopBar.tsx
+--- a/src/components/coaster/TopBar.tsx
++++ b/src/components/coaster/TopBar.tsx
+@@ -1,10 +1,18 @@
+ 'use client';
+ 
+ import React from 'react';
++import { msg, useMessages } from 'gt-next';
+ import { useCoaster } from '@/context/CoasterContext';
+ import { Button } from '@/components/ui/button';
+ import { Slider } from '@/components/ui/slider';
++import { LanguageSelector } from '@/components/ui/LanguageSelector';
+ 
++const UI_LABELS = {
++  pause: msg('Pause'), normalSpeed: msg('Normal speed'), fast: msg('Fast'), superFast: msg('Super fast'),
++  cash: msg('Cash'), guests: msg('Guests'), rating: msg('Rating'), ticket: msg('Ticket'),
++  finances: msg('Finances'), settings: msg('Settings'),
++};
++
+ // =============================================================================
+ // SPEED ICONS
+ // =============================================================================
+@@ -48,6 +56,7 @@
+ 
+ export function TopBar() {
+   const { state, setSpeed, setActivePanel, setParkSettings } = useCoaster();
++  const m = useMessages();
+   const { settings, stats, finances, year, month, day, hour, minute, speed } = state;
+   
+   // Calculate demand based on ticket price
+@@ -81,7 +90,7 @@
+           size="icon"
+           className="h-8 w-8"
+           onClick={() => setSpeed(0)}
++          title={String(m(UI_LABELS.pause))}
+-          title="Pause"
+         >
+           <PauseIcon />
+         </Button>
+@@ -90,7 +99,7 @@
+           size="icon"
+           className="h-8 w-8"
+           onClick={() => setSpeed(1)}
++          title={String(m(UI_LABELS.normalSpeed))}
+-          title="Normal speed"
+         >
+           <PlayIcon />
+         </Button>
+@@ -99,7 +108,7 @@
+           size="icon"
+           className="h-8 w-8"
+           onClick={() => setSpeed(2)}
++          title={String(m(UI_LABELS.fast))}
+-          title="Fast"
+         >
+           <FastForwardIcon />
+         </Button>
+@@ -108,7 +117,7 @@
+           size="icon"
+           className="h-8 w-8"
+           onClick={() => setSpeed(3)}
++          title={String(m(UI_LABELS.superFast))}
+-          title="Super fast"
+         >
+           <SuperFastIcon />
+         </Button>
+@@ -122,19 +131,19 @@
+         {/* Money */}
+         <div className="flex flex-col items-center">
+           <span className="text-green-400 font-medium">${finances.cash.toLocaleString()}</span>
++          <span className="text-white/40 text-xs">{String(m(UI_LABELS.cash))}</span>
+-          <span className="text-white/40 text-xs">Cash</span>
+         </div>
+         
+         {/* Guests */}
+         <div className="flex flex-col items-center">
+           <span className="text-blue-400 font-medium">{stats.guestsInPark}</span>
++          <span className="text-white/40 text-xs">{String(m(UI_LABELS.guests))}</span>
+-          <span className="text-white/40 text-xs">Guests</span>
+         </div>
+         
+         {/* Park Rating */}
+         <div className="flex flex-col items-center">
+           <span className="text-yellow-400 font-medium">{stats.parkRating}</span>
++          <span className="text-white/40 text-xs">{String(m(UI_LABELS.rating))}</span>
+-          <span className="text-white/40 text-xs">Rating</span>
+         </div>
+       </div>
+       
+@@ -143,7 +152,7 @@
+       
+       {/* Ticket Price Slider - compact */}
+       <div className="flex items-center gap-2">
++        <span className="text-white/70 text-xs">{String(m(UI_LABELS.ticket))}</span>
+-        <span className="text-white/70 text-xs">Ticket</span>
+         <Slider
+           value={[ticketPrice]}
+           onValueChange={(value) => setParkSettings({ entranceFee: value[0] })}
+@@ -165,15 +174,16 @@
+           size="sm"
+           onClick={() => setActivePanel(state.activePanel === 'finances' ? 'none' : 'finances')}
+         >
++          {String(m(UI_LABELS.finances))}
+-          Finances
+         </Button>
+         <Button
+           variant={state.activePanel === 'settings' ? 'default' : 'ghost'}
+           size="sm"
+           onClick={() => setActivePanel(state.activePanel === 'settings' ? 'none' : 'settings')}
+         >
++          {String(m(UI_LABELS.settings))}
+-          Settings
+         </Button>
++        <LanguageSelector iconOnly={false} variant="ghost" iconSize={14} />
+       </div>
+     </div>
+   );
+diff --git a/src/components/coaster/mobile/CoasterMobileTopBar.tsx b/src/components/coaster/mobile/CoasterMobileTopBar.tsx
+--- a/src/components/coaster/mobile/CoasterMobileTopBar.tsx
++++ b/src/components/coaster/mobile/CoasterMobileTopBar.tsx
+@@ -1,12 +1,14 @@
+ 'use client';
+ 
+ import React, { useState, useCallback } from 'react';
++import { msg, useMessages } from 'gt-next';
+ import { useCoaster } from '@/context/CoasterContext';
+ import { Tile, TOOL_INFO } from '@/games/coaster/types';
+ import { WEATHER_DISPLAY } from '@/games/coaster/types/economy';
+ import { Button } from '@/components/ui/button';
+ import { Card } from '@/components/ui/card';
+ import { Slider } from '@/components/ui/slider';
++import { LanguageSelector } from '@/components/ui/LanguageSelector';
+ import { Separator } from '@/components/ui/separator';
+ import {
+   Dialog,
+@@ -59,16 +61,13 @@
+ // =============================================================================
+ 
+ const UI_LABELS = {
++  cash: msg('Cash'), guests: msg('Guests'), rating: msg('Rating'), ticket: msg('Ticket'),
++  ticketPrice: msg('Ticket Price'), exitToMainMenu: msg('Exit to Main Menu'),
++  exitDialogTitle: msg('Exit to Main Menu'),
++  exitDialogDescription: msg('Would you like to save your park before exiting?'),
++  exitWithoutSaving: msg('Exit Without Saving'), saveAndExit: msg('Save & Exit'),
++  pause: msg('Pause'), normalSpeed: msg('Normal speed'), doubleSpeed: msg('2x speed'),
++  tripleSpeed: msg('3x speed'), invitePlayers: msg('Invite Players'), open: msg('Open'), closed: msg('Closed'),
+-  cash: 'Cash',
+-  guests: 'Guests',
+-  rating: 'Rating',
+-  ticket: 'Ticket',
+-  ticketPrice: 'Ticket Price',
+-  exitToMainMenu: 'Exit to Main Menu',
+-  exitDialogTitle: 'Exit to Main Menu',
+-  exitDialogDescription: 'Would you like to save your park before exiting?',
+-  exitWithoutSaving: 'Exit Without Saving',
+-  saveAndExit: 'Save & Exit',
+ };
+ 
+ // =============================================================================
+@@ -113,6 +112,7 @@
+   onExit,
+ }: CoasterMobileTopBarProps) {
+   const { state, setSpeed, setParkSettings, saveGame } = useCoaster();
++  const m = useMessages();
+   const { settings, stats, finances, year, month, day, hour, minute, speed, weather } = state;
+   const [showDetails, setShowDetails] = useState(false);
+   const [showExitDialog, setShowExitDialog] = useState(false);
+@@ -164,13 +164,13 @@
+               <span className={`text-xs font-mono font-semibold ${finances.cash < 0 ? 'text-red-500' : finances.cash < 1000 ? 'text-amber-500' : 'text-green-500'}`}>
+                 ${finances.cash >= 1000000 ? `${(finances.cash / 1000000).toFixed(1)}M` : finances.cash >= 1000 ? `${(finances.cash / 1000).toFixed(0)}k` : finances.cash.toLocaleString()}
+               </span>
++              <span className="text-[9px] text-muted-foreground">{String(m(UI_LABELS.cash))}</span>
+-              <span className="text-[9px] text-muted-foreground">{UI_LABELS.cash}</span>
+             </div>
+             <div className="flex flex-col items-start">
+               <span className="text-xs font-mono font-semibold text-blue-400">
+                 {stats.guestsInPark}
+               </span>
++              <span className="text-[9px] text-muted-foreground">{String(m(UI_LABELS.guests))}</span>
+-              <span className="text-[9px] text-muted-foreground">{UI_LABELS.guests}</span>
+             </div>
+           </button>
+ 
+@@ -182,7 +182,7 @@
+                 className={`h-6 w-6 min-w-6 p-0 m-0 flex items-center justify-center rounded-none ${
+                   speed === 0 ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent/20'
+                 }`}
++                title={String(m(UI_LABELS.pause))}
+-                title="Pause"
+               >
+                 <PauseIcon size={12} />
+               </button>
+@@ -191,7 +191,7 @@
+                 className={`h-6 w-6 min-w-6 p-0 m-0 flex items-center justify-center rounded-none ${
+                   speed === 1 ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent/20'
+                 }`}
++                title={String(m(UI_LABELS.normalSpeed))}
+-                title="Normal speed"
+               >
+                 <PlayIcon size={12} />
+               </button>
+@@ -200,7 +200,7 @@
+                 className={`h-6 w-6 min-w-6 p-0 m-0 flex items-center justify-center rounded-none ${
+                   speed === 2 ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent/20'
+                 }`}
++                title={String(m(UI_LABELS.doubleSpeed))}
+-                title="2x speed"
+               >
+                 <div className="flex items-center -space-x-[5px]">
+                   <PlayIcon size={12} />
+@@ -212,7 +212,7 @@
+                 className={`h-6 w-6 min-w-6 p-0 m-0 flex items-center justify-center rounded-none ${
+                   speed === 3 ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent/20'
+                 }`}
++                title={String(m(UI_LABELS.tripleSpeed))}
+-                title="3x speed"
+               >
+                 <div className="flex items-center -space-x-[7px]">
+                   <PlayIcon size={12} />
+@@ -226,17 +226,18 @@
+               <button
+                 onClick={onShare}
+                 className="h-6 w-6 p-0 m-0 flex items-center justify-center text-muted-foreground hover:text-foreground"
++                title={String(m(UI_LABELS.invitePlayers))}
+-                title="Invite Players"
+               >
+                 <Users className="w-3.5 h-3.5" />
+               </button>
+             )}
++            <LanguageSelector useDrawer iconSize={14} />
+             {/* Exit button */}
+             {onExit && (
+               <button
+                 onClick={() => setShowExitDialog(true)}
+                 className="h-6 w-6 p-0 m-0 flex items-center justify-center text-muted-foreground hover:text-foreground"
++                title={String(m(UI_LABELS.exitToMainMenu))}
+-                title="Exit to Main Menu"
+               >
+                 <svg 
+                   className="w-3 h-3 -scale-x-100" 
+@@ -255,7 +256,7 @@
+         <div className="flex items-center justify-between px-3 py-1 border-t border-sidebar-border/50 bg-secondary/30">
+           <div className="flex items-center gap-3">
+             <div className="flex items-center gap-1">
++              <span className="text-[9px] text-muted-foreground">{String(m(UI_LABELS.rating))}</span>
+-              <span className="text-[9px] text-muted-foreground">{UI_LABELS.rating}</span>
+               <span className={`text-[10px] font-mono font-semibold ${
+                 stats.parkRating >= 700 ? 'text-green-400' : 
+                 stats.parkRating >= 400 ? 'text-amber-400' : 'text-red-400'
+@@ -273,7 +274,7 @@
+               }
+             }}
+           >
++            <span className="text-[9px] text-muted-foreground">{String(m(UI_LABELS.ticket))}</span>
+-            <span className="text-[9px] text-muted-foreground">{UI_LABELS.ticket}</span>
+             <span className="text-[10px] font-mono text-green-400">${settings.entranceFee}</span>
+           </button>
+ 
+@@ -285,7 +286,7 @@
+         {/* Ticket Price Slider Row */}
+         {showTicketSlider && !selectedTile && (
+           <div className="border-t border-sidebar-border/50 bg-secondary/30 px-3 py-0.5 flex items-center gap-2 text-[10px]">
++            <span className="text-muted-foreground whitespace-nowrap">{String(m(UI_LABELS.ticketPrice))}</span>
+-            <span className="text-muted-foreground whitespace-nowrap">{UI_LABELS.ticketPrice}</span>
+             <Slider
+               value={[settings.entranceFee]}
+               onValueChange={(value) => setParkSettings({ entranceFee: value[0] })}
+@@ -315,7 +316,7 @@
+             {/* Operating status */}
+             {selectedTile.building.operating !== undefined && (
+               <span className={`shrink-0 ${selectedTile.building.operating ? 'text-green-400' : 'text-muted-foreground/60'}`}>
++                {selectedTile.building.operating ? String(m(UI_LABELS.open)) : String(m(UI_LABELS.closed))}
+-                {selectedTile.building.operating ? 'Open' : 'Closed'}
+               </span>
+             )}
+             
+@@ -368,19 +369,19 @@
+             <div className="p-4 grid grid-cols-4 gap-3">
+               <StatItem
+                 icon={<span className="text-green-400">$</span>}
++                label={String(m(UI_LABELS.cash))}
+-                label={UI_LABELS.cash}
+                 value={finances.cash}
+                 color={finances.cash < 0 ? 'text-red-500' : 'text-green-500'}
+               />
+               <StatItem
+                 icon={<span className="text-blue-400">👤</span>}
++                label={String(m(UI_LABELS.guests))}
+-                label={UI_LABELS.guests}
+                 value={stats.guestsInPark}
+                 color="text-blue-400"
+               />
+               <StatItem
+                 icon={<span className="text-yellow-400">⭐</span>}
++                label={String(m(UI_LABELS.rating))}
+-                label={UI_LABELS.rating}
+                 value={stats.parkRating}
+                 color={stats.parkRating >= 700 ? 'text-green-400' : stats.parkRating >= 400 ? 'text-amber-400' : 'text-red-400'}
+               />
+@@ -417,7 +418,7 @@
+             {/* Ticket price slider */}
+             <div className="p-4">
+               <div className="flex items-center justify-between mb-2">
++                <span className="text-sm text-muted-foreground">{String(m(UI_LABELS.ticketPrice))}</span>
+-                <span className="text-sm text-muted-foreground">{UI_LABELS.ticketPrice}</span>
+                 <span className="text-sm font-mono text-foreground">${settings.entranceFee}</span>
+               </div>
+               <Slider
+@@ -441,9 +442,9 @@
+       <Dialog open={showExitDialog} onOpenChange={setShowExitDialog}>
+         <DialogContent className="sm:max-w-md">
+           <DialogHeader>
++            <DialogTitle>{String(m(UI_LABELS.exitDialogTitle))}</DialogTitle>
+-            <DialogTitle>{UI_LABELS.exitDialogTitle}</DialogTitle>
+             <DialogDescription>
++              {String(m(UI_LABELS.exitDialogDescription))}
+-              {UI_LABELS.exitDialogDescription}
+             </DialogDescription>
+           </DialogHeader>
+           <DialogFooter className="flex-col sm:flex-row gap-2">
+@@ -452,13 +453,13 @@
+               onClick={handleExitWithoutSaving}
+               className="w-full sm:w-auto"
+             >
++              {String(m(UI_LABELS.exitWithoutSaving))}
+-              {UI_LABELS.exitWithoutSaving}
+             </Button>
+             <Button
+               onClick={handleSaveAndExit}
+               className="w-full sm:w-auto"
+             >
++              {String(m(UI_LABELS.saveAndExit))}
+-              {UI_LABELS.saveAndExit}
+             </Button>
+           </DialogFooter>
+         </DialogContent>
