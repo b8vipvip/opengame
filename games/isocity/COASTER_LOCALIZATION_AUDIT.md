@@ -48,3 +48,8 @@ The current upstream snapshot already contains a shared zh locale configuration 
 ## Pinned upstream build workflow
 
 The workflow `.github/workflows/isocity-coaster-upstream-integration.yml` checks out `amilich/isometric-city@b774dd7913103e9dd9ec51b2151893c22683886e`, applies `patches/coaster-topbar-language.patch`, then runs `npm ci`, TypeScript, ESLint on both patched Coaster top bars, and a Next.js production build. This is the first compile gate for the prepared patch; a passing build still does not close the full Coaster localization issue because the sidebar, panels, dialogs, tooltips, tile labels and actual desktop/mobile screenshots remain to be audited.
+
+
+## Static Coaster text audit
+
+The pinned-upstream workflow now scans `src/components/coaster` and `src/app/coaster` for hardcoded JSX text and visible/accessibility attributes outside GT `<T>` wrappers. It uploads `isocity-coaster-static-text-audit.json` so the remaining labels can be localized systematically rather than guessed. The scan is informational and does not alter upstream game logic or assets.

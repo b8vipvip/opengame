@@ -45,6 +45,8 @@ jobs:
           git -C .work/isometric-city apply --check "$GITHUB_WORKSPACE/games/isocity/patches/coaster-topbar-language.patch"
           git -C .work/isometric-city apply "$GITHUB_WORKSPACE/games/isocity/patches/coaster-topbar-language.patch"
           git -C .work/isometric-city diff --check
+          mkdir -p .work/isometric-city/scripts
+          cp "$GITHUB_WORKSPACE/games/isocity/scripts/audit-coaster-static-text.mjs" .work/isometric-city/scripts/audit-coaster-static-text.mjs
 
       - name: Install pinned upstream dependencies
         working-directory: .work/isometric-city
@@ -65,3 +67,15 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: opengame-ci-placeholder
           GT_TOKEN: opengame-ci-placeholder
         run: npx next build
+
+      - name: Audit remaining Coaster renderer text
+        working-directory: .work/isometric-city
+        run: node scripts/audit-coaster-static-text.mjs src/components/coaster src/app/coaster --out ../isocity-coaster-static-text-audit.json
+
+      - name: Upload Coaster static text audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: isocity-coaster-static-text-audit
+          path: .work/isocity-coaster-static-text-audit.json
+          if-no-files-found: error
+          retention-days: 7
