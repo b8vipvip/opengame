@@ -76,20 +76,19 @@ for (const key of Object.keys(en)) {
   const source = en[key];
   const spanish = es[key];
   const translated = zh[key];
-  const placeholders = value => [...value.matchAll(/\\{\\{\\s*([A-Za-z0-9_.-]+)\\s*\\}\\}/g)].map(x => x[1]).sort();
-  assert.deepEqual(placeholders(spanish), placeholders(source), 'Spanish interpolation mismatch: ' + key);
-  const tags = value => [...value.matchAll(/<\\/?([a-z][a-z0-9]*)\\b[^>]*>/gi)].map(x => x[0].startsWith('</') ? '/' + x[1].toLowerCase() : x[1].toLowerCase());
-  assert.deepEqual(tags(spanish), tags(source), 'Spanish HTML tag mismatch: ' + key);
+  const placeholders = value => [...value.matchAll(/\{\{\s*([A-Za-z0-9_.-]+)\s*\}\}/g)].map(x => x[1]).sort();
+  const tags = value => [...value.matchAll(/<\/?([a-z][a-z0-9]*)\b[^>]*>/gi)].map(x => x[0].startsWith('</') ? '/' + x[1].toLowerCase() : x[1].toLowerCase());
   const tokens = value => [...value.matchAll(/::[a-z]+::/g)].map(x => x[0]).sort();
+
+  assert.deepEqual(placeholders(spanish), placeholders(source), 'Spanish interpolation mismatch: ' + key);
+  assert.deepEqual(tags(spanish), tags(source), 'Spanish HTML tag mismatch: ' + key);
   assert.deepEqual(tokens(spanish), tokens(source), 'Spanish game token mismatch: ' + key);
   assert.ok(spanish.trim().length > 0, 'Empty Spanish translation: ' + key);
-  const placeholders = value => [...value.matchAll(/\{\{\s*([A-Za-z0-9_.-]+)\s*\}\}/g)].map(x => x[1]).sort();
-  assert.deepEqual(placeholders(translated), placeholders(source), 'Interpolation mismatch: ' + key);
-  const tags = value => [...value.matchAll(/<\/?([a-z][a-z0-9]*)\b[^>]*>/gi)].map(x => x[0].startsWith('</') ? '/' + x[1].toLowerCase() : x[1].toLowerCase());
-  assert.deepEqual(tags(translated), tags(source), 'HTML tag mismatch: ' + key);
-  const tokens = value => [...value.matchAll(/::[a-z]+::/g)].map(x => x[0]).sort();
-  assert.deepEqual(tokens(translated), tokens(source), 'Game token mismatch: ' + key);
-  assert.ok(translated.trim().length > 0, 'Empty translation: ' + key);
+
+  assert.deepEqual(placeholders(translated), placeholders(source), 'Chinese interpolation mismatch: ' + key);
+  assert.deepEqual(tags(translated), tags(source), 'Chinese HTML tag mismatch: ' + key);
+  assert.deepEqual(tokens(translated), tokens(source), 'Chinese game token mismatch: ' + key);
+  assert.ok(translated.trim().length > 0, 'Empty Chinese translation: ' + key);
   assert.match(translated, /[\u3400-\u9fff]/u, 'Expected Chinese text: ' + key);
 }
 
