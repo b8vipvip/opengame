@@ -52,6 +52,8 @@ jobs:
           git -C .work/whatajong apply "$GITHUB_WORKSPACE/games/whatajong/patches/zh-runtime.patch"
           cp "$GITHUB_WORKSPACE/games/whatajong/zh.ts" .work/whatajong/src/renderer/i18n/zh.ts
           cp "$GITHUB_WORKSPACE/games/whatajong/tests/useTranslation.runtime.test.tsx" .work/whatajong/src/renderer/i18n/useTranslation.runtime.test.tsx
+          mkdir -p .work/whatajong/scripts
+          cp "$GITHUB_WORKSPACE/games/whatajong/scripts/audit-static-jsx-text.mjs" .work/whatajong/scripts/audit-static-jsx-text.mjs
           git -C .work/whatajong diff --check
 
       - name: Install pinned upstream dependencies
@@ -70,10 +72,16 @@ jobs:
         working-directory: .work/whatajong
         run: pnpm build
 
+      - name: Audit remaining hardcoded renderer text
+        working-directory: .work/whatajong
+        run: node scripts/audit-static-jsx-text.mjs src/renderer --out ../whatajong-static-text-audit.json
+
       - name: Upload browser build
         uses: actions/upload-artifact@v4
         with:
           name: whatajong-browser-build
-          path: .work/whatajong/dist/
+          path: |
+            .work/whatajong/dist/
+            .work/whatajong-static-text-audit.json
           if-no-files-found: error
           retention-days: 7

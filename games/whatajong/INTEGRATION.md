@@ -107,3 +107,8 @@ This closes the upstream compile/test/build portion of issue #7 and the build po
 ## Runtime locale persistence test
 
 `tests/useTranslation.runtime.test.tsx` is copied into the pinned upstream worktree by the CI workflow and runs under jsdom. It starts from a persisted `zh-Hans-CN` browser locale, verifies the Chinese settings dictionary and `document.documentElement.lang`, switches through `es-ES` and an unknown locale, then reloads from localStorage and verifies Simplified Chinese persists. This adds runtime-level coverage for locale selection and persistence; it still does not replace full-screen visual QA or real desktop/mobile device acceptance.
+
+
+## Static renderer text audit
+
+The pinned upstream CI now scans TSX text nodes and visible/accessibility attributes (`title`, `aria-label`, `placeholder`, `alt`, `label`, `description`, `tooltip`) for hardcoded English outside the translation dictionaries. The report is uploaded with the browser build as `whatajong-static-text-audit.json`; it is an inventory for translation work, not a blanket failure gate, so product names and intentional identifiers can be reviewed before editing.
