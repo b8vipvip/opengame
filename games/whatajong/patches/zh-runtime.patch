@@ -1,0 +1,73 @@
+diff --git a/src/renderer/i18n/useTranslation.ts b/src/renderer/i18n/useTranslation.ts
+index 6a77ea507db28139b17db4e5c8912cb487157989..0000000000000000000000000000000000000000 100644
+--- a/src/renderer/i18n/useTranslation.ts
++++ b/src/renderer/i18n/useTranslation.ts
+@@ -1,21 +1,34 @@
+ import { useGlobalState } from "@/state/globalState"
+ import * as i18n from "@solid-primitives/i18n"
+-import { createMemo } from "solid-js"
++import { createEffect, createMemo } from "solid-js"
+ import { en } from "./en"
+ import { es } from "./es"
++import { zh } from "./zh"
+ 
+-const DICTIONARIES = { en, es } as const
++const DICTIONARIES = { en, es, zh } as const
+ type Locale = keyof typeof DICTIONARIES
+ export type Translator = i18n.ChainedTranslator<i18n.Flatten<typeof en>>
+ 
++export function normalizeLocale(input: string): Locale {
++  const normalized = input.trim().toLowerCase().replace(/_/g, "-")
++  if (normalized === "zh" || normalized.startsWith("zh-")) return "zh"
++  if (normalized === "es" || normalized.startsWith("es-")) return "es"
++  return "en"
++}
++
+ export function useTranslation() {
+   const global = useGlobalState()
+   const flatDict = createMemo(() => {
+-    const locale = global.locale as Locale
+-    const dict = DICTIONARIES[locale] ?? DICTIONARIES.en
++    const locale = normalizeLocale(global.locale)
++    const dict = DICTIONARIES[locale]
+     return i18n.flatten(dict)
+   })
+ 
++  createEffect(() => {
++    const locale = normalizeLocale(global.locale)
++    document.documentElement.lang = locale === "zh" ? "zh-CN" : locale
++  })
++
+   const t = i18n.translator(flatDict, i18n.resolveTemplate)
+   return i18n.proxyTranslator(t)
+ }
+diff --git a/src/renderer/routes/settings.tsx b/src/renderer/routes/settings.tsx
+index c08a104690b270940ee7b83bf2c2de4e44c0a91e..0000000000000000000000000000000000000000 100644
+--- a/src/renderer/routes/settings.tsx
++++ b/src/renderer/routes/settings.tsx
+@@ -2,6 +2,6 @@
+ import { LinkButton } from "@/components/button"
+ import { ArrowLeft, Check, ChevronUpAndDown } from "@/components/icon"
+-import { useTranslation } from "@/i18n/useTranslation"
++import { normalizeLocale, useTranslation } from "@/i18n/useTranslation"
+ import { throttle } from "@/lib/throttle"
+ import { useGlobalState } from "@/state/globalState"
+ import { Select } from "@kobalte/core/select"
+@@ -27,7 +27,8 @@
+ 
+ const LOCALES = {
+   es: "Spanish",
+   en: "English",
++  zh: "简体中文",
+ } as const
+ 
+ export function Settings() {
+@@ -61,7 +62,7 @@
+         />
+         <Select
+           options={Object.keys(LOCALES)}
+-          value={globalState.locale}
++          value={normalizeLocale(globalState.locale)}
+           selectionBehavior="replace"
+           disallowEmptySelection
+           onChange={(value) => {

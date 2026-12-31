@@ -83,3 +83,53 @@ for (const key of Object.keys(en)) {
 }
 
 console.log('WHATAJONG_ZH_AUDIT_OK: ' + Object.keys(en).length + ' matching keys; placeholders, markup and game tokens preserved');
+
+
+// Validate the runtime integration patch against its declared unified-diff hunk sizes.
+const patchFile = path.join(root, 'patches', 'zh-runtime.patch');
+const runtimePatch = fs.readFileSync(patchFile, 'utf8');
+assert.match(runtimePatch, /import \{ zh \} from "\.\/zh"/, 'Runtime patch must register the Chinese dictionary');
+assert.match(runtimePatch, /export function normalizeLocale\(input: string\)/, 'Runtime patch must normalize browser locale tags');
+assert.match(runtimePatch, /locale === "zh" \? "zh-CN" : locale/, 'Runtime patch must synchronize the document language');
+assert.match(runtimePatch, /zh: "简体中文"/, 'Settings must expose Simplified Chinese');
+assert.match(runtimePatch, /value=\{normalizeLocale\(globalState\.locale\)\}/, 'Settings must normalize legacy persisted locale values');
+assert.doesNotMatch(runtimePatch, /src\/renderer\/index\.html/, 'Do not force Chinese before the saved/browser locale is loaded');
+
+function auditUnifiedDiffHunks(diff) {
+  const lines = diff.split(/\r?\n/);
+  let hunk = null;
+  const results = [];
+  for (const line of lines) {
+    if (line.startsWith('diff --git ')) {
+      if (hunk) results.push(hunk);
+      hunk = null;
+      continue;
+    }
+    if (line.startsWith('@@ ')) {
+      if (hunk) results.push(hunk);
+      const match = line.match(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/);
+      assert.ok(match, 'Malformed unified diff hunk header: ' + line);
+      hunk = {
+        header: line,
+        expectedOld: match[2] === undefined ? 1 : Number(match[2]),
+        expectedNew: match[4] === undefined ? 1 : Number(match[4]),
+        old: 0,
+        neu: 0,
+      };
+      continue;
+    }
+    if (!hunk || line.startsWith('\\')) continue;
+    if (line.startsWith(' ') || line.startsWith('-')) hunk.old++;
+    if (line.startsWith(' ') || line.startsWith('+')) hunk.neu++;
+  }
+  if (hunk) results.push(hunk);
+  assert.ok(results.length >= 4, 'Expected all runtime integration hunks');
+  for (const item of results) {
+    assert.equal(item.old, item.expectedOld, 'Old-line count mismatch: ' + item.header);
+    assert.equal(item.neu, item.expectedNew, 'New-line count mismatch: ' + item.header);
+  }
+  return results.length;
+}
+
+const runtimeHunks = auditUnifiedDiffHunks(runtimePatch);
+console.log('WHATAJONG_RUNTIME_PATCH_OK: ' + runtimeHunks + ' valid hunks; locale normalization, settings and document language covered');
