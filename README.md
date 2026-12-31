@@ -18,8 +18,6 @@
 
 首款选择 **Pac-Man 原版移植**，上游代码：[platzhersh/pacman-canvas](https://github.com/platzhersh/pacman-canvas)。项目具有多年版本历史、移动端适配记录、原版地图/精灵/字体资源及 `mp3/theme.mp3` 主题音乐，能够满足沉浸式作品的原版素材与 BGM 要求。具体移植边界见 [games/pacman/PORTING.md](games/pacman/PORTING.md)。
 
-原版 2048 仍保留在候选池，暂不作为第一款发布作品，因为上游 2048 没有原版背景音乐，无法满足当前沉浸式作品的必需 BGM 配置。
-
 ## 工程验收
 
 本仓库的静态检查只能证明本地代码质量，不等同于抖音平台构建、兴趣卡预览、真机体验或平台审核。每款游戏须单独记录这些验收结果。
