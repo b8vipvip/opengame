@@ -35,6 +35,7 @@ export const en = {
     difficulty:
       "Each level gets a little tougher, with bigger point goals and faster time.",
     upgrade: "Unlock fresh tiles and fun upgrades along the way.",
+    startFirstRound: "start first round",
   },
   settings: {
     title: "Settings",
@@ -44,6 +45,8 @@ export const en = {
     restartRun: "Restart adventure",
     newRun: "New adventure",
     goBack: "Go back home",
+    selectLanguage: "Select Language",
+    language: "Language",
   },
   material: {
     quartz: "quartz",
@@ -159,6 +162,18 @@ export const en = {
       tag: "hard",
     },
   },
+  newGame: {
+    pickDifficulty: "Pick a difficulty",
+    tutorial: {
+      title: "Tutorial",
+      description: "Learn to play the game, one tile at a time.",
+    },
+    difficulty: {
+      gentle: { title: "Gentle", description: "Tap some tiles. Feel smart. No pressure. Just vibes." },
+      challenging: { title: "Challenging", description: "Now we're thinking. It hurts a bit, but in a good way." },
+      hardcore: { title: "Hardcore", description: "Sure, it's beatable. We just haven't met the person who did. Yet." },
+    },
+  },
   gameOver: {
     win: {
       victory: "Victory!",
@@ -182,6 +197,7 @@ export const en = {
     playAgain: "Play again",
     roundReward: "Round reward",
     tileCoins: "Tile c‌oins",
+    solvePuzzle: "solve the puzzle",
     overachiever: "Over achiever ({{percent}} %)",
     trySameRun: "Try again",
     noPairs: "You ran out of moves",
