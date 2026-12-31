@@ -109,7 +109,7 @@
 | 76 | Arcade | Zedinvaders | https://github.com/salvatorecapolupo/zedinvaders | Game is based on our original comic ZED, seen inside "zero-episode" called "Game Over". |
 | 77 | Arcade | 111 one-button games | https://github.com/abagames/111-one-button-games-in-2021 | One button games are famous for realizing various actions with one button. |
 | 78 | Arcade | Timmy | https://github.com/w3nl/timmy | Platformer drawn entirely in code where coloured keys open matching locks, across 24 levels in English and Dutch. |
-| 79 | Puzzle | 2048 | https://github.com/gabrielecirulli/2048 | Clone of 1024, based on Saming's 2048. |
+| 79 | Puzzle | Minesweeper | https://github.com/bocaletto-luca/Mine-Sweeper | Responsive HTML5 classic Minesweeper with touch-friendly long-press flagging, difficulty levels and original browser implementation. |
 | 80 | Puzzle | A Dark Room | https://github.com/hughsk/ludum-dare-27 | Dodge and shoot the red targets, grabbing the bombs as you go. Survive as long as possible and try to get a high score. |
 | 81 | Puzzle | Anagramica | https://github.com/binarymax/anagramica | Word game and API for anagrams. |
 | 82 | Puzzle | Astry | https://github.com/wwwtyro/Astray | WebGL maze game built with Three.js and Box2dWeb. |
@@ -119,26 +119,25 @@
 | 86 | Puzzle | Blockrain.js | https://github.com/Aerolab/blockrain.js | Embed & play the classic game on your site. Simple as that. |
 | 87 | Puzzle | Branching Out | https://github.com/thehen/game-off-2012 | Minimalist game about leaving home. |
 | 88 | Puzzle | Clone Man | https://github.com/adhicl/game-off-2012 | Puzzle, memory, retro game with simple graphics. |
-| 89 | Puzzle | Couch 2048 | https://github.com/mvasilkov/glitch2016 | Physics-based puzzle, loosely related to the original 2048 game. |
+| 89 | Arcade | HTML5 Pong | https://github.com/SMenigat/html5-pong | Vanilla JavaScript and HTML5 Canvas implementation of the classic Pong game, with documented configuration and demo. |
 | 90 | Puzzle | cube-composer | https://github.com/sharkdp/cube-composer | Puzzle game inspired by functional programming. |
 | 91 | Puzzle | Drunken Viking | https://github.com/cxong/DrunkenViking | Retrace your drunken rampage in reverse time. |
 | 92 | Puzzle | Ending | https://github.com/st33d/Ending | Roguelike puzzle game. |
 | 93 | Puzzle | Follow me! A Simon Clone | https://github.com/gamedolphin/follow_me_JavaScript_simon_clone | Fully commented version of the famous game in JavaScript, built using Phaser game engine. |
 | 94 | Puzzle | For King | https://github.com/AD1337/ForKingGame | Puzzle platformer game about a king in search for his lost crown. |
 | 95 | Puzzle | Genetic Drift | https://github.com/DancingBanana/genetic-drift | Victor, an annoyed janitor dealing with a lot of annoyed clones and the problems that inevitably arise from genetic duplication. Will he make it home to feed hi |
-| 96 | Puzzle | Hex 2048 | https://github.com/jeffhou/hex-2048 | Hexgrid-based clone of 2048. |
+| 96 | Arcade | Pac-Man Canvas | https://github.com/platzhersh/pacman-canvas | Long-running HTML5 Canvas Pac-Man implementation with original maze, ghost sprites, font, mobile support and audio assets. |
 | 97 | Puzzle | Hexahedral | https://github.com/mminer/hexahedral | Push down all the blocks in the minimum number of moves. |
 | 98 | Puzzle | Hextris | https://github.com/Hextris/hextris | Addictive puzzle game inspired by Tetris. |
 | 99 | Puzzle | Infectors | https://github.com/satanas/infectors | Sokoban-like puzzle game developed with Phaser. |
 | 100 | Puzzle | Lost! Beneath the Surface | https://github.com/gamedolphin/Lost-Beneath-The-Surface | You're a firefly lost in the dark, beneath the surface and must find a way out of the mazes created by the horrors in the dark. |
 
-## 第一款上线试点：原版 2048
+## 第一款上线试点：原版 Pac-Man（吃豆人）
 
-- 上游仓库：https://github.com/gabrielecirulli/2048
-- 本次选择：不继续沿用现有仓库里手写的“2048 风格”实现；以官方上游的 `game_manager.js`、`grid.js`、`tile.js`、输入/存档模块和原始样式/图标为基线。
-- 平台适配范围：仅把原作浏览器输入/存储/渲染接口接到抖音兴趣卡宿主；游戏规则与原作保持一致；汉化可见文字；使用上游自带图标/素材，不生成替代图。
-- 发布方式：新建独立兴趣卡项目，避免覆盖或删除昨天审核失败的旧作品；先完成代码迁移、验证和预览，再提交发布。
-- 发布结果：待 CLI 提交与平台审核回执更新。
+- 上游仓库：https://github.com/platzhersh/pacman-canvas
+- 采用原版地图、游戏逻辑、精灵、字体、音效及主题音乐；只进行必要的中文化与兴趣卡宿主适配。
+- 试点项目：`card_7725311032822090547_ext`（独立新项目，未发布）。
+- 当前状态：上游源码与原始素材已导入；平台模板校验仍需修复，游戏引擎与 OpenCard/Taro 适配、浏览器验收、真机验收及平台发布均未完成。
 
 ## 评估状态字段
 
