@@ -1,0 +1,234 @@
+diff --git a/src/renderer/components/menu.tsx b/src/renderer/components/menu.tsx
+--- a/src/renderer/components/menu.tsx
++++ b/src/renderer/components/menu.tsx
+@@ -36,7 +36,7 @@
+         <Button
+           type="button"
+           hue="dot"
++          title={t.settings.title()}
+-          title="settings"
+           onPointerDown={() => setOpen(true)}
+         >
+           <Gear />
+diff --git a/src/renderer/routes/home.tsx b/src/renderer/routes/home.tsx
+--- a/src/renderer/routes/home.tsx
++++ b/src/renderer/routes/home.tsx
+@@ -76,7 +76,7 @@
+           <img
+             class={buttonIconClass}
+             src={getTileSrc("dragonr")}
++            alt={t.common.play()}
+-            alt="duel"
+             width={36}
+             height={52}
+           />
+@@ -95,7 +95,7 @@
+           <img
+             class={buttonIconClass}
+             src={getTileSrc("dragonb")}
++            alt={t.common.help()}
+-            alt="help"
+             width={36}
+             height={52}
+           />
+@@ -114,7 +114,7 @@
+           <img
+             class={buttonIconClass}
+             src={getTileSrc("dragong")}
++            alt={t.settings.title()}
+-            alt="classic"
+             width={36}
+             height={52}
+           />
+diff --git a/src/renderer/routes/new.tsx b/src/renderer/routes/new.tsx
+--- a/src/renderer/routes/new.tsx
++++ b/src/renderer/routes/new.tsx
+@@ -1,6 +1,7 @@
+ import { LinkButton } from "@/components/button"
+ import { BasicTile } from "@/components/game/basicTile"
+ import { ArrowLeft, ArrowRight } from "@/components/icon"
++import { useTranslation } from "@/i18n/useTranslation"
+ import type { CardId, Material } from "@/lib/game"
+ import { captureEvent } from "@/lib/observability"
+ import { initializeDeckState, useDeckState } from "@/state/deckState"
+@@ -27,6 +28,8 @@
+ } from "./new.css"
+ 
+ export default function New() {
++  const t = useTranslation()
++
+   return (
+     <div class={containerClass}>
+       <div class={contentClass}>
+@@ -35,43 +38,43 @@
+             <ArrowLeft />
+           </LinkButton>
+         </div>
++        <h1 class={titleClass}>{t.newGame.pickDifficulty()}</h1>
+-        <h1 class={titleClass}>Pick a difficulty</h1>
+         <div class={itemsClass}>
+           <Difficulty
++            title={t.newGame.tutorial.title()}
+-            title="Tutorial"
+             hue="black"
+             cardId="elementk"
+             material="quartz"
+             i={1}
+             seed={TUTORIAL_SEED}
++            description={t.newGame.tutorial.description()}
+-            description="Learn to play the game, one tile at a time."
+           />
+           <Difficulty
++            title={t.newGame.difficulty.gentle.title()}
+-            title="Gentle"
+             hue="bam"
+             cardId="elementg"
+             material="jade"
+             i={1}
+             seed={`E-${nanoid()}`}
++            description={t.newGame.difficulty.gentle.description()}
+-            description="Tap some tiles. Feel smart. No pressure. Just vibes."
+           />
+           <Difficulty
++            title={t.newGame.difficulty.challenging.title()}
+-            title="Challenging"
+             hue="dot"
+             cardId="elementb"
+             material="topaz"
+             i={2}
+             seed={`M-${nanoid()}`}
++            description={t.newGame.difficulty.challenging.description()}
+-            description="Now we're thinking. It hurts a bit, but in a good way."
+           />
+           <Difficulty
++            title={t.newGame.difficulty.hardcore.title()}
+-            title="Hardcore"
+             hue="crack"
+             cardId="elementr"
+             material="garnet"
+             seed={`H-${nanoid()}`}
+             i={3}
++            description={t.newGame.difficulty.hardcore.description()}
+-            description="Sure, it's beatable. We just haven't met the person who did. Yet."
+           />
+         </div>
+       </div>
+diff --git a/src/renderer/routes/run/runIntro.tsx b/src/renderer/routes/run/runIntro.tsx
+--- a/src/renderer/routes/run/runIntro.tsx
++++ b/src/renderer/routes/run/runIntro.tsx
+@@ -66,7 +66,7 @@
+         </div>
+       </div>
+       <ShopButton hue="dot" onPointerDown={() => props.onSelectMode("easy")}>
++        {t.intro.startFirstRound()}
+-        start first round
+         <ArrowRight />
+       </ShopButton>
+     </div>
+diff --git a/src/renderer/routes/settings.tsx b/src/renderer/routes/settings.tsx
+--- a/src/renderer/routes/settings.tsx
++++ b/src/renderer/routes/settings.tsx
+@@ -68,7 +68,7 @@
+           onChange={(value) => {
+             globalState.locale = value!
+           }}
++          placeholder={t.settings.selectLanguage()}
+-          placeholder="Select Language"
+           itemComponent={(props) => (
+             <Select.Item item={props.item} class={selectItemClass}>
+               <Select.ItemLabel>
+@@ -80,7 +80,7 @@
+             </Select.Item>
+           )}
+         >
++          <Select.Trigger aria-label={t.settings.language()} class={selectTriggerClass}>
+-          <Select.Trigger aria-label="Language" class={selectTriggerClass}>
+             <Select.Value class={selectValueClass}>
+               {(state: any) =>
+                 LOCALES[state.selectedOption() as keyof typeof LOCALES]
+diff --git a/src/renderer/i18n/en.ts b/src/renderer/i18n/en.ts
+--- a/src/renderer/i18n/en.ts
++++ b/src/renderer/i18n/en.ts
+@@ -35,6 +35,7 @@
+     difficulty:
+       "Each level gets a little tougher, with bigger point goals and faster time.",
+     upgrade: "Unlock fresh tiles and fun upgrades along the way.",
++    startFirstRound: "start first round",
+   },
+   settings: {
+     title: "Settings",
+@@ -44,6 +45,8 @@
+     restartRun: "Restart adventure",
+     newRun: "New adventure",
+     goBack: "Go back home",
++    selectLanguage: "Select Language",
++    language: "Language",
+   },
+   material: {
+     quartz: "quartz",
+@@ -159,6 +162,18 @@
+       tag: "hard",
+     },
+   },
++  newGame: {
++    pickDifficulty: "Pick a difficulty",
++    tutorial: {
++      title: "Tutorial",
++      description: "Learn to play the game, one tile at a time.",
++    },
++    difficulty: {
++      gentle: { title: "Gentle", description: "Tap some tiles. Feel smart. No pressure. Just vibes." },
++      challenging: { title: "Challenging", description: "Now we're thinking. It hurts a bit, but in a good way." },
++      hardcore: { title: "Hardcore", description: "Sure, it's beatable. We just haven't met the person who did. Yet." },
++    },
++  },
+   gameOver: {
+     win: {
+       victory: "Victory!",
+@@ -182,6 +197,7 @@
+     playAgain: "Play again",
+     roundReward: "Round reward",
+     tileCoins: "Tile c‌oins",
++    solvePuzzle: "solve the puzzle",
+     overachiever: "Over achiever ({{percent}} %)",
+     trySameRun: "Try again",
+     noPairs: "You ran out of moves",
+diff --git a/src/renderer/i18n/es.ts b/src/renderer/i18n/es.ts
+--- a/src/renderer/i18n/es.ts
++++ b/src/renderer/i18n/es.ts
+@@ -36,6 +36,7 @@
+       "Cada nivel se vuelve un poc‌o más difícil, c‌on objetivos de puntos más grandes y tiempo más rápido.",
+     upgrade:
+       "Desbloquea nuevas fichas y mejoras divertidas a lo largo del camino.",
++    startFirstRound: "iniciar la primera ronda",
+   },
+   settings: {
+     title: "Opciones",
+@@ -45,6 +46,8 @@
+     restartRun: "Reiniciar aventura",
+     newRun: "Nueva aventura",
+     goBack: "Volver al inicio",
++    selectLanguage: "Seleccionar idioma",
++    language: "Idioma",
+   },
+   material: {
+     quartz: "cuarzo",
+@@ -160,6 +163,18 @@
+       tag: "difícil",
+     },
+   },
++  newGame: {
++    pickDifficulty: "Elige una dificultad",
++    tutorial: {
++      title: "Tutorial",
++      description: "Aprende a jugar, una ficha a la vez.",
++    },
++    difficulty: {
++      gentle: { title: "Tranquilo", description: "Toca algunas fichas. Siéntete listo. Sin presión. Solo disfruta." },
++      challenging: { title: "Desafiante", description: "Ahora sí hay que pensar. Duele un poco, pero de buena manera." },
++      hardcore: { title: "Extremo", description: "Claro, se puede superar. Aún no conocemos a quien lo haya logrado." },
++    },
++  },
+   gameOver: {
+     win: {
+       victory: "¡Victoria!",

@@ -112,3 +112,8 @@ This closes the upstream compile/test/build portion of issue #7 and the build po
 ## Static renderer text audit
 
 The pinned upstream CI now scans TSX text nodes and visible/accessibility attributes (`title`, `aria-label`, `placeholder`, `alt`, `label`, `description`, `tooltip`) for hardcoded English outside the translation dictionaries. The report is uploaded with the browser build as `whatajong-static-text-audit.json`; it is an inventory for translation work, not a blanket failure gate, so product names and intentional identifiers can be reviewed before editing.
+
+
+## UI text completion patch
+
+`patches/zh-ui-completion.patch` moves the remaining audited home/new-game/settings/menu/run-intro labels and accessible image descriptions into the shared translation dictionaries. The workflow applies it after `zh-runtime.patch`, copies the updated `zh.ts`, and reruns the same TypeScript/Vitest/Vite build plus the static renderer text audit. The audit ignores the single-character `x` close/multiply glyph, not ordinary words.

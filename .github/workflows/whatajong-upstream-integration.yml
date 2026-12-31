@@ -50,6 +50,8 @@ jobs:
         run: |
           git -C .work/whatajong apply --check "$GITHUB_WORKSPACE/games/whatajong/patches/zh-runtime.patch"
           git -C .work/whatajong apply "$GITHUB_WORKSPACE/games/whatajong/patches/zh-runtime.patch"
+          git -C .work/whatajong apply --check "$GITHUB_WORKSPACE/games/whatajong/patches/zh-ui-completion.patch"
+          git -C .work/whatajong apply "$GITHUB_WORKSPACE/games/whatajong/patches/zh-ui-completion.patch"
           cp "$GITHUB_WORKSPACE/games/whatajong/zh.ts" .work/whatajong/src/renderer/i18n/zh.ts
           cp "$GITHUB_WORKSPACE/games/whatajong/tests/useTranslation.runtime.test.tsx" .work/whatajong/src/renderer/i18n/useTranslation.runtime.test.tsx
           mkdir -p .work/whatajong/scripts

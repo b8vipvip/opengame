@@ -67,23 +67,32 @@ function flatten(value, prefix = '', out = {}) {
 
 const root = path.join(__dirname, '..', 'games', 'whatajong');
 const en = flatten(parseDictionary(path.join(root, 'en.ts'), 'en'));
+const es = flatten(parseDictionary(path.join(root, 'es.ts'), 'es'));
 const zh = flatten(parseDictionary(path.join(root, 'zh.ts'), 'zh'));
+assert.deepEqual(Object.keys(es).sort(), Object.keys(en).sort(), 'Spanish locale keys must exactly match the pinned English source');
 assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort(), 'Chinese locale keys must exactly match the pinned English source');
 
 for (const key of Object.keys(en)) {
   const source = en[key];
+  const spanish = es[key];
   const translated = zh[key];
   const placeholders = value => [...value.matchAll(/\{\{\s*([A-Za-z0-9_.-]+)\s*\}\}/g)].map(x => x[1]).sort();
-  assert.deepEqual(placeholders(translated), placeholders(source), 'Interpolation mismatch: ' + key);
   const tags = value => [...value.matchAll(/<\/?([a-z][a-z0-9]*)\b[^>]*>/gi)].map(x => x[0].startsWith('</') ? '/' + x[1].toLowerCase() : x[1].toLowerCase());
-  assert.deepEqual(tags(translated), tags(source), 'HTML tag mismatch: ' + key);
   const tokens = value => [...value.matchAll(/::[a-z]+::/g)].map(x => x[0]).sort();
-  assert.deepEqual(tokens(translated), tokens(source), 'Game token mismatch: ' + key);
-  assert.ok(translated.trim().length > 0, 'Empty translation: ' + key);
+
+  assert.deepEqual(placeholders(spanish), placeholders(source), 'Spanish interpolation mismatch: ' + key);
+  assert.deepEqual(tags(spanish), tags(source), 'Spanish HTML tag mismatch: ' + key);
+  assert.deepEqual(tokens(spanish), tokens(source), 'Spanish game token mismatch: ' + key);
+  assert.ok(spanish.trim().length > 0, 'Empty Spanish translation: ' + key);
+
+  assert.deepEqual(placeholders(translated), placeholders(source), 'Chinese interpolation mismatch: ' + key);
+  assert.deepEqual(tags(translated), tags(source), 'Chinese HTML tag mismatch: ' + key);
+  assert.deepEqual(tokens(translated), tokens(source), 'Chinese game token mismatch: ' + key);
+  assert.ok(translated.trim().length > 0, 'Empty Chinese translation: ' + key);
   assert.match(translated, /[\u3400-\u9fff]/u, 'Expected Chinese text: ' + key);
 }
 
-console.log('WHATAJONG_ZH_AUDIT_OK: ' + Object.keys(en).length + ' matching keys; placeholders, markup and game tokens preserved');
+console.log('WHATAJONG_I18N_AUDIT_OK: en/es/zh ' + Object.keys(en).length + ' matching keys; placeholders, markup and game tokens preserved');
 
 
 // Validate the runtime integration patch against its declared unified-diff hunk sizes.
@@ -160,3 +169,12 @@ function auditUnifiedDiffHunks(diff) {
 
 const runtimeHunks = auditUnifiedDiffHunks(runtimePatch);
 console.log('WHATAJONG_RUNTIME_PATCH_OK: ' + runtimeHunks + ' valid hunks; locale normalization, settings and document language covered');
+
+
+const uiPatchFile = path.join(root, 'patches', 'zh-ui-completion.patch');
+const uiPatch = fs.readFileSync(uiPatchFile, 'utf8');
+assert.ok(uiPatch.includes('t.newGame.pickDifficulty()'), 'UI patch must localize new-game difficulty text');
+assert.ok(uiPatch.includes('t.settings.selectLanguage()'), 'UI patch must localize language placeholder');
+assert.ok(uiPatch.includes('t.settings.language()'), 'UI patch must localize language accessible label');
+const uiHunks = auditUnifiedDiffHunks(uiPatch);
+console.log('WHATAJONG_UI_PATCH_OK: ' + uiHunks + ' valid hunks; audited home/new/settings/menu/run-intro labels');
