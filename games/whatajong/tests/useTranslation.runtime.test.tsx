@@ -16,7 +16,7 @@ function Probe() {
 }
 
 function renderApp() {
-  let state: ReturnType<typeof createGlobalState>;
+  let state: ReturnType<typeof createGlobalState> | undefined;
   const App = () => {
     state = createGlobalState();
     return (
@@ -26,7 +26,10 @@ function renderApp() {
     );
   };
   const view = render(() => <App />);
-  return { ...view, getState: () => state };
+  return { ...view, getState: () => {
+    if (!state) throw new Error('Global state was not initialized by the test app');
+    return state;
+  } };
 }
 
 describe("Whatajong runtime locale normalization and persistence", () => {
