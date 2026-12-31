@@ -15,16 +15,15 @@
 | 排序 | 游戏 | 上游源码 | 选择理由 |
 |---:|---|---|---|
 | 1 | Pac-Man（吃豆人） | https://github.com/platzhersh/pacman-canvas | 街机级经典；多年版本历史，包含触控适配、地图、精灵、字体、音效及 theme.mp3，可满足沉浸式作品 BGM 要求。 |
-| 2 | 2048（原版） | https://github.com/gabrielecirulli/2048 | 全球知名的短局数字益智游戏；上游原版 JS、CSS、移动滑动输入和图标资源齐全；原版无 BGM，暂列后续普通卡候选。 |
-| 3 | Hextris | https://github.com/Hextris/hextris | 成熟 HTML5 益智游戏，原版 Canvas、动画和素材齐全。 |
-| 4 | Clumsy Bird | https://github.com/ellisonleao/clumsy-bird | Flappy Bird 风格的成熟 HTML5 移动游戏实现。 |
-| 5 | Snake | https://github.com/xurxodiz/snake | 经典贪吃蛇实现，适合触控方向控制适配。 |
-| 6 | Breakout | https://github.com/Couchfriends/breakout | 经典打砖块玩法，适合短局挑战。 |
-| 7 | Asteroids | https://github.com/dmcinnes/HTML5-Asteroids | 经典街机射击玩法，原生 JavaScript 实现。 |
-| 8 | Custom Tetris | https://github.com/ondras/custom-tetris | 经典俄罗斯方块玩法，可进一步评估原版触控适配。 |
-| 9 | Green Mahjong | https://github.com/danbeck/green-mahjong | 浏览器麻将单人玩法。 |
-| 10 | c4（Connect Four） | https://github.com/kenrick95/c4 | 经典四子棋与 AI 对手。 |
-| 11 | Sudoku JavaScript | https://github.com/baruchel/sudoku-js | 经典数独，项目说明明确面向移动设备。 |
+| 2 | Hextris | https://github.com/Hextris/hextris | 成熟 HTML5 六边形方块益智游戏，原版 Canvas、动画与音效资源齐全，适合移动端短局体验。 |
+| 3 | Clumsy Bird | https://github.com/ellisonleao/clumsy-bird | 成熟 HTML5 横版躲避游戏实现，短局玩法，便于验证触控输入。 |
+| 4 | Snake | https://github.com/xurxodiz/snake | 经典贪吃蛇实现，适合触控方向控制适配。 |
+| 5 | Breakout | https://github.com/Couchfriends/breakout | 经典打砖块玩法，适合短局挑战。 |
+| 6 | Asteroids | https://github.com/dmcinnes/HTML5-Asteroids | 经典街机射击玩法，原生 JavaScript 实现。 |
+| 7 | Custom Tetris | https://github.com/ondras/custom-tetris | 经典俄罗斯方块玩法，可进一步评估原版触控适配。 |
+| 8 | Green Mahjong | https://github.com/danbeck/green-mahjong | 浏览器麻将单人玩法。 |
+| 9 | c4（Connect Four） | https://github.com/kenrick95/c4 | 经典四子棋与 AI 对手。 |
+| 10 | Sudoku JavaScript | https://github.com/baruchel/sudoku-js | 经典数独，项目说明明确面向移动设备。 |
 
 ## 100 款候选清单与代码入口
 
