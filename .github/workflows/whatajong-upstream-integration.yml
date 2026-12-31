@@ -1,6 +1,11 @@
 name: Whatajong pinned upstream integration
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "games/whatajong/**"
+      - ".github/workflows/whatajong-upstream-integration.yml"
   pull_request:
     branches: [main]
     paths:
