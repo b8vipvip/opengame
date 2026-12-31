@@ -117,3 +117,13 @@ The pinned upstream CI now scans TSX text nodes and visible/accessibility attrib
 ## UI text completion patch
 
 `patches/zh-ui-completion.patch` moves the remaining audited home/new-game/settings/menu/run-intro labels and accessible image descriptions into the shared translation dictionaries. The workflow applies it after `zh-runtime.patch`, copies the updated `zh.ts`, and reruns the same TypeScript/Vitest/Vite build plus the static renderer text audit. The audit ignores the single-character `x` close/multiply glyph, not ordinary words.
+
+
+## 2026-12-31 UI localization audit result
+
+- Merged UI patch: `patches/zh-ui-completion.patch` (home image alt text, menu settings title, new-game difficulty/tutorial copy, run-intro prompt, settings language placeholder/accessible label).
+- English, Spanish and Simplified Chinese dictionary snapshots now have exact key parity and matching interpolation placeholders, markup tags and game tokens. The previously missing `gameOver.solvePuzzle` key is aligned as well.
+- Pinned upstream workflow run #13 applied both runtime and UI patches and passed dependency installation, TypeScript, Vitest and Vite production build.
+- Static renderer audit result: **0 hardcoded English JSX text/visible attributes** in the scanned Whatajong renderer (single-character `x` icon glyph intentionally excluded).
+
+The remaining work is visual/runtime acceptance: inspect all screens, desktop/mobile and portrait/landscape layouts, verify the isolated OpenGame route and perform browser/device acceptance. Asset-specific license review remains a separate release gate.
