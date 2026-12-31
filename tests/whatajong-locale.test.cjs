@@ -102,7 +102,7 @@ const normalizeBody = normalizeMatch[1]
   .split(/\r?\n/)
   .map((line) => line.startsWith('+') ? line.slice(1) : line)
   .join('\n');
-const normalizeLocale = vm.runInNewContext(\`(input) => { \${normalizeBody} }\`);
+const normalizeLocale = vm.runInNewContext(`(input) => { ${normalizeBody} }`);
 const localeCases = [
   ['zh', 'zh'],
   ['zh-CN', 'zh'],
