@@ -56,7 +56,7 @@ console.log(
 
 
 // Keep area dimensions typographically consistent in Chinese UI labels.
-const dimensionInconsistencies = leaves.filter(({ value }) => /\\b\\d+\\s*x\\s*\\d+\\b/i.test(value));
+const dimensionInconsistencies = leaves.filter(({ value }) => /[0-9]+[ ]*x[ ]*[0-9]+/i.test(value));
 assert.deepEqual(dimensionInconsistencies, [], 'Use the multiplication sign × for all area dimensions');
 assert.equal(locale['a1fe3b85fd8e6410'], '缩小城市（-30×30）', 'Use matching full-width Chinese parentheses');
 assert.equal(locale['931f3cdc1db7ade0'], '互动动物园 / 农场动物', 'Use a natural Chinese rendering for petting zoo');
