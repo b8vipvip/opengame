@@ -17,7 +17,7 @@
 
 ## 首款试点
 
-首款选择 **Pac-Man 原版移植**，上游代码：[platzhersh/pacman-canvas](https://github.com/platzhersh/pacman-canvas)。项目具有多年版本历史、移动端适配记录，并已导入原版地图/精灵/字体/音频。试点采用沉浸式卡面 + 原版 TypeScript 引擎的 Taro Canvas 2D 运行方式，CLI 完整 verify 与 precheck 已通过；Feed 卡片到游戏预览跳转、幽灵精灵图和首局启动已在浏览器沙箱验证。首次发布已提交，正在等待创作者中心一键确认；抖音真机验收仍待完成。具体进度与限制见 [games/pacman/PORTING.md](games/pacman/PORTING.md)。
+首款选择 **Pac-Man 原版移植**，上游代码：[platzhersh/pacman-canvas](https://github.com/platzhersh/pacman-canvas)。项目具有多年版本历史、移动端适配记录，并已导入原版地图/精灵/字体/音频。试点采用沉浸式卡面 + 原版 TypeScript 引擎的 Taro Canvas 2D 运行方式，CLI 完整 verify 与 precheck 已通过；Feed 卡片到游戏预览跳转、幽灵精灵图和首局启动已在浏览器沙箱验证。V1.0.0 已正式上线；V1.0.2（V55）已在原作品上通过 CLI 直接提交，当前等待创作者中心审核结论。此前两台 Android 真机发现并修复了 `structuredClone` 兼容性问题，仍需对当前版本完成最终真机回归。具体进度与限制见 [games/pacman/PORTING.md](games/pacman/PORTING.md)。
 
 ## 工程验收
 
