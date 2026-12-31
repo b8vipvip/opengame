@@ -88,3 +88,17 @@ value={normalizeLocale(globalState.locale)}
 ## Pinned upstream CI
 
 The workflow `.github/workflows/whatajong-upstream-integration.yml` checks out the exact upstream commit `45fe3da7a7d1e87a66ae41b72ee74cc4e0a920d5`, applies `patches/zh-runtime.patch`, copies the audited `zh.ts` dictionary into `src/renderer/i18n/zh.ts`, then runs the upstream `pnpm tsc`, Vitest suite and Vite production build. A successful run uploads the browser `dist/` output as a short-lived workflow artifact. This verifies the patch against a real pinned upstream worktree without changing the upstream repository.
+
+
+## Latest upstream build evidence — 2026-12-31
+
+- GitHub Actions workflow run: [#3](https://github.com/b8vipvip/opengame/actions/runs/52926807960), head commit `7e09689ce320eebf07d57bd57d086445c8a8da44`.
+- Exact upstream commit checked out: `45fe3da7a7d1e87a66ae41b72ee74cc4e0a920d5`.
+- Patch application and `git diff --check`: passed.
+- `pnpm install --frozen-lockfile`: passed.
+- `pnpm tsc`: passed.
+- `pnpm test -- --run` (Vitest): passed.
+- `pnpm build` (Vite production build): passed.
+- Browser build artifact: `whatajong-browser-build`, 17,466,376 bytes; available until 2027-01-07 07:54 UTC.
+
+This closes the upstream compile/test/build portion of issue #7 and the build portion of issue #8. It does **not** yet close either issue: locale switching/reload persistence, all-screen Chinese coverage, mobile/desktop typography, browser/device acceptance, isolated OpenGame route integration and third-party asset-license boundaries remain unverified.
