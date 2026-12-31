@@ -173,8 +173,8 @@ console.log('WHATAJONG_RUNTIME_PATCH_OK: ' + runtimeHunks + ' valid hunks; local
 
 const uiPatchFile = path.join(root, 'patches', 'zh-ui-completion.patch');
 const uiPatch = fs.readFileSync(uiPatchFile, 'utf8');
-assert.match(uiPatch, /t\\.newGame\\.pickDifficulty\\(\\)/, 'UI patch must localize new-game difficulty text');
-assert.match(uiPatch, /t\\.settings\\.selectLanguage\\(\\)/, 'UI patch must localize language placeholder');
-assert.match(uiPatch, /t\\.settings\\.language\\(\\)/, 'UI patch must localize language accessible label');
+assert.ok(uiPatch.includes('t.newGame.pickDifficulty()'), 'UI patch must localize new-game difficulty text');
+assert.ok(uiPatch.includes('t.settings.selectLanguage()'), 'UI patch must localize language placeholder');
+assert.ok(uiPatch.includes('t.settings.language()'), 'UI patch must localize language accessible label');
 const uiHunks = auditUnifiedDiffHunks(uiPatch);
 console.log('WHATAJONG_UI_PATCH_OK: ' + uiHunks + ' valid hunks; audited home/new/settings/menu/run-intro labels');
