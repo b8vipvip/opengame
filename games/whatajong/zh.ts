@@ -186,6 +186,7 @@ export const zh = {
     totalPoints: "总分",
     playAgain: "再玩一次",
     roundReward: "回合奖励",
+    solvePuzzle: "解开谜题",
     tileCoins: "牌面金币",
     overachiever: "超额完成（{{percent}} %）",
     trySameRun: "再试一次",
