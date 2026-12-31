@@ -26,6 +26,7 @@ function walk(dir) {
 function add(sourceFile, node, kind, raw) {
   const text = String(raw).replace(/\s+/g, " ").trim();
   if (!text || !/[A-Za-z]/.test(text)) return;
+  if (text.toLowerCase() === "x") return;
   if (text === "Whatajong" || /^https?:\/\//.test(text)) return;
   if (/^[A-Z0-9_-]{1,3}$/.test(text)) return;
   const pos = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
