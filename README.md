@@ -16,7 +16,9 @@
 
 ## 首款试点
 
-首款选择 **Gabriele Cirulli 原版 2048**，使用上游代码和素材，替换仓库内此前自行编写的玩法实现。新建独立兴趣卡项目，不删除或覆盖此前审核失败的作品。当前状态以候选清单中的试点记录为准。
+首款选择 **Pac-Man 原版移植**，上游代码：[platzhersh/pacman-canvas](https://github.com/platzhersh/pacman-canvas)。项目具有多年版本历史、移动端适配记录、原版地图/精灵/字体资源及 `mp3/theme.mp3` 主题音乐，能够满足沉浸式作品的原版素材与 BGM 要求。具体移植边界见 [games/pacman/PORTING.md](games/pacman/PORTING.md)。
+
+原版 2048 仍保留在候选池，暂不作为第一款发布作品，因为上游 2048 没有原版背景音乐，无法满足当前沉浸式作品的必需 BGM 配置。
 
 ## 工程验收
 
