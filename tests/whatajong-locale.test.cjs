@@ -96,7 +96,7 @@ assert.match(runtimePatch, /zh: "简体中文"/, 'Settings must expose Simplifie
 assert.match(runtimePatch, /value=\{normalizeLocale\(globalState\.locale\)\}/, 'Settings must normalize legacy persisted locale values');
 assert.doesNotMatch(runtimePatch, /src\/renderer\/index\.html/, 'Do not force Chinese before the saved/browser locale is loaded');
 
-const normalizeMatch = runtimePatch.match(/export function normalizeLocale\\(input: string\\): Locale \\{([\\s\\S]*?)\\n\\}/);
+const normalizeMatch = runtimePatch.match(/export function normalizeLocale\(input: string\): Locale \{([\s\S]*?)\n\}/);
 assert.ok(normalizeMatch, 'Runtime patch must expose the locale normalizer body');
 const normalizeLocale = vm.runInNewContext(`(input) => { ${normalizeMatch[1]} }`);
 const localeCases = [
