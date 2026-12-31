@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 function parseDictionary(file, exportName) {
   const source = fs.readFileSync(file, 'utf8');
@@ -94,6 +95,28 @@ assert.match(runtimePatch, /locale === "zh" \? "zh-CN" : locale/, 'Runtime patch
 assert.match(runtimePatch, /zh: "简体中文"/, 'Settings must expose Simplified Chinese');
 assert.match(runtimePatch, /value=\{normalizeLocale\(globalState\.locale\)\}/, 'Settings must normalize legacy persisted locale values');
 assert.doesNotMatch(runtimePatch, /src\/renderer\/index\.html/, 'Do not force Chinese before the saved/browser locale is loaded');
+
+const normalizeMatch = runtimePatch.match(/export function normalizeLocale\\(input: string\\): Locale \\{([\\s\\S]*?)\\n\\}/);
+assert.ok(normalizeMatch, 'Runtime patch must expose the locale normalizer body');
+const normalizeLocale = vm.runInNewContext(`(input) => { ${normalizeMatch[1]} }`);
+const localeCases = [
+  ['zh', 'zh'],
+  ['zh-CN', 'zh'],
+  ['zh-Hans', 'zh'],
+  ['zh-Hans-CN', 'zh'],
+  ['ZH_cn', 'zh'],
+  [' zh_CN ', 'zh'],
+  ['es', 'es'],
+  ['es-ES', 'es'],
+  ['ES_es', 'es'],
+  ['en-US', 'en'],
+  ['fr-FR', 'en'],
+  ['', 'en'],
+];
+for (const [input, expected] of localeCases) {
+  assert.equal(normalizeLocale(input), expected, 'Locale normalization mismatch: ' + input);
+}
+console.log('WHATAJONG_LOCALE_NORMALIZATION_OK: ' + localeCases.length + ' browser/persisted locale cases');
 
 function auditUnifiedDiffHunks(diff) {
   const lines = diff.split(/\r?\n/);
