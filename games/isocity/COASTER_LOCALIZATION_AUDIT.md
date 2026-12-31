@@ -35,3 +35,11 @@ The desktop and mobile Coaster top bars also contain visible hard-coded English 
 ## Acceptance boundary
 
 The current upstream snapshot already contains a shared zh locale configuration and an IsoCity language selector. This is not equivalent to full IsoCoaster localization. No runtime acceptance is claimed until Coaster's visible UI has been localized and exercised in a real upstream build.
+
+
+## 2026-12-31 patch progress
+
+- A pinned-upstream patch is now archived at `games/isocity/patches/coaster-topbar-language.patch`.
+- It adds the existing shared language selector to the desktop Coaster top bar and a compact drawer selector to the mobile top bar.
+- It routes the visible top-bar labels, speed controls, ticket/finance/settings labels, and mobile exit/status labels through the existing `gt-next` message catalog.
+- This is a prepared integration patch only. It has not yet been applied to a complete upstream worktree or verified by the upstream Next.js build; sidebar, panels, dialogs, tooltips and tile labels still require localization QA.
