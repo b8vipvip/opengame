@@ -205,7 +205,7 @@ function breakout(){
         by=paddleY-radius;vy=-Math.abs(vy);const offset=(bx-(x+paddleW/2))/(paddleW/2);vx=Math.max(-520,Math.min(520,vx+offset*210));
       }
       for(const o of bricks){
-        if(!o.on||bx+radius<o.x||bx-radius>o.x+o.w||by+radius<o.y||by-radius>o.y+o.h)continue;
+        if(!o.on||!Logic.circleRectOverlap(bx,by,radius,o))continue;
         o.on=false;reflectFromBrick(o);add(10);break;
       }
       if(by-radius>900)end('弹球掉落了');else if(!bricks.some(o=>o.on))end('全部击碎！');
