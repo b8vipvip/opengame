@@ -1,0 +1,73 @@
+name: Whatajong pinned upstream integration
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "games/whatajong/**"
+      - ".github/workflows/whatajong-upstream-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upstream-browser-build:
+    name: Apply Chinese runtime patch and build pinned upstream
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout OpenGame
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned Whatajong upstream
+        uses: actions/checkout@v4
+        with:
+          repository: masylum/whatajong
+          ref: 45fe3da7a7d1e87a66ae41b72ee74cc4e0a920d5
+          path: .work/whatajong
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.8.0
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: .work/whatajong/pnpm-lock.yaml
+
+      - name: Apply the archived Chinese runtime patch
+        run: |
+          git -C .work/whatajong apply --check "$GITHUB_WORKSPACE/games/whatajong/patches/zh-runtime.patch"
+          git -C .work/whatajong apply "$GITHUB_WORKSPACE/games/whatajong/patches/zh-runtime.patch"
+          cp "$GITHUB_WORKSPACE/games/whatajong/zh.ts" .work/whatajong/src/renderer/i18n/zh.ts
+          git -C .work/whatajong diff --check
+
+      - name: Install pinned upstream dependencies
+        working-directory: .work/whatajong
+        run: pnpm install --frozen-lockfile
+
+      - name: TypeScript
+        working-directory: .work/whatajong
+        run: pnpm tsc
+
+      - name: Vitest
+        working-directory: .work/whatajong
+        run: pnpm test -- --run
+
+      - name: Vite production build
+        working-directory: .work/whatajong
+        run: pnpm build
+
+      - name: Upload browser build
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatajong-browser-build
+          path: .work/whatajong/dist/
+          if-no-files-found: error
+          retention-days: 7
