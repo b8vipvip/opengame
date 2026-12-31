@@ -90,4 +90,11 @@ const L=require('../game-logic.js');
   const normal=L.circleOverlap({x:0,y:0,r:5},{x:3,y:4,r:5});
   assert.equal(normal.nx,.6);assert.equal(normal.ny,.8);
 }
+{
+  const rect={x:10,y:10,w:30,h:20};
+  assert.equal(L.circleRectOverlap(5,20,5,rect),true);
+  assert.equal(L.circleRectOverlap(4,4,5,rect),false);
+  assert.equal(L.circleRectOverlap(25,20,1,rect),true);
+  assert.equal(L.circleRectOverlap(45,20,4.9,rect),false);
+}
 console.log('GAME_LOGIC_OK: 2048 merges/game-over, match-3 validation/cascades, jump landing, fruit collision/merge, completed rows, snake turns/tail/food, stable playable match-3 boards, coincident fruit contacts');
