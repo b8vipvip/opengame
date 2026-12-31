@@ -2,7 +2,7 @@ diff --git a/src/renderer/i18n/useTranslation.ts b/src/renderer/i18n/useTranslat
 index 6a77ea507db28139b17db4e5c8912cb487157989..0000000000000000000000000000000000000000 100644
 --- a/src/renderer/i18n/useTranslation.ts
 +++ b/src/renderer/i18n/useTranslation.ts
-@@ -1,16 +1,25 @@
+@@ -1,21 +1,34 @@
  import { useGlobalState } from "@/state/globalState"
  import * as i18n from "@solid-primitives/i18n"
 -import { createMemo } from "solid-js"
@@ -45,7 +45,7 @@ diff --git a/src/renderer/routes/settings.tsx b/src/renderer/routes/settings.tsx
 index c08a104690b270940ee7b83bf2c2de4e44c0a91e..0000000000000000000000000000000000000000 100644
 --- a/src/renderer/routes/settings.tsx
 +++ b/src/renderer/routes/settings.tsx
-@@ -2,6 +2,7 @@
+@@ -2,6 +2,6 @@
  import { LinkButton } from "@/components/button"
  import { ArrowLeft, Check, ChevronUpAndDown } from "@/components/icon"
 -import { useTranslation } from "@/i18n/useTranslation"
@@ -53,7 +53,7 @@ index c08a104690b270940ee7b83bf2c2de4e44c0a91e..00000000000000000000000000000000
  import { throttle } from "@/lib/throttle"
  import { useGlobalState } from "@/state/globalState"
  import { Select } from "@kobalte/core/select"
-@@ -27,8 +28,9 @@ import {
+@@ -27,7 +27,8 @@
  
  const LOCALES = {
    es: "Spanish",
@@ -62,7 +62,7 @@ index c08a104690b270940ee7b83bf2c2de4e44c0a91e..00000000000000000000000000000000
  } as const
  
  export function Settings() {
-@@ -50,7 +52,7 @@ export function Settings() {
+@@ -61,7 +62,7 @@
          />
          <Select
            options={Object.keys(LOCALES)}
