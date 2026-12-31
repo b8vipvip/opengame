@@ -71,14 +71,3 @@ index c08a104690b270940ee7b83bf2c2de4e44c0a91e..00000000000000000000000000000000
            selectionBehavior="replace"
            disallowEmptySelection
            onChange={(value) => {
-diff --git a/src/renderer/index.html b/src/renderer/index.html
-index 43ec8be1cdf33af004d4a9cca02e4e4f10aab445..0000000000000000000000000000000000000000 100644
---- a/src/renderer/index.html
-+++ b/src/renderer/index.html
-@@ -1,5 +1,5 @@
- <!DOCTYPE html>
--<html lang="en">
-+<html lang="zh-CN">
- 
- <head>
-     <meta charset="UTF-8" />
