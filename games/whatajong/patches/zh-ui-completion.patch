@@ -209,6 +209,14 @@ diff --git a/src/renderer/i18n/en.ts b/src/renderer/i18n/en.ts
    gameOver: {
      win: {
        victory: "Victory!",
+@@ -182,6 +197,7 @@
+     playAgain: "Play again",
+     roundReward: "Round reward",
+     tileCoins: "Tile c‌oins",
++    solvePuzzle: "solve the puzzle",
+     overachiever: "Over achiever ({{percent}} %)",
+     trySameRun: "Try again",
+     noPairs: "You ran out of moves",
 diff --git a/src/renderer/i18n/es.ts b/src/renderer/i18n/es.ts
 --- a/src/renderer/i18n/es.ts
 +++ b/src/renderer/i18n/es.ts
