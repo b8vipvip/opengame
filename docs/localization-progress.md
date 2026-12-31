@@ -1,5 +1,7 @@
 # 汉化执行进度
 
+> **抖音发布审核/实机验收统一门禁：** https://github.com/b8vipvip/opengame/issues/29 。任何游戏开发、集成和发布前必须先阅读；所有审核拒绝原因、Feed/预览/真机异常及修复证据都必须追加到该 Issue。
+
 ## 总体状态
 
 - 选源：`bobeff/open-source-games`
