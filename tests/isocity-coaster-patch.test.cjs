@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const patchPath = path.join(__dirname, '..', 'games', 'isocity', 'patches', 'coaster-topbar-language.patch');
 const patch = fs.readFileSync(patchPath, 'utf8');
-const files = [...patch.matchAll(/^diff --git a\\/(.+?) b\\/\\1$/gm)].map(match => match[1]);
+const files = [...patch.matchAll(/^diff --git a\/(.+?) b\/\1$/gm)].map(match => match[1]);
 assert.deepEqual(files, [
   'src/components/coaster/TopBar.tsx',
   'src/components/coaster/mobile/CoasterMobileTopBar.tsx',
@@ -25,24 +25,24 @@ for (const text of [
   'String(m(UI_LABELS.ticket))',
 ]) assert.ok(patch.includes(text), 'Missing localized Coaster label: ' + text);
 
-assert.match(patch, /LanguageSelector iconOnly=\\{false\\} variant="ghost" iconSize=\\{14\\}/);
-assert.match(patch, /LanguageSelector useDrawer iconSize=\\{14\\}/);
-assert.match(patch, /String\\(m\\(UI_LABELS\\.pause\\)\\)/);
-assert.match(patch, /String\\(m\\(UI_LABELS\\.exitToMainMenu\\)\\)/);
+assert.match(patch, /LanguageSelector iconOnly=\{false\} variant="ghost" iconSize=\{14\}/);
+assert.match(patch, /LanguageSelector useDrawer iconSize=\{14\}/);
+assert.match(patch, /String\(m\(UI_LABELS\.pause\)\)/);
+assert.match(patch, /String\(m\(UI_LABELS\.exitToMainMenu\)\)/);
 
-const lines = patch.split(/\\r?\\n/);
+const lines = patch.split(/\r?\n/);
 let hunk = null;
 const hunks = [];
 for (const line of lines) {
   if (line.startsWith('diff --git ')) { if (hunk) hunks.push(hunk); hunk = null; continue; }
   if (line.startsWith('@@ ')) {
     if (hunk) hunks.push(hunk);
-    const match = line.match(/^@@ -(\\d+)(?:,(\\d+))? \\+(\\d+)(?:,(\\d+))? @@/);
+    const match = line.match(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/);
     assert.ok(match, 'Malformed unified diff header: ' + line);
     hunk = { header: line, old: 0, neu: 0, expectedOld: match[2] === undefined ? 1 : Number(match[2]), expectedNew: match[4] === undefined ? 1 : Number(match[4]) };
     continue;
   }
-  if (!hunk || line.startsWith('\\\\')) continue;
+  if (!hunk || line.startsWith('\\')) continue;
   if (line.startsWith(' ') || line.startsWith('-')) hunk.old++;
   if (line.startsWith(' ') || line.startsWith('+')) hunk.neu++;
 }
