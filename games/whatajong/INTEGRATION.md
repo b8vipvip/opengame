@@ -65,9 +65,9 @@ value={normalizeLocale(globalState.locale)}
 
 原来的 `onChange` 可保留；选择简体中文时写入 `zh`。旧用户已保存的 `zh-CN`、`zh-Hans`、`zh-Hans-CN` 等值会被规范化为 `zh`，不会回退英文。
 
-### 3. 修改 `src/renderer/index.html`
+### 3. 同步 document language
 
-将根元素的 `<html lang="en">` 改为 `<html lang="zh-CN">` 仅作为无 JS 时的初始回退；运行后由上面的 Solid effect 根据当前语言同步更新。
+不修改 `src/renderer/index.html` 的初始 `lang="en"`。它保留为应用尚未加载时的回退值；`useTranslation()` 中的 Solid effect 会在读取已保存/浏览器语言后，将 `document.documentElement.lang` 同步为 `zh-CN`、`es` 或 `en`。不要在 HTML 中硬编码中文，否则旧用户选择的西班牙语会在首次渲染时出现语言不一致。
 
 ## 接入验收清单
 
@@ -75,7 +75,7 @@ value={normalizeLocale(globalState.locale)}
 - [ ] `zh-CN`、`zh-Hans`、`zh-Hans-CN`、`zh` 均规范化为 `zh`。
 - [ ] `es`、`es-ES` 仍选择西班牙语；未知语言安全回退英语。
 - [ ] 设置页面可选“简体中文”，刷新后保留选择。
-- [ ] document.documentElement.lang 与当前界面语言一致。
+- [ ] document.documentElement.lang 在语言切换和刷新后与当前界面语言一致。
 - [ ] 执行 `pnpm tsc`、`pnpm test -- --run`、`pnpm build`。
 - [ ] 在桌面和窄屏移动视口检查首页、教程、设置、商店、牌面说明、胜负结算和动态插值。
 - [ ] 确认原有英语/西班牙语切换、存档和游戏流程无回归。
