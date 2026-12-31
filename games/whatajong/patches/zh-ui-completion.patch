@@ -128,31 +128,7 @@ diff --git a/src/renderer/routes/run/runIntro.tsx b/src/renderer/routes/run/runI
 diff --git a/src/renderer/routes/settings.tsx b/src/renderer/routes/settings.tsx
 --- a/src/renderer/routes/settings.tsx
 +++ b/src/renderer/routes/settings.tsx
-@@ -1,7 +1,7 @@
- import { play, useMusic } from "@/components/audio"
- import { LinkButton } from "@/components/button"
- import { ArrowLeft, Check, ChevronUpAndDown } from "@/components/icon"
-+import { normalizeLocale, useTranslation } from "@/i18n/useTranslation"
--import { useTranslation } from "@/i18n/useTranslation"
- import { throttle } from "@/lib/throttle"
- import { useGlobalState } from "@/state/globalState"
- import { Select } from "@kobalte/core/select"
-@@ -28,6 +28,7 @@
- const LOCALES = {
-   es: "Spanish",
-   en: "English",
-+  zh: "简体中文",
- } as const
- 
- export function Settings() {
-@@ -61,13 +62,13 @@
-         />
-         <Select
-           options={Object.keys(LOCALES)}
-+          value={normalizeLocale(globalState.locale)}
--          value={globalState.locale}
-           selectionBehavior="replace"
-           disallowEmptySelection
+@@ -68,7 +68,7 @@
            onChange={(value) => {
              globalState.locale = value!
            }}
@@ -161,7 +137,7 @@ diff --git a/src/renderer/routes/settings.tsx b/src/renderer/routes/settings.tsx
            itemComponent={(props) => (
              <Select.Item item={props.item} class={selectItemClass}>
                <Select.ItemLabel>
-@@ -79,7 +80,7 @@
+@@ -80,7 +80,7 @@
              </Select.Item>
            )}
          >
