@@ -101,6 +101,12 @@
     const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy),min=a.r+b.r;
     return {overlap:dist<min,distance:dist,minDistance:min,dx,dy,nx:dist?dx/dist:1,ny:dist?dy/dist:0};
   }
+  function circleRectOverlap(cx,cy,r,rect){
+    const nearestX=Math.max(rect.x,Math.min(cx,rect.x+rect.w));
+    const nearestY=Math.max(rect.y,Math.min(cy,rect.y+rect.h));
+    const dx=cx-nearestX,dy=cy-nearestY;
+    return dx*dx+dy*dy<=r*r;
+  }
   function mergeFruit(a,b,radii){
     if(a.level!==b.level)return null;
     const level=a.level+1;
@@ -137,7 +143,7 @@
     if(!free.length)return null;
     return free[Math.min(free.length-1,Math.floor(random()*free.length))];
   }
-  const api={createMatch3Board,clearFullRows,queueSnakeDirection,stepSnake,placeSnakeFood,mergeLine2048,has2048Move,findMatch3Runs,swapMatch3,resolveMatch3,hasMatch3Move,landedOnPlatform,circleOverlap,mergeFruit};
+  const api={createMatch3Board,clearFullRows,queueSnakeDirection,stepSnake,placeSnakeFood,mergeLine2048,has2048Move,findMatch3Runs,swapMatch3,resolveMatch3,hasMatch3Move,landedOnPlatform,circleOverlap,circleRectOverlap,mergeFruit};
   root.OpenGameLogic=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
