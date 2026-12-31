@@ -28,5 +28,7 @@ jobs:
         run: node tests/isocity-locale.test.cjs
       - name: Whatajong Chinese locale audit
         run: node tests/whatajong-locale.test.cjs
+      - name: IsoCity Coaster patch audit
+        run: node tests/isocity-coaster-patch.test.cjs
       - name: Project smoke tests
         run: python3 tests/smoke.py
