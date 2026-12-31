@@ -43,3 +43,8 @@ The current upstream snapshot already contains a shared zh locale configuration 
 - It adds the existing shared language selector to the desktop Coaster top bar and a compact drawer selector to the mobile top bar.
 - It routes the visible top-bar labels, speed controls, ticket/finance/settings labels, and mobile exit/status labels through the existing `gt-next` message catalog.
 - This is a prepared integration patch only. It has not yet been applied to a complete upstream worktree or verified by the upstream Next.js build; sidebar, panels, dialogs, tooltips and tile labels still require localization QA.
+
+
+## Pinned upstream build workflow
+
+The workflow `.github/workflows/isocity-coaster-upstream-integration.yml` checks out `amilich/isometric-city@b774dd7913103e9dd9ec51b2151893c22683886e`, applies `patches/coaster-topbar-language.patch`, then runs `npm ci`, TypeScript, ESLint on both patched Coaster top bars, and a Next.js production build. This is the first compile gate for the prepared patch; a passing build still does not close the full Coaster localization issue because the sidebar, panels, dialogs, tooltips, tile labels and actual desktop/mobile screenshots remain to be audited.

@@ -1,0 +1,67 @@
+name: IsoCity Coaster pinned upstream integration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "games/isocity/**"
+      - ".github/workflows/isocity-coaster-upstream-integration.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "games/isocity/**"
+      - ".github/workflows/isocity-coaster-upstream-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coaster-upstream-build:
+    name: Apply Coaster locale patch and build pinned upstream
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout OpenGame
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned IsoCity upstream
+        uses: actions/checkout@v4
+        with:
+          repository: amilich/isometric-city
+          ref: b774dd7913103e9dd9ec51b2151893c22683886e
+          path: .work/isometric-city
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .work/isometric-city/package-lock.json
+
+      - name: Apply archived Coaster language patch
+        run: |
+          git -C .work/isometric-city apply --check "$GITHUB_WORKSPACE/games/isocity/patches/coaster-topbar-language.patch"
+          git -C .work/isometric-city apply "$GITHUB_WORKSPACE/games/isocity/patches/coaster-topbar-language.patch"
+          git -C .work/isometric-city diff --check
+
+      - name: Install pinned upstream dependencies
+        working-directory: .work/isometric-city
+        run: npm ci
+
+      - name: TypeScript
+        working-directory: .work/isometric-city
+        run: npx tsc --noEmit
+
+      - name: Lint patched Coaster top bars
+        working-directory: .work/isometric-city
+        run: npx eslint src/components/coaster/TopBar.tsx src/components/coaster/mobile/CoasterMobileTopBar.tsx
+
+      - name: Next.js production build
+        working-directory: .work/isometric-city
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: opengame-ci-placeholder
+          GT_TOKEN: opengame-ci-placeholder
+        run: npx next build
