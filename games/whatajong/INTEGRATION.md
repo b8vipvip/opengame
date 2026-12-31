@@ -102,3 +102,8 @@ The workflow `.github/workflows/whatajong-upstream-integration.yml` checks out t
 - Browser build artifact: `whatajong-browser-build`, 17,466,376 bytes; available until 2027-01-07 07:54 UTC.
 
 This closes the upstream compile/test/build portion of issue #7 and the build portion of issue #8. It does **not** yet close either issue: locale switching/reload persistence, all-screen Chinese coverage, mobile/desktop typography, browser/device acceptance, isolated OpenGame route integration and third-party asset-license boundaries remain unverified.
+
+
+## Runtime locale persistence test
+
+`tests/useTranslation.runtime.test.tsx` is copied into the pinned upstream worktree by the CI workflow and runs under jsdom. It starts from a persisted `zh-Hans-CN` browser locale, verifies the Chinese settings dictionary and `document.documentElement.lang`, switches through `es-ES` and an unknown locale, then reloads from localStorage and verifies Simplified Chinese persists. This adds runtime-level coverage for locale selection and persistence; it still does not replace full-screen visual QA or real desktop/mobile device acceptance.
