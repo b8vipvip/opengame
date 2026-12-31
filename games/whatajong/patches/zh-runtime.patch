@@ -17,7 +17,7 @@ index 6a77ea507db28139b17db4e5c8912cb487157989..00000000000000000000000000000000
  export type Translator = i18n.ChainedTranslator<i18n.Flatten<typeof en>>
  
 +export function normalizeLocale(input: string): Locale {
-+  const normalized = input.trim().toLowerCase().replaceAll("_", "-")
++  const normalized = input.trim().toLowerCase().replace(/_/g, "-")
 +  if (normalized === "zh" || normalized.startsWith("zh-")) return "zh"
 +  if (normalized === "es" || normalized.startsWith("es-")) return "es"
 +  return "en"
