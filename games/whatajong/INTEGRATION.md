@@ -83,3 +83,8 @@ value={normalizeLocale(globalState.locale)}
 ## 重要限制
 
 该接入说明还不是上游源码合并，也不代表网页运行验收已完成。OpenGame 当前没有上游 Whatajong 的完整源码、依赖锁文件和运行资源，因此不能在本仓库声称已完成其构建或真机验收。需要在隔离的上游工作副本中应用以上改动并执行验收，再决定以独立子应用方式接入 OpenGame。
+
+
+## Pinned upstream CI
+
+The workflow `.github/workflows/whatajong-upstream-integration.yml` checks out the exact upstream commit `45fe3da7a7d1e87a66ae41b72ee74cc4e0a920d5`, applies `patches/zh-runtime.patch`, copies the audited `zh.ts` dictionary into `src/renderer/i18n/zh.ts`, then runs the upstream `pnpm tsc`, Vitest suite and Vite production build. A successful run uploads the browser `dist/` output as a short-lived workflow artifact. This verifies the patch against a real pinned upstream worktree without changing the upstream repository.
