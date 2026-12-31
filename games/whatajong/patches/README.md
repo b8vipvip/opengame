@@ -11,7 +11,7 @@
 2. Normalizes `zh`, `zh-CN`, `zh-Hans`, `zh-Hans-CN`, `es-ES`, and legacy regional locale values.
 3. Adds a Simplified Chinese option to Settings and normalizes the selected value so old persisted locale strings still display correctly.
 4. Synchronizes `document.documentElement.lang` with the active locale.
-5. Sets the HTML language to `zh-CN` as the pre-JavaScript fallback.
+5. Leaves the existing English no-JavaScript fallback intact; the runtime effect updates `lang` to match the active dictionary.
 
 ## Apply and validate
 
