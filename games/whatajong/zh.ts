@@ -34,6 +34,7 @@ export const zh = {
     goal: "完成 24 轮麻将单人挑战，达成最终目标！",
     difficulty: "每一关都会逐渐提高难度：目标分数更高，时间也更加紧迫。",
     upgrade: "一路解锁全新牌面和有趣的强化效果。",
+    startFirstRound: "开始第一回合",
   },
   settings: {
     title: "设置",
@@ -43,6 +44,8 @@ export const zh = {
     restartRun: "重新开始冒险",
     newRun: "开启新冒险",
     goBack: "返回首页",
+    selectLanguage: "选择语言",
+    language: "语言",
   },
   material: {
     quartz: "石英",
@@ -147,6 +150,18 @@ export const zh = {
     hard: {
       title: "迎战狂潮",
       tag: "困难",
+    },
+  },
+  newGame: {
+    pickDifficulty: "选择难度",
+    tutorial: {
+      title: "教程",
+      description: "逐步学习游戏玩法，一次掌握一张牌。",
+    },
+    difficulty: {
+      gentle: { title: "轻松", description: "配对一些牌，享受游戏节奏。没有压力，尽情体验。" },
+      challenging: { title: "挑战", description: "需要更多思考，难度有所提升，但也更有成就感。" },
+      hardcore: { title: "硬核", description: "理论上可以通关，但还没有人证明。你敢来挑战吗？" },
     },
   },
   gameOver: {
