@@ -5,7 +5,7 @@ assert.equal(patches.length, 20, "source and built bundle mappings must stay in 
 for (const patch of patches) {
   assert.ok(patch.file && patch.from && patch.to, "every localization mapping needs a file, source string and translation");
   assert.notEqual(patch.from, patch.to);
-  assert.match(patch.to, /[\u3400-\u9fff]/, "translation should contain Chinese UI text");
+  if (!(patch.file === "index.html" && patch.from.includes("lang="))) {\n    assert.match(patch.to, /[\u3400-\u9fff]/, "translation should contain Chinese UI text");\n  }
 }
 assert.equal(replaceExactlyOnce("Tap to start", "Tap to start", "点击屏幕开始", "fixture"), "点击屏幕开始");
 assert.throws(() => replaceExactlyOnce("Tap to start Tap to start", "Tap to start", "点击屏幕开始", "fixture"), /found 2/);
