@@ -64,3 +64,12 @@
 - 已依据同一哈希键的西班牙语、日语、德语资源确认并修正动物园译法、26 条尺寸符号及缩小城市标点；其他存在语义区别的条目保留待上下文核实。
 - 结构化翻译节点、图标标识和插值变量均列入保护约束。
 - 当前仍未宣称 IsoCity / IsoCoaster 完成汉化验收。
+
+
+### Whatajong Chrome Android 浏览器验收（2027-01-01）
+
+- Chrome 151 Android UA，375×812：简体中文首页/帮助/设置显示正常，进入第 1 回合后 54 张 SVG 牌面渲染，游戏计时运行。
+- 完成教程步骤后，真实触摸事件选择两张相同 `dot3` 牌，分数增加 2，牌 ID `1`、`45` 从局面移除；核心配对闭环通过。
+- 无横向溢出、无 JavaScript exception。发现缺失 favicon.ico/svg/apple-touch-icon 引用产生 404，已从 UI patch 移除并汉化页面 title/description/lang，等待 CI 新构建复测。
+- AudioContext autoplay warning 和抖音容器/真机音频行为仍待验证。临时 Python server 对 `/play` 直路由 404 是其不支持 SPA fallback；应用内路由正常，部署需支持 SPA fallback。
+- 状态：**浏览器核心玩法已开发并通过首轮验证，待修复后的构建复测、375×667、抖音宿主 Feed 与 Android 抖音 App 真机验收**。
