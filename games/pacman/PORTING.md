@@ -65,3 +65,14 @@
 - Node 测试 9/9 通过；OpenGame PR #37 合并 main，merge commit `365ba540bda7a1a20ec4d25ec5f820a94d7b568f`，PR CI run #223 success。
 - V1.0.4 / V59 releaseId `conv_5057171a-3db0-426b-b03f-ca58d703dfb9_ext1798777622693` 已提交审核；当前状态 auditing。V1.0.3 / V57 仍为线上版本。
 - 抖音 Android App 原生真机复验仍待完成，不能以 Chrome 预览替代。
+
+## 2027-01-01 V1.0.5 / V60：修复旧 Android WebView 全局对象解析
+
+- 用户提供的抖音 Android 客户端实机截图显示 V1.0.4 / V59 仍出现 `structuredClone is not defined`。撤销此前“structuredClone 已修复”的验收结论。
+- 根因：`src/lib/structured-clone-compat.js` 之前仅检测 `globalThis` 与 Node `global`。旧 Android WebView 可能没有 `globalThis`，但有浏览器全局 `self` / `window`，旧实现因此得到 null target 并静默跳过 fallback。
+- 修复：全局对象解析顺序改为 `globalThis -> self -> window -> global`，确保兼容函数挂到真实浏览器全局对象，支持 SDK 内部未限定名 `structuredClone(...)` 调用；保留原生 structuredClone。
+- 新增 VM 回归：将 `globalThis` 显式置为 undefined，令 `self` 指向 browser global，验证全局 `structuredClone` 函数存在、深拷贝成功且修改副本不影响原对象。
+- Interest Card CLI commit `aa36ef9c385e932776b1df7b7879a4f1c99ba040`；`verify --full`（含 Taro TT build / lint / typecheck）和 `precheck` 通过。
+- OpenGame PR #38 合并 main，merge commit `9b34f9d64ecd979b881e84fb872afc3b5afb867e`；PR CI run #228 success，main push run #229 success。
+- V1.0.5 / V60 releaseId `conv_5057171a-3db0-426b-b03f-ca58d703dfb9_ext1798779065915` 已 direct_cli 提交审核。审核完成前线上仍为 V1.0.4 / V59。
+- **真机验收未完成**：V60 审核通过后必须重新打开抖音 Android 客户端原作品，确认版本已更新，点击开始游戏，检查不再出现 `structuredClone is not defined`，再验收方向输入、暂停/继续/重开。Issue 保持 open。
