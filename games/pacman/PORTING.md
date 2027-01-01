@@ -104,3 +104,16 @@
 - 已向原作品直接提交 V61 / V1.0.6：releaseId `conv_5057171a-3db0-426b-b03f-ca58d703dfb9_ext1798783518400`，submitTime `1798783518`，当前状态仍为 `auditing`（version audit 运行中，前置 lifecycle/base-info/review-env/code 检查均成功且无失败原因）。审核期间线上仍保持 V60 / V1.0.5；未将审核中版本标记为正式上线。
 - 静态封面 `coverEditable=false`（`COVER_LOCKED_AFTER_PUBLISH`），因此本次不谎称已替换封面图片；修改的是兴趣卡 Feed 页面布局。当前作品可复用，未删除原作品、未重建，避免中断已发布链接。
 - 待完成：V61 平台审核最终结果；V61 审核通过后用户在抖音 Android App 重新打开原作品，验收实际版本、方向控制、豆子显示、暂停/继续/重开、返回重进。状态为“浏览器回归通过，Android 真机复验待用户确认”。
+
+
+## 2027-01-01 V62 游戏生命周期、摇杆与横向布局
+
+- SentinelX 沙箱日志显示此前开发服务器已休眠，旧日志并非用户 Android 运行时日志；当前兴趣卡工程未初始化业务数据库/遥测服务，不能从后台读取用户手机的逐次操作事件或崩溃数据。浏览器旧记录 exception=0，仅代表浏览器预览，不代表 Android App。
+- 源码根因：页面仅在 useReady 创建 Game，却在 useDidHide 直接 destroy 并置空；没有 useDidShow 重建 Canvas。Taro useReady 只触发一次，返回页面后 gameRef 为空，控制按钮无效。
+- 第二个生命周期缺陷：引擎递归 setTimeout 没有统一句柄与 generation fencing；暂停/销毁/快速恢复时可能遗留旧回调。新增单链可取消 scheduler，暂停/隐藏/结束/销毁时清理，继续/重新开始只启动一条循环。
+- 修复页面在 hide 时暂停并保留 Game、分数、关卡、生命与角色位置，清空旧 Canvas context；show 时重新查询 Canvas node/context/rect 并重绘，再按隐藏前的运行状态恢复。人工暂停和 Game Over 状态不自动恢复；异步查询用 epoch 使过期回调失效。
+- Timer start/stop 改为幂等，修复 forcePause 与 pauseAndShowMessage 双重 stop 导致时间累计异常；Pac-Man reset 清理方向缓存、强化状态和嘴部动画状态。
+- 四方向按钮改为模拟摇杆，支持触摸跟手、四向阈值判定与松手回中；保留方向 API 和原版玩法。
+- 横向窗口自适应为左侧迷宫、右侧操作区布局。官方抖音文档明确普通小程序只支持竖屏，小游戏专属 tt.setDeviceOrientation 不能直接用于本兴趣卡小程序；因此本版提供横向 viewport 自适应，不伪称能强制手机物理旋转。来源：https://partner.open-douyin.com/docs/resource/zh-CN/mini-app/develop/framework/general-configuration 及 https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/api/javascript-api/device/orientation/tt-set-device-orientation。
+- 新增真实 scheduler 单元测试：覆盖重复排帧拒绝、句柄 0 可取消、取消后的旧回调失效、恢复后单次执行；新增页面生命周期、摇杆触摸与横向布局回归。
+- 待验证：完整 CLI 构建、Android 抖音真机 hide/show、连续暂停/继续/重开、摇杆触摸方向、不同宽高横向布局。不得把浏览器测试标记为 Android 真机验收。

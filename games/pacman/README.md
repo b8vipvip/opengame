@@ -1,6 +1,6 @@
 # Pac-Man 原版游戏源码
 
-本目录保留经典吃豆人兴趣卡工程的原版 TypeScript/Taro 适配代码与原始资源。完整源文件及素材打包在 `source-snapshot.tar.gz.b64.part-01..19`，CI 会自动合并、解码并解压到 `games/pacman/src`，然后依次应用 V59 安全区域、V60 Android 兼容和 V61 豆子渲染补丁。
+本目录保留经典吃豆人兴趣卡工程的原版 TypeScript/Taro 适配代码与原始资源。完整源文件及素材打包在 `source-snapshot.tar.gz.b64.part-01..19`，CI 会自动合并、解码并解压到 `games/pacman/src`，然后依次应用 V59 安全区域、V60 Android 兼容和 V61 豆子渲染和 V62 生命周期/摇杆补丁。
 
 手动还原：
 
@@ -9,6 +9,7 @@ cat games/pacman/source-snapshot.tar.gz.b64.part-* | base64 -d | tar -xz -C game
 python3 games/pacman/apply-v59-layout.py
 python3 games/pacman/apply-v60-structured-clone.py
 python3 games/pacman/apply-v61-pellet-render.py
+python3 games/pacman/apply-v62-lifecycle-joystick.py
 ```
 
 - `src/game/pacman-engine/`：迷宫、Pac-Man/幽灵 AI、计分、渲染、音频、字体与精灵。
