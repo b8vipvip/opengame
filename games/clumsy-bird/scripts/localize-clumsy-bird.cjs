@@ -8,6 +8,8 @@ const patches = [
   { file: "js/screens/title.js", from: 'PRESS "M" TO MUTE SOUND', to: "按 M 键切换静音" },
   { file: "js/screens/gameover.js", from: "'Steps: '", to: "'得分： '" },
   { file: "js/screens/gameover.js", from: "Higher Step: ", to: "最高得分： " },
+  { file: "index.css", from: "body {\n  background-color: #0099cc;\n  color: #fff;", to: "body {\n  min-height: 100vh;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  background-color: #0099cc;\n  color: #fff;" },
+  { file: "index.css", from: "#screen canvas {", to: "#screen {\n  width: 100%;\n  display: flex;\n  justify-content: center;\n}\n\n#screen canvas {" },
   { file: "index.html", from: '<html lang="en">', to: '<html lang="zh-CN">' },
   { file: "index.html", from: "<title>Clumsy Bird</title>", to: "<title>像素鸟 · Clumsy Bird</title>" },
   { file: "index.html", from: '<meta name="apple-mobile-web-app-title" content="Clumsy Bird">', to: '<meta name="apple-mobile-web-app-title" content="像素鸟">' },
