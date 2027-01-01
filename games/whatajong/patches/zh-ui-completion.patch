@@ -236,7 +236,7 @@ diff --git a/src/renderer/i18n/es.ts b/src/renderer/i18n/es.ts
 diff --git a/src/renderer/index.html b/src/renderer/index.html
 --- a/src/renderer/index.html
 +++ b/src/renderer/index.html
-@@ -1,21 +1,20 @@
+@@ -1,22 +1,21 @@
  <!DOCTYPE html>
 -<html lang="en">
 +<html lang="zh-CN">
@@ -263,4 +263,5 @@ diff --git a/src/renderer/index.html b/src/renderer/index.html
      <div id="root"></div>
      <script type="module" src="./index.tsx"></script>
  </body>
+ 
  </html>
