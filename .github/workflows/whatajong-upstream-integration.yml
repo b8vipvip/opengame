@@ -58,6 +58,29 @@ jobs:
           cp "$GITHUB_WORKSPACE/games/whatajong/scripts/audit-static-jsx-text.mjs" .work/whatajong/scripts/audit-static-jsx-text.mjs
           git -C .work/whatajong diff --check
 
+      - name: Localize HTML metadata and preserve original upstream icon
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path(".work/whatajong/src/renderer/index.html")
+          html = path.read_text(encoding="utf-8")
+          replacements = {
+              '<html lang="en">': '<html lang="zh-CN">',
+              '    <link rel="icon" href="/favicon.ico" sizes="48x48" />\n    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />\n    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />':
+                  '    <link rel="icon" type="image/png" href="/whatajong-icon.png" sizes="512x512" />\n    <link rel="apple-touch-icon" href="/whatajong-icon.png" />',
+              '<title>Whatajong – Mahjong Solitaire adventure</title>': '<title>Whatajong · 麻将单人闯关</title>',
+              '<meta name="description" content="A Mahjong Solitaire adventure game." />':
+                  '<meta name="description" content="一款麻将单人消除闯关游戏，配对相同牌面，完成每一轮挑战。" />',
+          }
+          for old, new in replacements.items():
+              if old not in html:
+                  raise SystemExit(f"Expected upstream HTML fragment not found: {old[:80]!r}")
+              html = html.replace(old, new, 1)
+          path.write_text(html, encoding="utf-8")
+          PY
+          mkdir -p .work/whatajong/src/renderer/public
+          cp .work/whatajong/resources/icon.png .work/whatajong/src/renderer/public/whatajong-icon.png
+
       - name: Install pinned upstream dependencies
         working-directory: .work/whatajong
         run: pnpm install --frozen-lockfile
