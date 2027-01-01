@@ -1,39 +1,21 @@
 --- a/games/pacman/src/components/custom-nav-space.tsx
 +++ b/games/pacman/src/components/custom-nav-space.tsx
-@@ -9,8 +9,12 @@
-  */
- export function CustomNavSpace() {
-   const { paddingTop } = useCustomNavLayout()
+@@ -11,0 +12,4 @@
 +  // Douyin post/sidebar overlays keep the follow/action row slightly below the
 +  // measured custom-nav rect. Reserve an extra 24px so page content never sits
 +  // underneath the host controls on compact Android viewports.
 +  const hostOverlayClearance = 24
- 
-   return (
+@@ -14 +18 @@
 -    <View className="w-full shrink-0" style={{ height: `${paddingTop}px` }} />
 +    <View className="w-full shrink-0" style={{ height: `${paddingTop + hostOverlayClearance}px` }} />
-   )
- }
 --- a/games/pacman/src/pages/index/index.tsx
 +++ b/games/pacman/src/pages/index/index.tsx
-@@ -112,9 +112,9 @@
-   }
- 
-   return (
+@@ -115 +115 @@
 -    <View className="min-h-screen bg-black px-3 pb-7 text-white">
 +    <View className="min-h-screen bg-black px-3 pb-3 text-white">
-       <CustomNavSpace />
+@@ -117 +117 @@
 -      <View className="flex items-center justify-between gap-2 py-3">
 +      <View className="flex items-center justify-between gap-2 py-2">
-         <View>
-           <Text className="block text-xl font-extrabold text-yellow-300">经典吃豆人</Text>
-           <Text className="mt-1 block text-xs text-slate-400">原版迷宫 · 原版幽灵 AI · 街机规则</Text>
-@@ -140,7 +140,7 @@
-         <View className="flex justify-center gap-1.5"><Button className="h-10 w-14 rounded-lg border border-blue-800 bg-slate-900 text-lg text-yellow-300" onClick={() => move(left)}>◀</Button><Button className="h-10 w-14 rounded-lg bg-slate-950 text-lg text-slate-500" disabled>●</Button><Button className="h-10 w-14 rounded-lg border border-blue-800 bg-slate-900 text-lg text-yellow-300" onClick={() => move(right)}>▶</Button></View>
-         <View className="flex justify-center gap-1.5"><Button className="h-10 w-14 rounded-lg border border-blue-800 bg-slate-900 text-lg text-yellow-300" onClick={() => move(down)}>▼</Button></View>
-       </View>
+@@ -143 +143 @@
 -      <Text className="mt-3 block px-1 text-center text-xs leading-5 text-slate-400">收集所有豆子进入下一关；能量豆可让幽灵短暂变得脆弱。碰到普通幽灵会失去一条生命。</Text>
 +      <Text className="mt-3 block px-1 text-center text-xs leading-5 text-slate-400">吃豆升级，躲避幽灵；能量豆可短暂反击。</Text>
-     </View>
-   )
- }
