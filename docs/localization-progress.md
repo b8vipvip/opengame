@@ -119,3 +119,12 @@
 - 原定 Snake 上游 `xurxodiz/snake` 仅约 29 stars，项目简单且缺少成熟触控适配证据，不符合“成熟、广泛验证”的选型要求，暂缓，不为凑数发布。
 - 改选 `dmcinnes/HTML5-Asteroids`：约 357 stars、337 forks、58 commits；2010 年纯 JavaScript Canvas 经典街机实现，原版矢量绘制、字体与音效资源齐全，适合作为下一款候选。
 - 已确认原版含 iPad 触控层但只针对 iPad UA；Android 手机触控、画布缩放与中文 UI 必须补齐后再进入浏览器验收。
+
+
+## 2027-01-01 Asteroids（经典候选池第 4 款）
+
+- 上游：`dmcinnes/HTML5-Asteroids`，固定 commit `930301cbda83ed3b120f64b801d937d077ee2da0`；约 357 stars、337 forks、58 commits。原版矢量字体、激光/爆炸 WAV 音效完整。
+- 已新增 `games/asteroids/` 上游固定记录、集成说明、中文 UI / Android 触控适配脚本、静态映射测试及专用 CI 工作流。
+- 中文 UI：开始提示、游戏结束、暂停、推进/左转/右转/开火控件；原版矢量字体缺少中文 glyph，新增仅对中文文本使用系统 CJK Canvas 字体的 fallback，数字与 ASCII 继续使用原版 Vector Battle 字体。
+- Android 触控：把上游仅 iPad UA 的控制层扩展到 Android/iOS touch，响应式缩放 780×540 画布，底部安全区方向/开火按钮，保持原版物理、碰撞和得分规则。
+- 当前状态：**原版源码/素材已固定，中文 UI 与触控适配已开发；等待 CI 和 Chrome Android 双视口验收**。尚未达到待发布状态。
