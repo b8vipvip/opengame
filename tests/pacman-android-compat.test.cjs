@@ -98,3 +98,58 @@ test('Pac-Man pellets start independent canvas subpaths before drawing each arc'
   assert.ok(moveTo >= 0 && arc > moveTo, 'moveTo must start at the arc origin before arc()');
   assert.doesNotMatch(drawPill[0].slice(arc), /context\.moveTo\(/, 'no post-arc moveTo may connect the next pellet');
 });
+
+
+const v62Page = fs.readFileSync(path.join(__dirname, '../games/pacman/src/pages/index/index.tsx'), 'utf8');
+const scheduler = require('../games/pacman/src/game/pacman-engine/game/render/gameLoopScheduler.js');
+const v62Styles = fs.readFileSync(path.join(__dirname, '../games/pacman/src/pages/index/index.scss'), 'utf8');
+
+test('game loop scheduler is single-chain, cancellable and rejects stale callbacks', () => {
+  let nextId = 0;
+  const pending = new Map();
+  const cancelled = [];
+  const schedule = (callback) => { const id = nextId++; pending.set(id, callback); return id; };
+  const cancel = (id) => { cancelled.push(id); pending.delete(id); };
+  const loop = scheduler.createGameLoopScheduler(schedule, cancel);
+  let ticks = 0;
+  assert.equal(loop.schedule(() => ticks++, 33), true);
+  assert.equal(loop.schedule(() => ticks++, 33), false);
+  const stale = pending.get(0);
+  loop.cancel();
+  assert.deepEqual(cancelled, [0]);
+  stale();
+  assert.equal(ticks, 0);
+  assert.equal(loop.isScheduled(), false);
+  assert.equal(loop.schedule(() => ticks++, 33), true);
+  const current = pending.get(1);
+  pending.delete(1);
+  current();
+  assert.equal(ticks, 1);
+  assert.equal(loop.isScheduled(), false);
+});
+
+test('page rebinds Canvas on every show and destroys the game only on unload', () => {
+  assert.match(v62Page, /useDidShow\(\(\)\s*=>/);
+  assert.match(v62Page, /useDidHide\(\(\)\s*=>/);
+  assert.match(v62Page, /useUnload\(\(\)\s*=>/);
+  assert.match(v62Page, /game\?\.suspendForHost\(\)/);
+  assert.match(v62Page, /game\?\.clearCanvasContext2d\(\)/);
+  assert.match(v62Page, /gameRef\.current\s*=\s*null/);
+  assert.match(v62Page, /resumeAfterShowRef\.current/);
+  assert.match(v62Page, /initEpochRef\.current/);
+});
+
+test('joystick translates analog touch displacement into four original directions', () => {
+  assert.match(v62Page, /onTouchStart=\{handleJoystick\}/);
+  assert.match(v62Page, /onTouchMove=\{handleJoystick\}/);
+  assert.match(v62Page, /touch\.clientX/);
+  assert.match(v62Page, /touch\.clientY/);
+  assert.match(v62Page, /move\(dx > 0 \? right : left\)/);
+  assert.match(v62Page, /move\(dy > 0 \? down : up\)/);
+});
+
+test('landscape viewport gets side-by-side board and joystick controls', () => {
+  assert.match(v62Styles, /@media screen and \(orientation: landscape\)/);
+  assert.match(v62Styles, /\.pacman-layout\s*\{\s*flex-direction:\s*row/);
+  assert.match(v62Styles, /\.pacman-controls\s*\{\s*flex:\s*0 0 190px/);
+});
