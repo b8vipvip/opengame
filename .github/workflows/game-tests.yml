@@ -30,6 +30,7 @@ jobs:
           python3 games/pacman/apply-v59-layout.py
           python3 games/pacman/apply-v60-structured-clone.py
           python3 games/pacman/apply-v61-pellet-render.py
+          python3 games/pacman/apply-v62-lifecycle-joystick.py
       - name: Pac-Man Android runtime compatibility
         run: node --test tests/pacman-android-compat.test.cjs
       - name: Gameplay regression tests
