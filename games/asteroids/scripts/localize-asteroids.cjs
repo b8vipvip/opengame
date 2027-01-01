@@ -52,17 +52,15 @@ if (ipad) {
       $('head').append($('<meta/>').attr('name', 'viewport').attr('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'));
     }
 
-    $('#left-controls, #right-controls').bind('touchstart touchmove touchend', function (e) {
-      if (e.type !== 'touchend') {
-        KEY_STATUS.up = KEY_STATUS.left = KEY_STATUS.right = KEY_STATUS.space = false;
-      }
+    $('#left-controls, #right-controls').bind('touchstart touchmove touchend touchcancel', function (e) {
       var original = e.originalEvent;
-      var touches = e.type === 'touchend' ? original.changedTouches : original.touches;
+      KEY_STATUS.up = KEY_STATUS.left = KEY_STATUS.right = KEY_STATUS.space = false;
+      var touches = original.touches || [];
       for (var i = 0; i < touches.length; i++) {
         var touch = touches[i];
         var element = document.elementFromPoint(touch.clientX, touch.clientY);
         if (element && Object.prototype.hasOwnProperty.call(KEY_STATUS, element.id)) {
-          KEY_STATUS[element.id] = e.type !== 'touchend';
+          KEY_STATUS[element.id] = true;
         }
       }
       e.preventDefault();
@@ -72,7 +70,7 @@ if (ipad) {
       window.gameStart = true;
     });
 
-    $(document).bind('gesturestart gesturechange gestureend touchmove touchend', function (e) {
+    $(document).bind('gesturestart gesturechange gestureend touchmove touchend touchcancel', function (e) {
       e.preventDefault();
     });
   });
