@@ -30,6 +30,8 @@ jobs:
         run: node tests/whatajong-locale.test.cjs
       - name: Clumsy Bird localization mapping audit
         run: node tests/clumsy-bird-localization.test.cjs
+      - name: Asteroids localization mapping audit
+        run: node tests/asteroids-localization.test.cjs
       - name: IsoCity Coaster patch audit
         run: node tests/isocity-coaster-patch.test.cjs
       - name: Hextris original-source localization audit
