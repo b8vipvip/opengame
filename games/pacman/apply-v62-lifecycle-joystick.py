@@ -7,7 +7,7 @@ def replace_once(path, old, new):
     elif new not in s: raise SystemExit(f"V62 patch anchor missing: {path}")
     p.write_text(s, encoding="utf-8")
 
-Path("games/pacman/src/game/pacman-engine/game/render/gameLoopScheduler.js").write_text("""function createGameLoopScheduler(scheduleFn = setTimeout, cancelFn = clearTimeout) {
+Path("games/pacman/src/game/pacman-engine/game/render/gameLoopScheduler.mjs").write_text("""export function createGameLoopScheduler(scheduleFn = setTimeout, cancelFn = clearTimeout) {
   let handle = null, generation = 0;
   return {
     schedule(callback, delay) {
@@ -22,11 +22,11 @@ Path("games/pacman/src/game/pacman-engine/game/render/gameLoopScheduler.js").wri
 }
 exports.createGameLoopScheduler = createGameLoopScheduler;
 """, encoding="utf-8")
-Path("games/pacman/src/game/pacman-engine/game/render/gameLoopScheduler.d.ts").write_text("""export interface GameLoopScheduler { schedule(callback: () => void, delay: number): boolean; cancel(): void; isScheduled(): boolean; }
+Path("games/pacman/src/game/pacman-engine/game/render/gameLoopScheduler.d.mts").write_text("""export interface GameLoopScheduler { schedule(callback: () => void, delay: number): boolean; cancel(): void; isScheduled(): boolean; }
 export function createGameLoopScheduler(scheduleFn?: (callback: () => void, delay: number) => ReturnType<typeof setTimeout>, cancelFn?: (handle: ReturnType<typeof setTimeout>) => void): GameLoopScheduler;
 """, encoding="utf-8")
 
-replace_once("games/pacman/src/game/pacman-engine/game/Game.ts", 'import { animationLoop } from "./render/animationLoop";', 'import { animationLoop } from "./render/animationLoop";\nimport { createGameLoopScheduler } from "./render/gameLoopScheduler";')
+replace_once("games/pacman/src/game/pacman-engine/game/Game.ts", 'import { animationLoop } from "./render/animationLoop";', 'import { animationLoop } from "./render/animationLoop";\nimport { createGameLoopScheduler } from "./render/gameLoopScheduler.mjs";')
 replace_once("games/pacman/src/game/pacman-engine/game/Game.ts", '  private destroyed = false;', '  private destroyed = false;\n  private loopScheduler = createGameLoopScheduler();')
 replace_once("games/pacman/src/game/pacman-engine/game/Game.ts", '''  public reset = () => {
     this.score.set(0);''', '''  public reset = () => {
