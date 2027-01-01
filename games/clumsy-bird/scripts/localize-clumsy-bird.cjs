@@ -6,7 +6,7 @@ const patches = [
   { file: "js/screens/title.js", from: "Tap to start", to: "点击屏幕开始" },
   { file: "js/screens/title.js", from: "PRESS SPACE OR CLICK LEFT MOUSE BUTTON TO START", to: "按空格键或点击鼠标左键开始" },
   { file: "js/screens/title.js", from: 'PRESS "M" TO MUTE SOUND', to: "按 M 键切换静音" },
-  { file: "js/screens/gameover.js", from: "Steps: ", to: "得分： " },
+  { file: "js/screens/gameover.js", from: "'Steps: '", to: "'得分： '" },
   { file: "js/screens/gameover.js", from: "Higher Step: ", to: "最高得分： " },
   { file: "index.html", from: '<html lang="en">', to: '<html lang="zh-CN">' },
   { file: "index.html", from: "<title>Clumsy Bird</title>", to: "<title>像素鸟 · Clumsy Bird</title>" },
