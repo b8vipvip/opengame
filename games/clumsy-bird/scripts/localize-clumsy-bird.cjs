@@ -47,7 +47,7 @@ function audit(root) {
   for (const patch of patches) {
     if (!cache.has(patch.file)) cache.set(patch.file, fs.readFileSync(path.join(root, patch.file), "utf8"));
     const source = cache.get(patch.file);
-    if (source.includes(patch.from)) throw new Error(`${patch.file}: untranslated string remains: ${patch.from}`);
+    if (!patch.to.includes(patch.from) && source.includes(patch.from)) throw new Error(`${patch.file}: untranslated string remains: ${patch.from}`);
     if (!source.includes(patch.to)) throw new Error(`${patch.file}: localized string missing: ${patch.to}`);
   }
 }
