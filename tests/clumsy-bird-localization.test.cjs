@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { patches, replaceExactlyOnce } = require("../games/clumsy-bird/scripts/localize-clumsy-bird.cjs");
 
-assert.equal(patches.length, 20, "source and built bundle mappings must stay in sync");
+assert.equal(patches.length, 22, "source and built bundle mappings must stay in sync");
 for (const patch of patches) {
   assert.ok(patch.file && patch.from && patch.to, "every localization mapping needs a file, source string and translation");
   assert.notEqual(patch.from, patch.to);
