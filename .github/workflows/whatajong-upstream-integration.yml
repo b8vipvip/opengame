@@ -33,11 +33,6 @@ jobs:
           path: .work/whatajong
           persist-credentials: false
 
-      - name: Preserve original upstream icon for web build
-        run: |
-          mkdir -p .work/whatajong/src/renderer/public
-          cp .work/whatajong/resources/icon.png .work/whatajong/src/renderer/public/whatajong-icon.png
-
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:
