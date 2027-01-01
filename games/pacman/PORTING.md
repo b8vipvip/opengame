@@ -100,7 +100,7 @@
 - 项目同步提交：`d1ece4e3238a1088229c1fa5cd95dfcd8a405213`；同一原作品/项目 ID `card_7725311032822090547_ext`，作品 itemId `7725375174303878400`，没有新建重复作品。
 - CLI `verify --full` 通过（退出码 0）；Taro TT build、OpenCard build/lint/TypeScript、Feed schema、包体积检查通过。`precheck` 通过，`directEligible=true`、`dirty=false`；`publish check` 18 项全部通过。
 - Chrome Feed 375×812、375×667 两个视口均稳定渲染。游戏落地页点击开始后得分由 0 增至 60、关卡 1、生命 3；修复后截图可见每颗豆子为独立圆点，跨迷宫斜线消失；`exception=0`。这属于浏览器回归，不能替代 Android 抖音 App 真机复验。
-- PR #40 已合并，merge commit `005e4467d8aa62ade2c0b46c150d8a7f66c8ad19`；main Actions run #236 当时仍在运行，待确认完成。
-- 已向原作品直接提交 V61 / V1.0.6：releaseId `conv_5057171a-3db0-426b-b03f-ca58d703dfb9_ext1798783518400`，submitTime `1798783518`，初始状态 `auditing`。审核期间线上仍保持 V60 / V1.0.5；未将审核中版本标记为正式上线。
+- PR #40 已合并，merge commit `005e4467d8aa62ade2c0b46c150d8a7f66c8ad19`；main Actions run #236 已完成，结论 `success`。
+- 已向原作品直接提交 V61 / V1.0.6：releaseId `conv_5057171a-3db0-426b-b03f-ca58d703dfb9_ext1798783518400`，submitTime `1798783518`，当前状态仍为 `auditing`（version audit 运行中，前置 lifecycle/base-info/review-env/code 检查均成功且无失败原因）。审核期间线上仍保持 V60 / V1.0.5；未将审核中版本标记为正式上线。
 - 静态封面 `coverEditable=false`（`COVER_LOCKED_AFTER_PUBLISH`），因此本次不谎称已替换封面图片；修改的是兴趣卡 Feed 页面布局。当前作品可复用，未删除原作品、未重建，避免中断已发布链接。
 - 待完成：V61 平台审核最终结果；V61 审核通过后用户在抖音 Android App 重新打开原作品，验收实际版本、方向控制、豆子显示、暂停/继续/重开、返回重进。状态为“浏览器回归通过，Android 真机复验待用户确认”。
