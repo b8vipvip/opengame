@@ -138,3 +138,5 @@ The remaining work is visual/runtime acceptance: inspect all screens, desktop/mo
 - Chrome 无用户手势加载时会记录 WebAudio autoplay warning；需在真实点击后以及抖音容器中继续验证声音恢复行为。
 - 纯 Python 静态文件服务器直接请求 `/play` 会 404，因为该临时服务器没有 SPA fallback；应用内路由点击正常。部署验收必须使用支持 SPA fallback 的 Vite preview/宿主服务，不能把临时服务器直路由 404 误判为应用路由故障。
 - 本次仅为浏览器自动化验收，不代表抖音兴趣卡宿主 Feed 或 Android 抖音 App 真机验收。
+
+- Web build now copies the pinned upstream `resources/icon.png` into renderer public assets as `whatajong-icon.png`; the localized index links this original icon for browser and home-screen metadata instead of requesting missing favicon files.
