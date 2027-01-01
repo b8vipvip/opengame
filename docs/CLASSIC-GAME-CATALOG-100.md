@@ -16,7 +16,7 @@
 |---:|---|---|---|
 | 1 | Pac-Man（吃豆人） | https://github.com/platzhersh/pacman-canvas | 街机级经典；多年版本历史，包含触控适配、地图、精灵、字体、音效及 theme.mp3，可满足沉浸式作品 BGM 要求。 |
 | 2 | Hextris | https://github.com/Hextris/hextris | 成熟 HTML5 六边形方块益智游戏，原版 Canvas、动画与音效资源齐全，适合移动端短局体验。 |
-| 3 | Clumsy Bird | https://github.com/ellisonleao/clumsy-bird | 成熟 HTML5 横版躲避游戏实现，短局玩法，便于验证触控输入。 |
+| 3 | Clumsy Bird | https://github.com/ellisonleao/clumsy-bird | 成熟 HTML5 横版躲避游戏实现，短局玩法，便于验证触控输入；已固定原版源码/素材，中文 UI 适配中。 |
 | 4 | Snake | https://github.com/xurxodiz/snake | 经典贪吃蛇实现，适合触控方向控制适配。 |
 | 5 | Breakout | https://github.com/Couchfriends/breakout | 经典打砖块玩法，适合短局挑战。 |
 | 6 | Asteroids | https://github.com/dmcinnes/HTML5-Asteroids | 经典街机射击玩法，原生 JavaScript 实现。 |
