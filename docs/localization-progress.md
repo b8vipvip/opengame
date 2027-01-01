@@ -86,3 +86,12 @@
 - Chrome 151 Android UA 双视口（375×812、375×667）验收通过；启动、左右触摸旋转、暂停/恢复、帮助页和 Android 暂停提示正常；无 JS exception、无图片加载失败、无横向溢出。额外运行 6 秒检测到下落方块生成。
 - 本地检查：所有上游 JS 通过 `node --check`；`node tests/hextris-localization.test.cjs` 1/1 通过。
 - 抖音宿主 Feed/容器、CLI verify、Android 抖音 App 真机验收仍待执行。
+
+
+### Whatajong Chrome Android 移动端验收补充（2027-01-01）
+
+- Chrome 151，Android 13 / Pixel 7 User-Agent；375×812 与 375×667 两个视口均通过。
+- 首页、帮助、设置的简体中文显示正常；标题与描述已汉化；原版上游 `resources/icon.png`（SHA-256 `6c01df47f973eb93d344d8c9fafec80e39e332054143851cb2534ea0fa2185a7`）复制为 Web favicon / Apple touch icon，避免缺失图标请求。
+- 第 1 回合成功启动，54 张 SVG 牌渲染；教程推进、真实触摸选择、匹配 `dot3` 两张牌（tile ID 1 和 45）均成功，得分从 0 增加到 2，牌被移除。
+- 两个视口无横向溢出、无 JavaScript exception、无资源 404。临时服务器已使用 SPA fallback，`/play` 路由直达也正常。
+- 当前状态：**浏览器移动端核心玩法通过；抖音兴趣卡宿主 Feed、CLI verify 和 Android 抖音 App 真机验收待完成**。不能提前标记为发布验收通过。
