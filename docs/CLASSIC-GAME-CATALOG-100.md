@@ -17,9 +17,9 @@
 | 1 | Pac-Man（吃豆人） | https://github.com/platzhersh/pacman-canvas | 街机级经典；多年版本历史，包含触控适配、地图、精灵、字体、音效及 theme.mp3，可满足沉浸式作品 BGM 要求。 |
 | 2 | Hextris | https://github.com/Hextris/hextris | 成熟 HTML5 六边形方块益智游戏，原版 Canvas、动画与音效资源齐全，适合移动端短局体验。 |
 | 3 | Clumsy Bird | https://github.com/ellisonleao/clumsy-bird | 成熟 HTML5 横版躲避游戏实现，短局玩法，便于验证触控输入；已固定原版源码/素材，中文 UI 完成，Chrome Android 双视口验收通过；抖音宿主/真机待验收。 |
-| 4 | Snake | https://github.com/xurxodiz/snake | 经典贪吃蛇实现，适合触控方向控制适配。 |
+| 4 | Asteroids | https://github.com/dmcinnes/HTML5-Asteroids | 2010 年纯 JavaScript Canvas 经典街机实现，58 次提交、约 357 stars/337 forks，保留原版矢量绘制与音效；需补齐手机触控与竖屏适配。 |
 | 5 | Breakout | https://github.com/Couchfriends/breakout | 经典打砖块玩法，适合短局挑战。 |
-| 6 | Asteroids | https://github.com/dmcinnes/HTML5-Asteroids | 经典街机射击玩法，原生 JavaScript 实现。 |
+| 6 | Snake（暂缓） | https://github.com/xurxodiz/snake | 当前上游约 29 stars，触控适配和成熟度证据不足；先暂缓，继续寻找更成熟的原版实现。 |
 | 7 | Custom Tetris | https://github.com/ondras/custom-tetris | 经典俄罗斯方块玩法，可进一步评估原版触控适配。 |
 | 8 | Green Mahjong | https://github.com/danbeck/green-mahjong | 浏览器麻将单人玩法。 |
 | 9 | c4（Connect Four） | https://github.com/kenrick95/c4 | 经典四子棋与 AI 对手。 |
