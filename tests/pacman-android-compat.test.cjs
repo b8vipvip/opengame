@@ -101,16 +101,17 @@ test('Pac-Man pellets start independent canvas subpaths before drawing each arc'
 
 
 const v62Page = fs.readFileSync(path.join(__dirname, '../games/pacman/src/pages/index/index.tsx'), 'utf8');
-const scheduler = require('../games/pacman/src/game/pacman-engine/game/render/gameLoopScheduler.js');
+let schedulerModule;
 const v62Styles = fs.readFileSync(path.join(__dirname, '../games/pacman/src/pages/index/index.scss'), 'utf8');
 
-test('game loop scheduler is single-chain, cancellable and rejects stale callbacks', () => {
+test('game loop scheduler is single-chain, cancellable and rejects stale callbacks', async () => {
+  schedulerModule = await import('../games/pacman/src/game/pacman-engine/game/render/gameLoopScheduler.mjs');
   let nextId = 0;
   const pending = new Map();
   const cancelled = [];
   const schedule = (callback) => { const id = nextId++; pending.set(id, callback); return id; };
   const cancel = (id) => { cancelled.push(id); pending.delete(id); };
-  const loop = scheduler.createGameLoopScheduler(schedule, cancel);
+  const loop = schedulerModule.createGameLoopScheduler(schedule, cancel);
   let ticks = 0;
   assert.equal(loop.schedule(() => ticks++, 33), true);
   assert.equal(loop.schedule(() => ticks++, 33), false);
