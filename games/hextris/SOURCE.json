@@ -1,0 +1,10 @@
+{
+  "name": "Hextris",
+  "upstream": "https://github.com/Hextris/hextris",
+  "commit": "3f4847dc8fd7dab3d1c87e6324b9159d92fbd396",
+  "license_notice": "upstream/LICENSE.md",
+  "localization": "Simplified Chinese",
+  "gameplay_modified": false,
+  "original_assets_preserved": true,
+  "status": "implemented_pending_browser_and_device_acceptance"
+}

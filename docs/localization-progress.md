@@ -75,3 +75,14 @@
 - 修复发现：缺失 `#buttonCont` 导致布局初始化 TypeError；Android 暂停链接 HTML 缺少 `>`；未声明 UTF-8 导致中文乱码；缺失 manifest/favicon 引用产生 404。修复后中文正常、无 JS exception、无图片加载失败、无横向溢出。
 - SentinelX 本地开发分支提交：`6c12ba8`、`062b63f`、`f6c7f77`、`3f84199`。GitHub HTTPS push 当前因该主机没有 GitHub 写入凭据而失败，**代码尚未推送到 GitHub**；待恢复凭据后推送并开 PR。
 - 当前验收状态：Chrome 移动视口通过；抖音兴趣卡宿主 Feed/容器及 Android 抖音 App 真机验收仍待完成，不可标记为正式发布就绪。
+
+
+## 2027-01-01 Hextris Chrome 移动端回归修复
+
+- 修复 `#buttonCont` 不存在导致 `setBottomContainer()` / `set_score_pos()` 读取 `offset().top` 异常；优先使用该节点，不存在时回退到实际 DOM `#bottomContainer`，并增加空节点保护。
+- 修复 Android 暂停提示 anchor 标签缺失 `>`。
+- HTML 声明 UTF-8，解决中文标题与帮助说明乱码。
+- 删除不存在的 manifest/favicon 引用，改用上游原版 `images/icons/apple-touch.svg` 图标。
+- Chrome 151 Android UA 双视口（375×812、375×667）验收通过；启动、左右触摸旋转、暂停/恢复、帮助页和 Android 暂停提示正常；无 JS exception、无图片加载失败、无横向溢出。额外运行 6 秒检测到下落方块生成。
+- 本地检查：所有上游 JS 通过 `node --check`；`node tests/hextris-localization.test.cjs` 1/1 通过。
+- 抖音宿主 Feed/容器、CLI verify、Android 抖音 App 真机验收仍待执行。
