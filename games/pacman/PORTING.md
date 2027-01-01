@@ -55,3 +55,13 @@
 - 自动化：兼容性回归 7/7；CLI `verify --full`、`precheck` 通过；OpenGame PR #33 已 squash merge 到 main，merge commit `b2fa7dc19210484a4c03b28c662ad44e0734af01`，PR CI run #211 success。
 - Chrome 移动端沙箱：375×667、375×812、330×740 均通过；开始游戏后迷宫与幽灵显示，分数/生命变化；暂停、继续、重新开始和四方向按钮均可触发；exception=0。控制台中的平台 SDK warning 不构成 JS exception。
 - **仍待真机验收**：用户需在 Android 抖音 App 中重新打开同一作品，确认线上 V1.0.3 生效，再验证启动、四方向控制、暂停/继续/重开、连续运行及返回重进。Chrome 沙箱预览不能替代抖音 App 真机验收；完成前继续标记“已开发，待验收”。
+
+## 2027-01-01 V1.0.4 / V59 紧凑屏幕安全区域修复
+
+- Chrome 375×667 复测发现宿主关注/操作栏底部仍覆盖页面标题；问题不在游戏画布，而在自定义导航占位高度不足。
+- `src/components/custom-nav-space.tsx` 额外预留 24px；`src/pages/index/index.tsx` 将页底留白从 pb-7 调整为 pb-3、标题行 py-3 调整为 py-2，并将说明缩短为单行。
+- CLI commit `c4c4f8ec0abe2f84e2e431ddea0ffe209ef17135`；`verify --full`、`precheck` 通过。
+- Chrome 375×667、375×812、330×740：标题不再与宿主导航重叠，说明完整可见；开始、暂停、继续、重开及四方向按钮可用；exception=0。
+- Node 测试 9/9 通过；OpenGame PR #37 合并 main，merge commit `365ba540bda7a1a20ec4d25ec5f820a94d7b568f`，PR CI run #223 success。
+- V1.0.4 / V59 releaseId `conv_5057171a-3db0-426b-b03f-ca58d703dfb9_ext1798777622693` 已提交审核；当前状态 auditing。V1.0.3 / V57 仍为线上版本。
+- 抖音 Android App 原生真机复验仍待完成，不能以 Chrome 预览替代。
