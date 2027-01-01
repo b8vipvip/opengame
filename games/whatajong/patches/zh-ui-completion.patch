@@ -236,7 +236,7 @@ diff --git a/src/renderer/i18n/es.ts b/src/renderer/i18n/es.ts
 diff --git a/src/renderer/index.html b/src/renderer/index.html
 --- a/src/renderer/index.html
 +++ b/src/renderer/index.html
-@@ -1,17 +1,15 @@
+@@ -1,17 +1,13 @@
  <!DOCTYPE html>
 -<html lang="en">
 +<html lang="zh-CN">
@@ -253,8 +253,6 @@ diff --git a/src/renderer/index.html b/src/renderer/index.html
 -    <title>Whatajong – Mahjong Solitaire adventure</title>
 -    <meta name="description" content="A Mahjong Solitaire adventure game." />
 +    <title>Whatajong · 麻将单人闯关</title>
-+    <link rel="icon" type="image/png" href="/whatajong-icon.png" sizes="512x512" />
-+    <link rel="apple-touch-icon" href="/whatajong-icon.png" />
 +    <meta name="description" content="一款麻将单人消除闯关游戏，配对相同牌面，完成每一轮挑战。" />
  </head>
  
