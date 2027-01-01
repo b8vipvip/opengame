@@ -1,0 +1,60 @@
+name: Asteroids pinned upstream integration
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths:
+      - "games/asteroids/**"
+      - "tests/asteroids-localization.test.cjs"
+      - ".github/workflows/asteroids-upstream-integration.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "games/asteroids/**"
+      - "tests/asteroids-localization.test.cjs"
+      - ".github/workflows/asteroids-upstream-integration.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Checkout pinned original HTML5 Asteroids
+        run: |
+          mkdir -p .work
+          git clone --filter=blob:none https://github.com/dmcinnes/HTML5-Asteroids.git .work/asteroids
+          git -C .work/asteroids checkout --detach 930301cbda83ed3b120f64b801d937d077ee2da0
+          test "$(git -C .work/asteroids rev-parse HEAD)" = "930301cbda83ed3b120f64b801d937d077ee2da0"
+      - name: Apply Chinese UI and Android touch adapter
+        run: |
+          node games/asteroids/scripts/localize-asteroids.cjs apply .work/asteroids
+          node games/asteroids/scripts/localize-asteroids.cjs audit .work/asteroids
+          node tests/asteroids-localization.test.cjs
+      - name: JavaScript syntax and original asset checks
+        run: |
+          find .work/asteroids -maxdepth 1 -name '*.js' -type f -print0 | xargs -0 -n1 node --check
+          test -s .work/asteroids/vector_battle_regular.typeface.js
+          test -s .work/asteroids/39459__THE_bizniss__laser.wav
+          test -s .work/asteroids/51467__smcameron__missile_explosion.wav
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          parser = HTMLParser()
+          parser.feed(Path(".work/asteroids/index.html").read_text(encoding="utf-8"))
+          parser.close()
+          print("Asteroids HTML parse passed")
+          PY
+      - name: Package original source and localized mobile build
+        run: |
+          mkdir -p artifacts
+          cd .work/asteroids
+          zip -qr "$GITHUB_WORKSPACE/artifacts/asteroids-web.zip" . -x ".git/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asteroids-browser-build
+          path: artifacts/asteroids-web.zip
+          retention-days: 7
