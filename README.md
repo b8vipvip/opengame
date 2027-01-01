@@ -21,7 +21,7 @@
 
 ## 首款试点
 
-首款选择 **Pac-Man 原版移植**，上游代码：[platzhersh/pacman-canvas](https://github.com/platzhersh/pacman-canvas)。项目具有多年版本历史、移动端适配记录，并已导入原版地图/精灵/字体/音频。试点采用沉浸式卡面 + 原版 TypeScript 引擎的 Taro Canvas 2D 运行方式，CLI 完整 verify 与 precheck 已通过；Feed 卡片到游戏预览跳转、幽灵精灵图和首局启动已在浏览器沙箱验证。V1.0.4（V59）已审核通过并上线，修复了紧凑屏幕宿主导航遮挡。用户实机确认 V59 仍报 `structuredClone is not defined`。根因是旧兼容层只选择 `globalThis` / Node `global`，在缺少 `globalThis` 的旧 Android WebView 中没有找到 `self` / `window`，导致 fallback 没有安装。已在 V1.0.5（V60）将全局对象解析改为 `globalThis -> self -> window -> global`，并加入 VM 测试模拟缺少 globalThis 的浏览器环境；CLI `verify --full`、Taro TT build、precheck 通过，OpenGame PR #38 和主线 CI run #229 通过。V1.0.5 已提交平台审核，等待审核后重新进行抖音 Android 真机验收。具体进度与限制见 [games/pacman/PORTING.md](games/pacman/PORTING.md)。
+首款选择 **Pac-Man 原版移植**，上游代码：[platzhersh/pacman-canvas](https://github.com/platzhersh/pacman-canvas)。项目具有多年版本历史、移动端适配记录，并已导入原版地图/精灵/字体/音频。试点采用沉浸式卡面 + 原版 TypeScript 引擎的 Taro Canvas 2D 运行方式，CLI 完整 verify 与 precheck 已通过；Feed 卡片到游戏预览跳转、幽灵精灵图和首局启动已在浏览器沙箱验证。V1.0.4（V59）已审核通过并上线，修复了紧凑屏幕宿主导航遮挡。用户实机确认 V59 仍报 `structuredClone is not defined`。根因是旧兼容层只选择 `globalThis` / Node `global`，在缺少 `globalThis` 的旧 Android WebView 中没有找到 `self` / `window`，导致 fallback 没有安装。已在 V1.0.5（V60）将全局对象解析改为 `globalThis -> self -> window -> global`，并加入 VM 测试模拟缺少 globalThis 的浏览器环境；CLI `verify --full`、Taro TT build、precheck 通过，OpenGame PR #38 和主线 CI run #229 通过。V1.0.5（V60）已审核通过并正式上线；2027-01-01 按兴趣卡发布门禁重新执行完整 CLI verify、precheck，均通过；Chrome 375×667、375×812 预览及 Feed→落地页→开始游戏、暂停/继续/重开回归通过，未复现 structuredClone 异常。抖音 Android App 真机验收仍待完成，不能以浏览器预览代替。具体进度与限制见 [games/pacman/PORTING.md](games/pacman/PORTING.md)。
 
 ## 工程验收
 
