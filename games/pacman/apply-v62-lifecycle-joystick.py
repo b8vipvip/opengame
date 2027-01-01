@@ -20,7 +20,7 @@ Path("games/pacman/src/game/pacman-engine/game/render/gameLoopScheduler.js").wri
     isScheduled() { return handle !== null; },
   };
 }
-module.exports = { createGameLoopScheduler };
+exports.createGameLoopScheduler = createGameLoopScheduler;
 """, encoding="utf-8")
 Path("games/pacman/src/game/pacman-engine/game/render/gameLoopScheduler.d.ts").write_text("""export interface GameLoopScheduler { schedule(callback: () => void, delay: number): boolean; cancel(): void; isScheduled(): boolean; }
 export function createGameLoopScheduler(scheduleFn?: (callback: () => void, delay: number) => ReturnType<typeof setTimeout>, cancelFn?: (handle: ReturnType<typeof setTimeout>) => void): GameLoopScheduler;
