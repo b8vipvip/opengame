@@ -236,7 +236,7 @@ diff --git a/src/renderer/i18n/es.ts b/src/renderer/i18n/es.ts
 diff --git a/src/renderer/index.html b/src/renderer/index.html
 --- a/src/renderer/index.html
 +++ b/src/renderer/index.html
-@@ -1,17 +1,15 @@
+@@ -1,21 +1,19 @@
  <!DOCTYPE html>
 -<html lang="en">
 +<html lang="zh-CN">
