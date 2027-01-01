@@ -6,7 +6,7 @@
 
 ```bash
 cat games/pacman/source-snapshot.tar.gz.b64.part-* | base64 -d | tar -xz -C games/pacman
-git apply games/pacman/patches/v59-host-safe-area.patch
+python3 games/pacman/apply-v59-layout.py
 ```
 
 - `src/game/pacman-engine/`：迷宫、Pac-Man/幽灵 AI、计分、渲染、音频、字体与精灵。
