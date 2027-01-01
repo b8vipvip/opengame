@@ -89,3 +89,18 @@
 - 浏览器控制台 `exception=0`，未复现 `structuredClone is not defined`。仍观察到上游游戏引擎高频 debug/log 输出（测试窗口 8 秒内约 2606 条 console 记录）；本轮没有擅自改写上游日志或游戏逻辑。若后续做性能降噪，需单独制定方案并保持原版行为。
 - **未完成：抖音 Android App 真机复验**。需在客户端打开同一原作品，确认实际加载 V60，点击开始游戏并实测方向控制、暂停/继续/重开、连续运行、返回重进；完成前状态为“已开发，待真机验收”，不能关闭发布验收 Issue。
 - **官方飞书规范正文尚未同步**：仓库临时门禁已登记用户提供的 Wiki URL，但当前连接无法读取正文。收到 Markdown/PDF/DOCX 原文后，逐条映射到本游戏并补齐官方规范验收证据；本次复验不宣称已核对不可见的官方条款。
+
+
+## 2027-01-01 V61 / V1.0.6 真机问题复现与修复记录
+
+- 用户提供 Android 抖音实机截图：Feed 首屏图标/标题/副标题/CTA 垂直布局不平衡；游戏迷宫中豆子出现跨行白色斜线，原本应为独立小圆点。
+- 根因：上游 `src/game/pacman-engine/game/render/render.ts` 的 `drawPill()` 先调用 `context.arc()`，再 `moveTo()`。Canvas 会把当前子路径末点连接到下一圆弧起点，造成贯穿迷宫的白色连线。
+- 修复：每个豆子在 `arc()` 前先 `moveTo(centerX + pillSize, centerY)`，令圆弧从自身起点开始；保留上游迷宫、豆子半径、角色、幽灵 AI、碰撞和玩法，不替换原版美术。
+- Feed/OpenCard 布局：使用同一宿主安全区域列对齐主视觉与 CTA；图标最大尺寸从 150px 降为 112px，主视觉组在可用高度中垂直居中，标题 26px、副标题 14px；CTA 统一宽度、52px 高。原版图标保留。
+- 项目同步提交：`d1ece4e3238a1088229c1fa5cd95dfcd8a405213`；同一原作品/项目 ID `card_7725311032822090547_ext`，作品 itemId `7725375174303878400`，没有新建重复作品。
+- CLI `verify --full` 通过（退出码 0）；Taro TT build、OpenCard build/lint/TypeScript、Feed schema、包体积检查通过。`precheck` 通过，`directEligible=true`、`dirty=false`；`publish check` 18 项全部通过。
+- Chrome Feed 375×812、375×667 两个视口均稳定渲染。游戏落地页点击开始后得分由 0 增至 60、关卡 1、生命 3；修复后截图可见每颗豆子为独立圆点，跨迷宫斜线消失；`exception=0`。这属于浏览器回归，不能替代 Android 抖音 App 真机复验。
+- PR #40 已合并，merge commit `005e4467d8aa62ade2c0b46c150d8a7f66c8ad19`；main Actions run #236 当时仍在运行，待确认完成。
+- 已向原作品直接提交 V61 / V1.0.6：releaseId `conv_5057171a-3db0-426b-b03f-ca58d703dfb9_ext1798783518400`，submitTime `1798783518`，初始状态 `auditing`。审核期间线上仍保持 V60 / V1.0.5；未将审核中版本标记为正式上线。
+- 静态封面 `coverEditable=false`（`COVER_LOCKED_AFTER_PUBLISH`），因此本次不谎称已替换封面图片；修改的是兴趣卡 Feed 页面布局。当前作品可复用，未删除原作品、未重建，避免中断已发布链接。
+- 待完成：V61 平台审核最终结果；V61 审核通过后用户在抖音 Android App 重新打开原作品，验收实际版本、方向控制、豆子显示、暂停/继续/重开、返回重进。状态为“浏览器回归通过，Android 真机复验待用户确认”。
