@@ -28,6 +28,7 @@ jobs:
           echo '23cfbb772203a6f1b0a8ac7986efc19907eff9c1f037a311aef8c71b013c1387  /tmp/pacman-source.tar.gz' | sha256sum -c -
           tar -xzf /tmp/pacman-source.tar.gz -C games/pacman
           python3 games/pacman/apply-v59-layout.py
+          python3 games/pacman/apply-v60-structured-clone.py
       - name: Pac-Man Android runtime compatibility
         run: node --test tests/pacman-android-compat.test.cjs
       - name: Gameplay regression tests
