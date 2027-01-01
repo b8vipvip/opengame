@@ -112,3 +112,10 @@
 - 触摸启动、触摸拍翅、Game Over、得分/最高得分中文显示、触摸重开菜单均通过；小鸟单次触摸后上移约 59 游戏单位。
 - 原版 sprite/字体/音频素材不改绘、不替换；运行时源代码与预编译 bundle 同步本地化。
 - CI build artifact 与本地 Chrome 复测完成；抖音宿主 Feed、CLI `precheck`/`verify --full`、Android 抖音 App 真机验收仍待完成。
+
+
+## 2027-01-01 第四款经典游戏选择：Asteroids
+
+- 原定 Snake 上游 `xurxodiz/snake` 仅约 29 stars，项目简单且缺少成熟触控适配证据，不符合“成熟、广泛验证”的选型要求，暂缓，不为凑数发布。
+- 改选 `dmcinnes/HTML5-Asteroids`：约 357 stars、337 forks、58 commits；2010 年纯 JavaScript Canvas 经典街机实现，原版矢量绘制、字体与音效资源齐全，适合作为下一款候选。
+- 已确认原版含 iPad 触控层但只针对 iPad UA；Android 手机触控、画布缩放与中文 UI 必须补齐后再进入浏览器验收。
