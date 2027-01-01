@@ -299,7 +299,7 @@ export default function Index() {
           <View id="pacman-joystick" className="pacman-joystick" onTouchStart={handleJoystick} onTouchMove={handleJoystick} onTouchEnd={resetJoystick} onTouchCancel={resetJoystick}>
             <View className="pacman-joystick-base"><View className="pacman-joystick-knob" style={{ transform: 'translate(' + knob.x + 'px, ' + knob.y + 'px)' }}><View className="pacman-joystick-dot" /></View></View>
           </View>
-          <Text className="mt-2 block px-1 text-center text-xs leading-5 text-slate-400">滑动摇杆控制方向；吃豆升级，躲避幽灵。</Text>
+          <Text className="mt-2 block px-1 text-center text-xs leading-5 text-slate-400">滑动摇杆控制方向；吃豆升级，躲避幽灵；能量豆可短暂反击。</Text>
           <Text className="mt-1 block px-1 text-center text-xs text-slate-500">横向窗口自动切换横屏布局；当前抖音小程序宿主仅保证竖屏。</Text>
         </View>
       </View>
