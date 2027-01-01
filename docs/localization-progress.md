@@ -95,3 +95,20 @@
 - 第 1 回合成功启动，54 张 SVG 牌渲染；教程推进、真实触摸选择、匹配 `dot3` 两张牌（tile ID 1 和 45）均成功，得分从 0 增加到 2，牌被移除。
 - 两个视口无横向溢出、无 JavaScript exception、无资源 404。临时服务器已使用 SPA fallback，`/play` 路由直达也正常。
 - 当前状态：**浏览器移动端核心玩法通过；抖音兴趣卡宿主 Feed、CLI verify 和 Android 抖音 App 真机验收待完成**。不能提前标记为发布验收通过。
+
+
+## 2027-01-01 Clumsy Bird（经典候选池第 3 款）
+
+- 上游：`ellisonleao/clumsy-bird`，固定 commit `fae3d487d5102af29fb3f78431cbd45e9b83aed3`；MelonJS HTML5 游戏，原版图片、字体、背景音乐和音效目录完整。
+- 已新增独立目录 `games/clumsy-bird/`、上游来源记录、集成说明、可重复本地化脚本、静态映射测试及专用 CI 构建工作流。
+- 本地化范围：触屏/桌面开始提示、游戏结束得分/最高分、Canvas 不支持提示及 HTML 页面 metadata；同步处理源 JS 和运行时实际加载的预编译 `build/clumsy-min.js`，避免只改源码但线上仍显示英文。
+- 不改动飞行物理、碰撞判定、得分规则、原版图片、字体、BGM 或 SFX。
+- 当前状态：**原版源码/素材已固定，中文 UI 已开发，Chrome Android 双视口首轮验收通过；抖音宿主/真机验收待完成**。尚未达到待发布状态。
+
+
+### Clumsy Bird Chrome Android 首轮验收补充（2027-01-01）
+
+- Chrome 151 Android UA，375×812、375×667；页面无溢出，3:2 原版画布保持比例并垂直居中。
+- 触摸启动、触摸拍翅、Game Over、得分/最高得分中文显示、触摸重开菜单均通过；小鸟单次触摸后上移约 59 游戏单位。
+- 原版 sprite/字体/音频素材不改绘、不替换；运行时源代码与预编译 bundle 同步本地化。
+- CI build artifact 与本地 Chrome 复测完成；抖音宿主 Feed、CLI `precheck`/`verify --full`、Android 抖音 App 真机验收仍待完成。

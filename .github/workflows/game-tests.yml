@@ -28,6 +28,8 @@ jobs:
         run: node tests/isocity-locale.test.cjs
       - name: Whatajong Chinese locale audit
         run: node tests/whatajong-locale.test.cjs
+      - name: Clumsy Bird localization mapping audit
+        run: node tests/clumsy-bird-localization.test.cjs
       - name: IsoCity Coaster patch audit
         run: node tests/isocity-coaster-patch.test.cjs
       - name: Hextris original-source localization audit

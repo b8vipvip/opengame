@@ -1,0 +1,63 @@
+name: Clumsy Bird pinned upstream integration
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths:
+      - "games/clumsy-bird/**"
+      - "tests/clumsy-bird-localization.test.cjs"
+      - ".github/workflows/clumsy-bird-upstream-integration.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "games/clumsy-bird/**"
+      - "tests/clumsy-bird-localization.test.cjs"
+      - ".github/workflows/clumsy-bird-upstream-integration.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Checkout pinned original Clumsy Bird
+        run: |
+          mkdir -p .work
+          git clone --filter=blob:none https://github.com/ellisonleao/clumsy-bird.git .work/clumsy-bird
+          git -C .work/clumsy-bird checkout --detach fae3d487d5102af29fb3f78431cbd45e9b83aed3
+          test "$(git -C .work/clumsy-bird rev-parse HEAD)" = "fae3d487d5102af29fb3f78431cbd45e9b83aed3"
+      - name: Apply Chinese UI strings to source and prebuilt runtime
+        run: |
+          node games/clumsy-bird/scripts/localize-clumsy-bird.cjs apply .work/clumsy-bird
+          node games/clumsy-bird/scripts/localize-clumsy-bird.cjs audit .work/clumsy-bird
+          node tests/clumsy-bird-localization.test.cjs
+      - name: JavaScript syntax and original asset checks
+        run: |
+          find .work/clumsy-bird/js -name '*.js' -type f -print0 | xargs -0 -n1 node --check
+          node --check .work/clumsy-bird/build/clumsy-min.js
+          test -s .work/clumsy-bird/data/img/bg.png
+          test -s .work/clumsy-bird/data/img/clumsy.png
+          test -s .work/clumsy-bird/data/img/pipe.png
+          test -s .work/clumsy-bird/data/bgm/theme.mp3
+          test -s .work/clumsy-bird/data/sfx/wing.mp3
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          parser = HTMLParser()
+          parser.feed(Path(".work/clumsy-bird/index.html").read_text(encoding="utf-8"))
+          parser.close()
+          print("Clumsy Bird HTML parse passed")
+          PY
+      - name: Package original source and localized browser build
+        run: |
+          mkdir -p artifacts
+          cd .work/clumsy-bird
+          zip -qr "$GITHUB_WORKSPACE/artifacts/clumsy-bird-web.zip" . -x ".git/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clumsy-bird-browser-build
+          path: artifacts/clumsy-bird-web.zip
+          retention-days: 7
