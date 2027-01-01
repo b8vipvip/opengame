@@ -127,3 +127,14 @@ The pinned upstream CI now scans TSX text nodes and visible/accessibility attrib
 - Static renderer audit result: **0 hardcoded English JSX text/visible attributes** in the scanned Whatajong renderer (single-character `x` icon glyph intentionally excluded).
 
 The remaining work is visual/runtime acceptance: inspect all screens, desktop/mobile and portrait/landscape layouts, verify the isolated OpenGame route and perform browser/device acceptance. Asset-specific license review remains a separate release gate.
+
+
+## 2027-01-01 Chrome Android 浏览器验收
+
+- 使用 Termix Worker Chrome 151，Android 13 / Pixel 7 User-Agent，移动视口 375×812。
+- 首页、帮助页、设置页的简体中文文案正常；设置显示音效/音乐音量和简体中文语言项。
+- 可进入第 1 回合；54 张 SVG 牌面加载，游戏状态计时运行；完成教程引导后，触摸匹配 `dot3` 两张牌，分数从 0 增至 2，牌 ID `1` 与 `45` 被移除，证明触控选择与匹配闭环可用。
+- 页面无横向溢出；未记录 JavaScript exception。浏览器初测发现上游 index.html 引用不存在的 favicon.ico、favicon.svg、apple-touch-icon，产生 404；已在 UI patch 中删除缺失引用并将 title/description/lang 汉化，等待新的 CI build 后复测。
+- Chrome 无用户手势加载时会记录 WebAudio autoplay warning；需在真实点击后以及抖音容器中继续验证声音恢复行为。
+- 纯 Python 静态文件服务器直接请求 `/play` 会 404，因为该临时服务器没有 SPA fallback；应用内路由点击正常。部署验收必须使用支持 SPA fallback 的 Vite preview/宿主服务，不能把临时服务器直路由 404 误判为应用路由故障。
+- 本次仅为浏览器自动化验收，不代表抖音兴趣卡宿主 Feed 或 Android 抖音 App 真机验收。
