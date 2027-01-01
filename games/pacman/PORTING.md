@@ -76,3 +76,16 @@
 - OpenGame PR #38 合并 main，merge commit `9b34f9d64ecd979b881e84fb872afc3b5afb867e`；PR CI run #228 success，main push run #229 success。
 - V1.0.5 / V60 releaseId `conv_5057171a-3db0-426b-b03f-ca58d703dfb9_ext1798779065915` 已 direct_cli 提交审核。审核完成前线上仍为 V1.0.4 / V59。
 - **真机验收未完成**：V60 审核通过后必须重新打开抖音 Android 客户端原作品，确认版本已更新，点击开始游戏，检查不再出现 `structuredClone is not defined`，再验收方向输入、暂停/继续/重开。Issue 保持 open。
+
+
+## 2027-01-01 V1.0.5 / V60 正式上线后的发布门禁复验
+
+- 创作者中心 `publish check` 返回 `canSubmit=true`、`blockingReasons=[]`；`latestVersion` 与 `onlineVersion` 均为 V1.0.5 / V60，`status=success`、`platStatus=100`、`publishFinishTime` 有值。项目复用原作品 `card_7725311032822090547_ext`，未创建重复作品；封面已发布后锁定（`coverEditable=false`），本轮未尝试更换封面。
+- `interest-card-cli verify --full` 完整验证通过（退出码 0）：主应用 Taro、OpenCard、服务端 lint/typecheck/build、OpenCard 结构与 Lynx CSS 检查、Feed schema、包体积与动态端口检查均通过；小程序包 523.8 KB，OpenCard 包 284.9 KB，均低于 16 MB 限制。
+- `interest-card-cli precheck` 通过（退出码 0，`directEligible=true`，`dirty=false`）；sandbox-in-prod、media-signature-expiry、media-cdn-domain 均通过。数据库迁移检查因本项目没有业务数据库初始化而按预检规则跳过，不是失败。
+- `interest-card-cli publish check` 全部 18 项检查通过：作品、图标、封面、Feed、背景音乐、资源、版本、precheck 和同步状态均通过；`publishChannel=direct_cli`。现有线上版本仍是 V60，本轮未做无内容的空版本号递增。
+- Chrome 兴趣卡预览在 375×667、375×812 两个视口稳定渲染。Feed「开始游戏」按钮点击后正确发出平台 `FEED_CARD_PREVIEW:NAVIGATE_TO_MINIPROGRAM` 跳转消息并进入 `pages/index/index` 落地页。
+- 落地页点击开始后游戏实际运行：得分变化、关卡 1、生命 3，原版迷宫和四只幽灵显示；暂停、继续、重新开始均完成浏览器回归。测试期间因未持续操作，游戏按规则发生碰撞/生命扣减，不属于代码异常。
+- 浏览器控制台 `exception=0`，未复现 `structuredClone is not defined`。仍观察到上游游戏引擎高频 debug/log 输出（测试窗口 8 秒内约 2606 条 console 记录）；本轮没有擅自改写上游日志或游戏逻辑。若后续做性能降噪，需单独制定方案并保持原版行为。
+- **未完成：抖音 Android App 真机复验**。需在客户端打开同一原作品，确认实际加载 V60，点击开始游戏并实测方向控制、暂停/继续/重开、连续运行、返回重进；完成前状态为“已开发，待真机验收”，不能关闭发布验收 Issue。
+- **官方飞书规范正文尚未同步**：仓库临时门禁已登记用户提供的 Wiki URL，但当前连接无法读取正文。收到 Markdown/PDF/DOCX 原文后，逐条映射到本游戏并补齐官方规范验收证据；本次复验不宣称已核对不可见的官方条款。
