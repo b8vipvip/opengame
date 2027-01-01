@@ -117,3 +117,12 @@
 - 横向窗口自适应为左侧迷宫、右侧操作区布局。官方抖音文档明确普通小程序只支持竖屏，小游戏专属 tt.setDeviceOrientation 不能直接用于本兴趣卡小程序；因此本版提供横向 viewport 自适应，不伪称能强制手机物理旋转。来源：https://partner.open-douyin.com/docs/resource/zh-CN/mini-app/develop/framework/general-configuration 及 https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/api/javascript-api/device/orientation/tt-set-device-orientation。
 - 新增真实 scheduler 单元测试：覆盖重复排帧拒绝、句柄 0 可取消、取消后的旧回调失效、恢复后单次执行；新增页面生命周期、摇杆触摸与横向布局回归。
 - 待验证：完整 CLI 构建、Android 抖音真机 hide/show、连续暂停/继续/重开、摇杆触摸方向、不同宽高横向布局。不得把浏览器测试标记为 Android 真机验收。
+
+
+## V62 release submission status (2027-01-01)
+
+- Main merge: PR #41, squash commit `5e477b79094d4fdbb38bd14de14398e4264cd76c`; GitHub Actions run #243 succeeded.
+- Existing Douyin work was updated in place, no duplicate project: `card_7725311032822090547_ext`.
+- V62 changes were pushed to the existing work at CLI commit `66be51c0063060bc05b6ef9398613a7b53e7fa76`; full CLI verify exit code 0, precheck directEligible=true, publish submit accepted.
+- Platform assigned code V65 / V1.0.7 (releaseId `conv_5057171a-3db0-426b-b03f-ca58d703dfb9_ext1798791289067`), currently `auditing`; prepare/base-info/review-env/code checks passed, version audit is still running with no failReason. V61 / V1.0.6 remains the live online version until V1.0.7 approval completes.
+- SentinelX browser preview confirmed Start -> Pause -> Continue -> Restart with expected overlay/control states and exception=0. Native Android App hide/show and actual joystick touch remain pending device acceptance.
