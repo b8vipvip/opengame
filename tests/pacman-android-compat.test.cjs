@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const gridMap = fs.readFileSync(path.join(__dirname, '../games/pacman/src/game/pacman-engine/game/map/GridMap.ts'), 'utf8');
 
@@ -27,6 +28,19 @@ test('app installs the structuredClone fallback before page startup', () => {
   copy.posY[0].posX[0].type = 'pill';
   assert.equal(original.posY[0].posX[0].type, 'wall');
   assert.equal(compat.installStructuredCloneCompat(target), false);
+});
+
+test('fallback installs on the browser global when globalThis is unavailable', () => {
+  const source = fs.readFileSync(path.join(__dirname, '../games/pacman/src/lib/structured-clone-compat.js'), 'utf8');
+  const browserGlobal = { globalThis: undefined };
+  browserGlobal.self = browserGlobal;
+  vm.runInNewContext(source, browserGlobal, { filename: 'structured-clone-compat.js' });
+  assert.equal(typeof browserGlobal.structuredClone, 'function');
+  const original = { nested: [{ value: 7 }] };
+  const copy = browserGlobal.structuredClone(original);
+  assert.deepEqual(JSON.parse(JSON.stringify(copy)), original);
+  copy.nested[0].value = 9;
+  assert.equal(original.nested[0].value, 7);
 });
 
 test('native structuredClone is preserved when the runtime provides it', () => {
