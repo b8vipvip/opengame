@@ -46,3 +46,12 @@
 | 创作者中心首次发布确认 | 待点击确认 |
 | 抖音真机验收与平台审核 | 待验收 |
 
+
+## 2027-01-01 V1.0.3 / V57 最终发布与浏览器回归
+
+- 复用原作品 `card_7725311032822090547_ext`，未创建重复作品。
+- V1.0.3 / V57 发布成功：代码 commit `ba31d0db811f04d5b7128ddb0ef5b9fb8544caa8`；releaseId `conv_5057171a-3db0-426b-b03f-ca58d703dfb9_ext1798776158992`。平台 creation/sidebar/feed/search 四个场景的 auditStatus 与 publishStatus 均为 100。
+- Android 兼容层：`src/lib/structured-clone-compat.js` 在原生 API 缺失时提供 JSON 状态 fallback；`src/app.ts` 在页面初始化前导入；地图数据使用显式克隆，不依赖原生 structuredClone。
+- 自动化：兼容性回归 7/7；CLI `verify --full`、`precheck` 通过；OpenGame PR #33 已 squash merge 到 main，merge commit `b2fa7dc19210484a4c03b28c662ad44e0734af01`，PR CI run #211 success。
+- Chrome 移动端沙箱：375×667、375×812、330×740 均通过；开始游戏后迷宫与幽灵显示，分数/生命变化；暂停、继续、重新开始和四方向按钮均可触发；exception=0。控制台中的平台 SDK warning 不构成 JS exception。
+- **仍待真机验收**：用户需在 Android 抖音 App 中重新打开同一作品，确认线上 V1.0.3 生效，再验证启动、四方向控制、暂停/继续/重开、连续运行及返回重进。Chrome 沙箱预览不能替代抖音 App 真机验收；完成前继续标记“已开发，待验收”。
