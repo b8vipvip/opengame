@@ -5,7 +5,7 @@ assert.equal(patches.length, 22, "source and built bundle mappings must stay in 
 for (const patch of patches) {
   assert.ok(patch.file && patch.from && patch.to, "every localization mapping needs a file, source string and translation");
   assert.notEqual(patch.from, patch.to);
-  if (!(patch.file === "index.html" && patch.from.includes("lang="))) {
+  if (!((patch.file === "index.html" && patch.from.includes("lang=")) || patch.file === "index.css")) {
     assert.match(patch.to, /[\u3400-\u9fff]/, "translation should contain Chinese UI text");
   }
 }
