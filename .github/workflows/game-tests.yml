@@ -30,5 +30,7 @@ jobs:
         run: node tests/whatajong-locale.test.cjs
       - name: IsoCity Coaster patch audit
         run: node tests/isocity-coaster-patch.test.cjs
+      - name: Hextris original-source localization audit
+        run: node tests/hextris-localization.test.cjs
       - name: Project smoke tests
         run: python3 tests/smoke.py
