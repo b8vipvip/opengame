@@ -11,6 +11,10 @@
 - 发布前必须完成原版玩法回归、触控实测、CLI verify、沙箱预览和真机预览；平台审核通过以创作者中心实际结果为准。
 - **抖音兴趣卡发布审核/实机验收 Release Gate（必读）**：[Issue #29](https://github.com/b8vipvip/opengame/issues/29)。任何游戏开发和发布前都必须先读；每次平台审核失败、Feed/沙箱/真机异常及修复证据都必须追加到该 Issue。按其中的项目复用、素材核对、双视口检查、Android 真机验收、CLI precheck/direct submit 和失败闭环执行。
 
+## 抖音兴趣卡创作规范（全仓库必读）
+
+新增游戏、修改玩法/界面/素材、封面/Feed、提审和发布前，必须阅读并执行 [抖音兴趣卡创作规范](docs/DOUYIN-INTEREST-CARD-CREATION-STANDARD.md) 及其官方飞书原文。当前飞书正文尚未能由自动化连接读取，仓库文件已登记来源并建立临时强制门禁；官方条款正文同步完成前，不得猜测具体平台要求。
+
 ## 100 款候选资源库
 
 见 [docs/CLASSIC-GAME-CATALOG-100.md](docs/CLASSIC-GAME-CATALOG-100.md)，包含 100 款候选游戏及上游代码入口。候选不等于已验证；逐款完成上游运行、移动适配和兴趣卡验收后更新状态。
