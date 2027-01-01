@@ -99,7 +99,7 @@ function audit(root) {
     if (!source.includes(patch.to)) throw new Error(`${patch.file}: localized fragment missing`);
   }
   const mobile = fs.readFileSync(path.join(root, "ipad.js"), "utf8");
-  for (const marker of ["navigator.maxTouchPoints", "touchstart touchmove touchend", "elementFromPoint", "window.gameStart = true"]) {
+  for (const marker of ["navigator.maxTouchPoints", "touchstart touchmove touchend", "elementFromPoint", "window.gameStart = true", "original.touches || []"]) {
     if (!mobile.includes(marker)) throw new Error(`ipad.js: mobile input marker missing: ${marker}`);
   }
 }
