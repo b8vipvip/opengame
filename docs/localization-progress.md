@@ -119,3 +119,15 @@
 - 原定 Snake 上游 `xurxodiz/snake` 仅约 29 stars，项目简单且缺少成熟触控适配证据，不符合“成熟、广泛验证”的选型要求，暂缓，不为凑数发布。
 - 改选 `dmcinnes/HTML5-Asteroids`：约 357 stars、337 forks、58 commits；2010 年纯 JavaScript Canvas 经典街机实现，原版矢量绘制、字体与音效资源齐全，适合作为下一款候选。
 - 已确认原版含 iPad 触控层但只针对 iPad UA；Android 手机触控、画布缩放与中文 UI 必须补齐后再进入浏览器验收。
+
+
+## 2027-01-01 经典吃豆人抖音实机故障回归修复
+
+- 线上版本：Creator Center 显示 V55 / V1.0.2 发布成功；用户 Android 抖音客户端仍复现 `structuredClone is not defined`，并反馈游戏画面空白、无法开始。此反馈作为 P0 线上回归，不以审核通过代替实机验收。
+- 兴趣卡项目：`card_7725311032822090547_ext`（经典吃豆人）。在原项目沙箱直接修复，没有新建重复作品。
+- 第一批提交：`d95278889ffa4469fb8f06d228809530c8c5f576`。在 Taro app 最早入口安装旧版 Android WebView 的 `structuredClone` 兼容兜底；Canvas 2D 优先使用画布节点 `createImage()`。
+- 第二批提交：`ba31d0db811f04d5b7128ddb0ef5b9fb8544caa8`。将 540:390 逻辑画布按实际内容宽度计算高度，避免手机端画布纵横比失真；删除重复的 Taro Ghost 图片覆盖层，幽灵/奖励素材仅在各自 `image.onload` 后绘制。
+- 回归测试：Pac-Man Android 兼容与卡片布局测试 **8/8 通过**。
+- CLI `verify --full`：静态检查、Taro TT 构建、OpenCard 构建、TypeScript、ESLint、包体积、动态端口检查全部通过；最新 miniapp 构建包约 **522.4 KB / 16 MB**。
+- 新构建移动视口布局：375×812 下 Canvas 为 351×253.5，匹配 540:390 逻辑比例；初始化日志无 JavaScript exception，`structuredClone` 报错未复现。
+- **验收边界：** 新构建尚未发布；线上 V55 / V1.0.2 不变。浏览器自动化最终一轮遇到 CDP timeout，未把它冒充成最终游戏启动验收。已生成新的抖音 App 手机预览二维码，需用真实抖音 Android 客户端验证迷宫、幽灵素材、开始/暂停/重开及方向触控；确认通过后才提交新版本审核。
