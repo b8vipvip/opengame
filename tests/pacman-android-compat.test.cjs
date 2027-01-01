@@ -87,3 +87,14 @@ test('compact Pac-Man layout keeps the title and help text inside a short viewpo
   assert.match(page, /gap-2 py-2/)
   assert.match(page, /吃豆升级，躲避幽灵；能量豆可短暂反击。/)
 })
+
+const pelletRenderer = fs.readFileSync(path.join(__dirname, '../games/pacman/src/game/pacman-engine/game/render/render.ts'), 'utf8');
+
+test('Pac-Man pellets start independent canvas subpaths before drawing each arc', () => {
+  const drawPill = pelletRenderer.match(/const drawPill = \([\s\S]*?\n\};/);
+  assert.ok(drawPill, 'drawPill renderer must exist');
+  const moveTo = drawPill[0].indexOf('context.moveTo(centerX + pillSize, centerY)');
+  const arc = drawPill[0].indexOf('context.arc(centerX, centerY, pillSize, 0, 2 * Math.PI)');
+  assert.ok(moveTo >= 0 && arc > moveTo, 'moveTo must start at the arc origin before arc()');
+  assert.doesNotMatch(drawPill[0].slice(arc), /context\.moveTo\(/, 'no post-arc moveTo may connect the next pellet');
+});
