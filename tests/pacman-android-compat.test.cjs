@@ -60,3 +60,16 @@ test('canvas draws original sprites only after their image load event', () => {
 test('game does not create duplicate Taro image overlays for canvas-rendered ghosts', () => {
   assert.doesNotMatch(page, /TaroImage|setGhosts|setInterval/);
 });
+
+test('compact Douyin viewport reserves space below the host navigation overlay', () => {
+  const navSpace = fs.readFileSync(path.join(__dirname, '../games/pacman/src/components/custom-nav-space.tsx'), 'utf8')
+  assert.match(navSpace, /hostOverlayClearance = 24/)
+  assert.match(navSpace, /paddingTop \+ hostOverlayClearance/)
+})
+
+test('compact Pac-Man layout keeps the title and help text inside a short viewport', () => {
+  const page = fs.readFileSync(path.join(__dirname, '../games/pacman/src/pages/index/index.tsx'), 'utf8')
+  assert.match(page, /min-h-screen bg-black px-3 pb-3/)
+  assert.match(page, /gap-2 py-2/)
+  assert.match(page, /吃豆升级，躲避幽灵；能量豆可短暂反击。/)
+})
