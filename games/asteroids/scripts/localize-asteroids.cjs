@@ -31,7 +31,8 @@ const patches = [
   {
     file: "index.html",
     from: "    <style>\n      #canvas { border:1px solid black; top:0px; left:0px; }\n      .button { position:absolute; border:1px solid black; }\n      #left-controls { position:absolute; left:1px; bottom:0px; display:none; }\n      #right-controls { position:absolute; right:1px; bottom:0px; display:none; }\n      #up { width:200px; height:100px; bottom:100px;}\n      #left { width:100px; height:100px; bottom:0px;}\n      #right { width:100px; height:100px; bottom:0px; left:100px; }\n      #space { width:200px; height:200px; bottom:0px; right:0px; }\n    </style>",
-    to: "    <style>\n      html, body { margin:0; width:100%; min-height:100%; background:#000; overflow:hidden; }\n      body { min-height:100vh; display:flex; align-items:center; justify-content:center; touch-action:none; }\n      #game-container { position:relative; width:100vw; max-width:1024px; margin:0 auto; }\n      #canvas { display:block; width:100%; height:auto; border:0; touch-action:none; }\n      .button { position:absolute; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.55); border-radius:12px; background:rgba(0,0,0,.62); color:#fff; font:700 14px system-ui, sans-serif; user-select:none; -webkit-user-select:none; touch-action:none; }\n      #left-controls, #right-controls { display:none; position:fixed; bottom:calc(8px + env(safe-area-inset-bottom)); z-index:20; touch-action:none; }\n      #left-controls { left:8px; width:150px; height:128px; }\n      #right-controls { right:8px; width:86px; height:86px; }\n      #up { width:70px; height:56px; left:40px; bottom:64px; }\n      #left { width:70px; height:56px; left:0; bottom:0; }\n      #right { width:70px; height:56px; left:80px; bottom:0; }\n      #space { width:82px; height:82px; right:0; bottom:0; }\n      @media (orientation:landscape) and (max-height:520px) { #left-controls { transform:scale(.78); transform-origin:bottom left; } #right-controls { transform:scale(.78); transform-origin:bottom right; } }\n    </style>"
+    to: "    <style>\n      html, body { margin:0; width:100%; min-height:100%; background:#000; overflow:hidden; }\n      body { min-height:100vh; display:flex; align-items:center; justify-content:center; touch-action:none; }\n      #game-container { position:relative; width:100vw; max-width:1024px; margin:0 auto; }\n      #canvas { display:block; width:100%; height:auto; border:0; touch-action:none; }\n      .button { position:absolute; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.55); border-radius:12px; background:rgba(0,0,0,.62); color:#fff; font:700 14px system-ui, sans-serif; user-select:none; -webkit-user-select:none; touch-action:none; }\n      #left-controls, #right-controls { display:none; position:fixed; bottom:calc(8px + env(safe-area-inset-bottom)); z-index:20; touch-action:none; }\n      #left-controls { left:8px; width:150px; height:128px; }\n      #right-controls { right:8px; width:86px; height:132px; }\n      #up { width:70px; height:56px; left:40px; bottom:64px; }\n      #left { width:70px; height:56px; left:0; bottom:0; }\n      #right { width:70px; height:56px; left:80px; bottom:0; }\n      #mute { width:82px; height:40px; right:0; bottom:90px; }
+      #space { width:82px; height:82px; right:0; bottom:0; }\n      @media (orientation:landscape) and (max-height:520px) { #left-controls { transform:scale(.78); transform-origin:bottom left; } #right-controls { transform:scale(.78); transform-origin:bottom right; } }\n    </style>"
   },
   { file: "index.html", from: ">THRUST</div>", to: ">推进</div>" },
   { file: "index.html", from: ">LEFT</div>", to: ">左转</div>" },
@@ -46,6 +47,11 @@ const mobileControls = `var ipad = (navigator.maxTouchPoints > 0) || ('ontouchst
 if (ipad) {
   $(function () {
     $('#left-controls, #right-controls').show();
+    $('#mute').bind('touchstart', function (e) {
+      SFX.muted = !SFX.muted;
+      $(this).text(SFX.muted ? '声音关' : '声音开');
+      e.preventDefault();
+    });
     $('body').css('margin', '0px').css('background', 'black');
     $('#game-container').css({ width: '100vw', maxWidth: '1024px', margin: '0 auto', position: 'relative' });
     $('#canvas').css({ width: '100%', height: 'auto', display: 'block', border: '0' });
