@@ -8,19 +8,22 @@ def replace_once(path: Path, old: str, new: str) -> None:
     text = path.read_text(encoding="utf-8")
     if old in text:
         text = text.replace(old, new, 1)
+        path.write_text(text, encoding="utf-8")
     elif new not in text:
         raise SystemExit(f"expected source anchor missing in {path}: {old[:80]!r}")
-    path.write_text(text, encoding="utf-8")
 
-replace_once(
-    nav,
-    "  const { paddingTop } = useCustomNavLayout()\n\n  return (",
-    "  const { paddingTop } = useCustomNavLayout()\n"
-    "  // Douyin's follow/action overlay extends below the measured custom-nav rect.\n"
-    "  const hostOverlayClearance = 24\n\n"
-    "  return (",
-)
+nav_text = nav.read_text(encoding="utf-8")
+if "hostOverlayClearance = 24" not in nav_text:
+    replace_once(
+        nav,
+        "  const { paddingTop } = useCustomNavLayout()\n\n  return (",
+        "  const { paddingTop } = useCustomNavLayout()\n"
+        "  // Douyin's follow/action overlay extends below the measured custom-nav rect.\n"
+        "  const hostOverlayClearance = 24\n\n"
+        "  return (",
+    )
 replace_once(nav, "${paddingTop}px", "${paddingTop + hostOverlayClearance}px")
+
 replace_once(page, "min-h-screen bg-black px-3 pb-7 text-white", "min-h-screen bg-black px-3 pb-3 text-white")
 replace_once(page, "flex items-center justify-between gap-2 py-3", "flex items-center justify-between gap-2 py-2")
 replace_once(
