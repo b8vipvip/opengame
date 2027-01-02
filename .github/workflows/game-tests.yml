@@ -45,5 +45,54 @@ jobs:
         run: node tests/isocity-coaster-patch.test.cjs
       - name: Hextris original-source localization audit
         run: node tests/hextris-localization.test.cjs
+      - name: Checkout seven pinned classic game sources
+        uses: actions/checkout@v4
+        with:
+          repository: Aerolab/blockrain.js
+          ref: ba6d4192370d2ce4f75ce31796f345eb5711b489
+          path: .work/upstream/tetris
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: budnix/ball-and-wall
+          ref: c69db7ed8805cfea84e7cab813234dcebb49fa3b
+          path: .work/upstream/breakout
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: bocaletto-luca/Mine-Sweeper
+          ref: ca25a4f64a9a57ddd6a5676f76f22866d634f14a
+          path: .work/upstream/minesweeper
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MattSurabian/DuckHunt-JS
+          ref: 5a28db7442ebc7dc8060342413df24c0319f4190
+          path: .work/upstream/duck-hunt
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SMenigat/html5-pong
+          ref: 1305b3ecb4966a033e2c83e8a215be90b1fa469a
+          path: .work/upstream/pong
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: kenrick95/c4
+          ref: a572b2af70bd8e0ef4568a6fc688dde2a2d8d131
+          path: .work/upstream/connect-four
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: gamedolphin/follow_me_JavaScript_simon_clone
+          ref: a2a2c22c2b1354672c181dc2e03bc8f87da5079c
+          path: .work/upstream/simon
+          persist-credentials: false
+      - name: Minesweeper adapter regression tests
+        run: node --test games/minesweeper/tests/*.test.mjs
+      - name: Seven classic source audit
+        env:
+          GAMES_UPSTREAM_ROOT: .work/upstream
+        run: python3 scripts/audit-classics.py
       - name: Project smoke tests
         run: python3 tests/smoke.py
