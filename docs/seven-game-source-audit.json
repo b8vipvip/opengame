@@ -1,0 +1,149 @@
+{
+  "audit": "seven-classic-game-source-audit",
+  "games": [
+    {
+      "slug": "tetris",
+      "repository": "Aerolab/blockrain.js",
+      "expected_commit": "ba6d4192370d2ce4f75ce31796f345eb5711b489",
+      "actual_commit": "ba6d4192370d2ce4f75ce31796f345eb5711b489",
+      "asset_count": 33,
+      "license_evidence": [
+        "LICENSE.txt"
+      ],
+      "license_status": "license evidence file present",
+      "integration_note": "jQuery DOM/CSS engine; Mini Program has no browser DOM. Requires a deliberate host adaptation, not direct script inclusion.",
+      "syntax_checks": [
+        {
+          "file": "dist/blockrain.jquery.js",
+          "passed": true
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "slug": "breakout",
+      "repository": "budnix/ball-and-wall",
+      "expected_commit": "c69db7ed8805cfea84e7cab813234dcebb49fa3b",
+      "actual_commit": "c69db7ed8805cfea84e7cab813234dcebb49fa3b",
+      "asset_count": 924,
+      "license_evidence": [
+        "LICENSE"
+      ],
+      "license_status": "license evidence file present",
+      "integration_note": "Use only images/episodes/space; upstream explicitly states Pegasus episode artwork is third-party purchased.",
+      "syntax_checks": [
+        {
+          "file": "js/app/game.js",
+          "passed": true
+        },
+        {
+          "file": "js/app/player.js",
+          "passed": true
+        },
+        {
+          "file": "js/app/input/pointer.js",
+          "passed": true
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "slug": "minesweeper",
+      "repository": "bocaletto-luca/Mine-Sweeper",
+      "expected_commit": "ca25a4f64a9a57ddd6a5676f76f22866d634f14a",
+      "actual_commit": "ca25a4f64a9a57ddd6a5676f76f22866d634f14a",
+      "asset_count": 0,
+      "license_evidence": [
+        "LICENSE"
+      ],
+      "license_status": "license evidence file present",
+      "integration_note": "Inline JavaScript in index.html; no image/audio/font assets. Touch long-press flagging must be preserved.",
+      "syntax_checks": [
+        {
+          "file": "index.html inline scripts",
+          "passed": true
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "slug": "duck-hunt",
+      "repository": "MattSurabian/DuckHunt-JS",
+      "expected_commit": "5a28db7442ebc7dc8060342413df24c0319f4190",
+      "actual_commit": "5a28db7442ebc7dc8060342413df24c0319f4190",
+      "asset_count": 62,
+      "license_evidence": [
+        "LICENSE"
+      ],
+      "license_status": "license evidence file present",
+      "integration_note": "PixiJS/GSAP/Howler; retain original sprite atlas and audio, verify audio unlock and touch aim on device.",
+      "syntax_checks": [
+        {
+          "file": "dist/duckhunt.js",
+          "passed": true
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "slug": "pong",
+      "repository": "SMenigat/html5-pong",
+      "expected_commit": "1305b3ecb4966a033e2c83e8a215be90b1fa469a",
+      "actual_commit": "1305b3ecb4966a033e2c83e8a215be90b1fa469a",
+      "asset_count": 0,
+      "license_evidence": [],
+      "license_status": "missing; distribution blocked pending permission",
+      "integration_note": "No LICENSE file found at pinned commit; preserve attribution/source and resolve permission before distribution.",
+      "syntax_checks": [
+        {
+          "file": "pong.js",
+          "passed": true
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "slug": "connect-four",
+      "repository": "kenrick95/c4",
+      "expected_commit": "a572b2af70bd8e0ef4568a6fc688dde2a2d8d131",
+      "actual_commit": "a572b2af70bd8e0ef4568a6fc688dde2a2d8d131",
+      "asset_count": 1,
+      "license_evidence": [
+        "core/package.json",
+        "browser/package.json"
+      ],
+      "license_status": "MIT in core and browser package metadata",
+      "integration_note": "TypeScript workspace; upstream GitHub Actions Test passed. Local Node 24/Yarn 4 build remains outstanding.",
+      "syntax_checks": [],
+      "status": "pass"
+    },
+    {
+      "slug": "simon",
+      "repository": "gamedolphin/follow_me_JavaScript_simon_clone",
+      "expected_commit": "a2a2c22c2b1354672c181dc2e03bc8f87da5079c",
+      "actual_commit": "a2a2c22c2b1354672c181dc2e03bc8f87da5079c",
+      "asset_count": 8,
+      "license_evidence": [
+        "README.md"
+      ],
+      "license_status": "README declaration; preserve attribution",
+      "integration_note": "Phaser 2; preserve original spriteset and SFX. README declares MIT; verify complete license text in source bundle.",
+      "syntax_checks": [
+        {
+          "file": "Game.js",
+          "passed": true
+        },
+        {
+          "file": "Boot.js",
+          "passed": true
+        },
+        {
+          "file": "Preloader.js",
+          "passed": true
+        }
+      ],
+      "status": "pass"
+    }
+  ],
+  "failures": []
+}
