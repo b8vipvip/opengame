@@ -19,7 +19,7 @@
 | 7 | 打鸭子 Duck Hunt | 待创建 | `MattSurabian/DuckHunt-JS@5a28db7442ebc7dc8060342413df24c0319f4190` | 上游固定、分析/设计完成；兴趣卡适配待做 |
 | 8 | 乒乓球 Pong | 待创建 | `SMenigat/html5-pong@1305b3ecb4966a033e2c83e8a215be90b1fa469a` | 上游固定、分析/设计完成；兴趣卡适配待做 |
 | 9 | 四子棋 Connect Four | 待创建 | `kenrick95/c4@a572b2af70bd8e0ef4568a6fc688dde2a2d8d131` | 规则引擎、深度 4 AI 与响应式 Canvas 适配器已开发；9 项单测通过；Taro/OpenCard 接入及真机验收待做 |
-| 10 | 西蒙记忆 Simon | 待创建 | `gamedolphin/follow_me_JavaScript_simon_clone@a2a2c22c2b1354672c181dc2e03bc8f87da5079c` | 上游固定、分析/设计完成；兴趣卡适配待做 |
+| 10 | 西蒙记忆 Simon | 待创建 | `gamedolphin/follow_me_JavaScript_simon_clone@a2a2c22c2b1354672c181dc2e03bc8f87da5079c` | 序列状态机与原版精灵图 Canvas 适配器已开发；8 项单测通过；Taro/OpenCard 接入、原版音效及真机验收待做 |
 
 ## 选型排除
 
