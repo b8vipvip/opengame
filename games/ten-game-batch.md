@@ -40,6 +40,12 @@
 
 截至 2027-01-02 13:05（北京时间），创作者中心项目数为 5/5，`create --blank` 返回 `CARD_CREATE_NOT_ALLOWED`，平台说明成功发布 3 个作品到 Douyin Feed 后额度可升至 9。现有五个项目为三款待确认游戏、六边形消除和经典吃豆人。用户要求暂缓前三款确认，因此七个新增项目暂时无法创建。即使额度提升至 9，仍少于十个独立项目；需要平台进一步提高额度，或用户明确授权释放一个现有项目槽位。不得通过删除项目、提前确认或变更 tenant 绕过限制。
 
+## 七款上游静态审计（2027-01-02）
+
+已新增可重复执行的 `scripts/audit-classics.py`，审计结果保存在 `docs/seven-game-source-audit.json`。七个固定提交均与本地 checkout 一致；六款 JavaScript 入口/内联脚本语法检查通过，四子棋由上游 Actions Test 通过；未发现审计脚本层面的源码/提交不一致。原始资源文件数（图片/音频/字体合计）：Tetris 33、Ball And Wall 924、扫雷 0、Duck Hunt 62、Pong 0、Connect Four 1、Simon 8。
+
+特别风险：Tetris 的 Blockrain 原版依赖 jQuery DOM/CSS，不能直接在抖音小程序运行时注入；必须做宿主渲染/输入适配且保留原作视觉与规则。Pong 上游固定提交未发现 LICENSE 文件，先保留来源与署名信息，按用户的小量试点要求不将其作为当前开发停摆理由，但发布包须保留上游来源声明。Ball And Wall 只采用作者自制且声明可免费使用的 Space Episode 原版素材，不采用 Pegasus Episode。
+
 ## 当前状态
 
 七款上游源码已下载至本地 `games/<slug>/upstream/`；每款均有 `UPSTREAM.md`、`game-analysis.md`、`DESIGN.md`。六款 JavaScript 静态语法检查通过；Connect Four 上游 CI Test 通过，本机完整构建仍待 Node 24/Yarn 4 环境。所有七款的独立兴趣卡项目尚未创建，不能称为已完成发布准备或已验收。
