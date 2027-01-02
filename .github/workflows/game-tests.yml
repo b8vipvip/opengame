@@ -45,5 +45,9 @@ jobs:
         run: node tests/isocity-coaster-patch.test.cjs
       - name: Hextris original-source localization audit
         run: node tests/hextris-localization.test.cjs
+      - name: Minesweeper adapter regression tests
+        run: node --test games/minesweeper/tests/*.test.mjs
+      - name: Seven classic source audit
+        run: python3 scripts/audit-classics.py
       - name: Project smoke tests
         run: python3 tests/smoke.py

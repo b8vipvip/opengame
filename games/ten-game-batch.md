@@ -15,7 +15,7 @@
 | 3 | 经典贪吃蛇 Snake | `card_7726036247742892826_ext` | `xurxodiz/snake@049bc4c3e0b02d79109e0572496aba1db5b4e81e` | 已创建；待首次确认；此前 V21 链接过期，暂不重发 |
 | 4 | 俄罗斯方块 Tetris | 待创建 | `Aerolab/blockrain.js@ba6d4192370d2ce4f75ce31796f345eb5711b489` | 上游固定、分析/设计完成；兴趣卡适配待做 |
 | 5 | 经典打砖块 Ball And Wall | 待创建 | `budnix/ball-and-wall@c69db7ed8805cfea84e7cab813234dcebb49fa3b` | 上游固定、分析/设计完成；只用原版 Space episode 素材；兴趣卡适配待做 |
-| 6 | 扫雷 Minesweeper | 待创建 | `bocaletto-luca/Mine-Sweeper@ca25a4f64a9a57ddd6a5676f76f22866d634f14a` | 上游固定、分析/设计完成；兴趣卡适配待做 |
+| 6 | 扫雷 Minesweeper | 待创建 | `bocaletto-luca/Mine-Sweeper@ca25a4f64a9a57ddd6a5676f76f22866d634f14a` | 规则引擎与响应式 Canvas 适配器已开发；12 项单测通过；Taro/OpenCard 接入及真机验收待做 |
 | 7 | 打鸭子 Duck Hunt | 待创建 | `MattSurabian/DuckHunt-JS@5a28db7442ebc7dc8060342413df24c0319f4190` | 上游固定、分析/设计完成；兴趣卡适配待做 |
 | 8 | 乒乓球 Pong | 待创建 | `SMenigat/html5-pong@1305b3ecb4966a033e2c83e8a215be90b1fa469a` | 上游固定、分析/设计完成；兴趣卡适配待做 |
 | 9 | 四子棋 Connect Four | 待创建 | `kenrick95/c4@a572b2af70bd8e0ef4568a6fc688dde2a2d8d131` | 上游固定、分析/设计完成；上游 CI Test 通过；本机 Node24/Yarn4 构建待做 |
