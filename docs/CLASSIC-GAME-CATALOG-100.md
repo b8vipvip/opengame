@@ -16,10 +16,10 @@
 |---:|---|---|---|
 | 1 | Pac-Man（吃豆人） | https://github.com/platzhersh/pacman-canvas | 街机级经典；多年版本历史，包含触控适配、地图、精灵、字体、音效及 theme.mp3，可满足沉浸式作品 BGM 要求。 |
 | 2 | Hextris | https://github.com/Hextris/hextris | 成熟 HTML5 六边形方块益智游戏，原版 Canvas、动画与音效资源齐全，适合移动端短局体验。 |
-| 3 | Clumsy Bird | https://github.com/ellisonleao/clumsy-bird | 成熟 HTML5 横版躲避游戏实现，短局玩法，便于验证触控输入；已固定原版源码/素材，中文 UI 完成，Chrome Android 双视口验收通过；抖音宿主/真机待验收。 |
-| 4 | Asteroids | https://github.com/dmcinnes/HTML5-Asteroids | 2010 年纯 JavaScript Canvas 经典街机实现，58 次提交、约 357 stars/337 forks，保留原版矢量绘制与音效；需补齐手机触控与竖屏适配。 |
+| 3 | Clumsy Bird | https://github.com/ellisonleao/clumsy-bird | 成熟 HTML5 横版躲避游戏实现，短局玩法，便于验证触控输入。 |
+| 4 | Snake | https://github.com/xurxodiz/snake | 经典贪吃蛇实现，适合触控方向控制适配。 |
 | 5 | Breakout | https://github.com/Couchfriends/breakout | 经典打砖块玩法，适合短局挑战。 |
-| 6 | Snake（暂缓） | https://github.com/xurxodiz/snake | 当前上游约 29 stars，触控适配和成熟度证据不足；先暂缓，继续寻找更成熟的原版实现。 |
+| 6 | Asteroids | https://github.com/dmcinnes/HTML5-Asteroids | 经典街机射击玩法，原生 JavaScript 实现。 |
 | 7 | Custom Tetris | https://github.com/ondras/custom-tetris | 经典俄罗斯方块玩法，可进一步评估原版触控适配。 |
 | 8 | Green Mahjong | https://github.com/danbeck/green-mahjong | 浏览器麻将单人玩法。 |
 | 9 | c4（Connect Four） | https://github.com/kenrick95/c4 | 经典四子棋与 AI 对手。 |
@@ -146,3 +146,20 @@
 - `移动适配通过`：触控、屏幕布局、暂停/恢复和退出重进均通过。
 - `兴趣卡预览通过`：CLI verify 与沙箱预览通过。
 - `已发布`：以创作者中心实际提交回执为准；`审核通过` 必须以平台审核状态为准。
+
+
+## 2027-01-02 第二批七款选型
+
+在 100 款候选中新增选出七款，与已准备的像素鸟、小行星、贪吃蛇合并为十款批次：
+
+| 游戏 | 上游仓库 | 固定提交 | 初筛结果 |
+|---|---|---|---|
+| 俄罗斯方块 | https://github.com/Aerolab/blockrain.js | `ba6d4192370d2ce4f75ce31796f345eb5711b489` | 标准 Tetris 玩法，MIT；DOM/CSS 引擎需移动端适配 |
+| 打砖块 | https://github.com/budnix/ball-and-wall | `c69db7ed8805cfea84e7cab813234dcebb49fa3b` | Arkanoid 风格，MIT；仅使用作者自制且声明可免费使用的 Space 素材 |
+| 扫雷 | https://github.com/bocaletto-luca/Mine-Sweeper | `ca25a4f64a9a57ddd6a5676f76f22866d634f14a` | 现代响应式实现，GPLv3；原版无外部图片/音频 |
+| 打鸭子 | https://github.com/MattSurabian/DuckHunt-JS | `5a28db7442ebc7dc8060342413df24c0319f4190` | PixiJS/GSAP/Howler，MIT；精灵图和音效资源完整 |
+| 乒乓球 | https://github.com/SMenigat/html5-pong | `1305b3ecb4966a033e2c83e8a215be90b1fa469a` | 原生 Canvas，含单人 AI；仓库未发现 LICENSE 文件，保留作者署名与来源记录 |
+| 四子棋 | https://github.com/kenrick95/c4 | `a572b2af70bd8e0ef4568a6fc688dde2a2d8d131` | TypeScript/Canvas，Minimax AI，MIT；Node 24/Yarn 4 构建待验证 |
+| 西蒙记忆 | https://github.com/gamedolphin/follow_me_JavaScript_simon_clone | `a2a2c22c2b1354672c181dc2e03bc8f87da5079c` | Phaser 2，MIT 声明；原版精灵图和音效完整 |
+
+质量筛选说明：不选 README 明确标注未完成的 SkiFree；不选自定义攻击者/防守者规则而非标准 Tetris 的 Custom Tetris；打砖块改选无需外部多人 API 的 Ball And Wall。以上均为源码固定与初筛，不代表兴趣卡适配或真机验收完成。
