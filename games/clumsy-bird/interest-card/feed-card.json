@@ -1,0 +1,25 @@
+{
+  "AppID": "ttcd5fbbe2531a972901",
+  "CardAppID": "tt0d507bed9315572222",
+  "PlanName": "像素鸟",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7726035716622584602_ext/98f81ad955c5.png",
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7726035716622584602_ext/fe81d23e9948.mp3",
+  "Button": "开始游戏",
+  "RecommendReasonPrefix": "经典",
+  "RecommendReasonSuffix": "像素鸟挑战",
+  "PrimaryColor": "#1d7c23",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=Qjc4Q0JGODBBMzRBNzZueWZmdjJq&share_channel=copy"
+    }
+  ],
+  "BgmConfig": {
+    "auto_play": true,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0.2
+  }
+}

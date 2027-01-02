@@ -1,0 +1,25 @@
+{
+  "AppID": "ttab13ddae3556fe5f01",
+  "CardAppID": "tt8b1dfda01558de5722",
+  "PlanName": "经典贪吃蛇",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7726036247742892826_ext/29bd82177565.png",
+  "BgMusicUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7703969601052379938_ext/a1a7e4139985.mp3",
+  "Button": "开始挑战",
+  "RecommendReasonPrefix": "经典",
+  "RecommendReasonSuffix": "贪吃蛇挑战",
+  "PrimaryColor": "#080d12",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=REI5NEI5RUNFRkFFNzZueWZmdjJq&share_channel=copy"
+    }
+  ],
+  "BgmConfig": {
+    "auto_play": false,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0.2
+  }
+}

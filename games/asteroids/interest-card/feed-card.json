@@ -1,0 +1,25 @@
+{
+  "AppID": "tt8a53fcee1416dfb901",
+  "CardAppID": "tt2a5e5ce3b41b7faa22",
+  "PlanName": "经典小行星",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7726035930411862811_ext/956f0a72314a.png",
+  "Button": "开始挑战",
+  "RecommendReasonPrefix": "经典",
+  "RecommendReasonSuffix": "太空射击",
+  "PrimaryColor": "#05070c",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=QUMzQTg1ODAyRkFBNzZueWZmdjJq&share_channel=copy"
+    }
+  ],
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7726035930411862811_ext/285045bbad98.wav",
+  "BgmConfig": {
+    "auto_play": false,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0.2
+  }
+}

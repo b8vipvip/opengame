@@ -1,11 +1,10 @@
-# Clumsy Bird upstream
+# 像素鸟（Clumsy Bird）上游记录
 
-- Repository: https://github.com/ellisonleao/clumsy-bird
-- Pinned commit: `fae3d487d5102af29fb3f78431cbd45e9b83aed3`
-- Upstream default branch at pin: `master`
-- Upstream description: MelonJS port of the famous Flappy Bird game.
-- Package metadata declares MIT; preserve the upstream attribution and original project files.
-- Original assets are retained unchanged: `data/img/*`, `data/bgm/*`, `data/sfx/*`, `data/css/*`.
-- Runtime entry: `index.html` → `js/melonJS-min.js` + `build/clumsy-min.js`.
-- Source entry files: `js/game.js`, `js/entities/entities.js`, `js/entities/HUD.js`, `js/screens/title.js`, `js/screens/play.js`, `js/screens/gameover.js`.
-- Localization changes are limited to visible UI strings and HTML metadata. Game physics, collision rules, scoring, original artwork, sound, and animation remain upstream-original.
+- 上游：<https://github.com/ellisonleao/clumsy-bird>
+- 固定提交：`fae3d487d5102af29fb3f78431cbd45e9b83aed3`（2017-06-16）
+- 引擎：MelonJS 4.0.0（`upstream/js/melonJS-min.js`）
+- 原始入口：`upstream/index.html`；主游戏 bundle：`upstream/build/clumsy-min.js`
+- 主要源码：`upstream/js/game.js`、`upstream/js/screens/{title,play,gameover}.js`、`upstream/js/entities/*`
+- 原版资源：`upstream/data/img/*`、`upstream/data/sfx/*`、`upstream/data/bgm/*`、`upstream/data/css/*`
+- 许可证：上游 `upstream/LICENSE.md`（GPL-3.0）；保留原始声明与来源。
+- 适配原则：保留 Flappy Bird 式单键拍翼、重力、管道间隙、碰撞、计分、死亡/重开规则及原始美术/音效；仅将按键改为触摸，并将可见提示翻译为简体中文。
