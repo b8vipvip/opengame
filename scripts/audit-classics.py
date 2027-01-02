@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Reproducible source/asset audit for the seven additional classic games."""
 from __future__ import annotations
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+UPSTREAM_ROOT = Path(os.environ.get("GAMES_UPSTREAM_ROOT", ROOT / "games"))
 GAMES = {
     "tetris": {"repo":"Aerolab/blockrain.js", "sha":"ba6d4192370d2ce4f75ce31796f345eb5711b489", "license":["LICENSE.txt"], "entry":["dist/blockrain.jquery.js"], "note":"jQuery DOM/CSS engine; Mini Program has no browser DOM. Requires a deliberate host adaptation, not direct script inclusion."},
     "breakout": {"repo":"budnix/ball-and-wall", "sha":"c69db7ed8805cfea84e7cab813234dcebb49fa3b", "license":["LICENSE"], "entry":["js/app/game.js","js/app/player.js","js/app/input/pointer.js"], "note":"Use only images/episodes/space; upstream explicitly states Pegasus episode artwork is third-party purchased."},
@@ -22,7 +23,9 @@ def run(args, cwd=None):
 def main():
     rows=[]; failures=[]
     for slug, meta in GAMES.items():
-        d=ROOT/"games"/slug/"upstream"
+        d=UPSTREAM_ROOT/slug
+        if (d/"upstream").exists():
+            d=d/"upstream"
         row={"slug":slug,"repository":meta["repo"],"expected_commit":meta["sha"]}
         if not (d/".git").exists():
             failures.append(f"{slug}: upstream checkout missing"); row["status"]="missing"; rows.append(row); continue
