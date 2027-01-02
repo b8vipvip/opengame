@@ -23,3 +23,8 @@ TypeScript + HTML Canvas；工作区 `core/`、`browser/`、`server/`；浏览�
 ## 验收边界
 
 当前仅完成上游源码固定与静态结构分析；不能记为已完成游戏适配或真机验收。
+
+
+## 当前移植进度（2027-01-02）
+
+已开发平台无关 Connect Four 引擎，保留原版 6×7 棋盘、重力落子、红蓝轮流、横/竖/斜四连胜负和深度 4 Minimax + Alpha-Beta AI；新增响应式 Canvas 绘制与触摸列命中测试。9 项自动化测试通过。当前为“已开发，待验收”：Taro/OpenCard 页面接入、双视口预览、CLI verify、平台预检和 Android 真机验收待完成。

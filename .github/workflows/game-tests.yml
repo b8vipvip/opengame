@@ -90,6 +90,8 @@ jobs:
           persist-credentials: false
       - name: Minesweeper adapter regression tests
         run: node --test games/minesweeper/tests/*.test.mjs
+      - name: Connect Four adapter regression tests
+        run: node --test games/connect-four/tests/*.test.mjs
       - name: Seven classic source audit
         env:
           GAMES_UPSTREAM_ROOT: .work/upstream
